@@ -2,3 +2,5 @@
 
 User-agent: *
 Allow: /
+
+Sitemap: https://optica13.shop/sitemap.xml
