@@ -3406,6 +3406,10 @@ function BookingModal({ isOpen, onClose, service }) {
     // maisons de ótica). Mantido como constante para a estilização abaixo.
     const transparent = false;
 
+    // Prefixo de idioma no URL (PT na raiz; /en, /es, /fr, /de nas outras),
+    // para montar hrefs reais e corretos em qualquer língua.
+    const prefix = lng === "pt" ? "" : "/" + lng;
+
     return (
       <header
         className={`header-shell fixed top-0 left-0 right-0 z-50 ${transparent ? "" : "backdrop-blur-xl"} ${scrolled ? "header-scrolled" : ""}`}
@@ -3510,13 +3514,15 @@ function BookingModal({ isOpen, onClose, service }) {
               ))}
             </nav>
 
-            {/* Agendar Exame — tratado como um item do menu */}
-            <button
-              onClick={() => openBook("Consulta de Optometria")}
+            {/* Agendar Exame — tratado como um item do menu. Link real (não
+               botão) para a página de exame de vista ter um href crawlável;
+               essa página tem o seu próprio CTA que abre a marcação. */}
+            <Link
+              to={`${prefix}/exame-de-vista-gratuito`}
               className="btn-forest px-5 py-2.5 text-xs font-semibold flex items-center gap-2 uppercase tracking-widest whitespace-nowrap transition-all"
             >
               <Calendar size={14} /> {t("header.book")}
-            </button>
+            </Link>
           </div>
 
           {/* Direita: ícones utilitários (pesquisa, favoritos, carrinho) — desktop e mobile */}
@@ -3635,15 +3641,13 @@ function BookingModal({ isOpen, onClose, service }) {
                   </button>
                 ))}
               </div>
-              <button
-                onClick={() => {
-                  openBook();
-                  setMobileMenuOpen(false);
-                }}
+              <Link
+                to={`${prefix}/exame-de-vista-gratuito`}
+                onClick={() => setMobileMenuOpen(false)}
                 className="btn-forest w-full px-4 py-3 rounded-xl text-sm font-semibold mt-4 flex items-center justify-center gap-2"
               >
                 <Calendar size={14} /> {t("header.book")}
-              </button>
+              </Link>
             </div>
           </div>
         )}
@@ -4330,12 +4334,12 @@ function BookingModal({ isOpen, onClose, service }) {
               ))}
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={() => openBook("Consultoria de Imagem")}
+              <Link
+                to={`${i18n.language === "pt" ? "" : "/" + i18n.language}/consultoria-de-imagem`}
                 className="btn-forest px-8 py-4 text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2"
               >
                 <Calendar size={16} /> {t("home.consultBtn1")}
-              </button>
+              </Link>
               <button
                 onClick={() => setPage("quiz")}
                 className="btn-outline-forest px-8 py-4 text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2"
@@ -4416,7 +4420,7 @@ function BookingModal({ isOpen, onClose, service }) {
               identificar algum defeito de visão e corrigi-lo ou encaminhá-lo
               para um Oftalmologista, dependendo da patologia detetada.{" "}
               <strong>
-               A consulta é totalmente gratuita se fizer os seus óculos connosco ou se não necessitar de levar a prescrição médica. Caso pretenda levar a sua receita consigo, o exame tem o valor de 50€.
+               A consulta é gratuita quando faz os seus óculos novos na Óptica 13. Se preferir fazer apenas o exame, sem avançar para a compra, o exame tem o valor de 50€.
               </strong>
             </p>
             <p className="mb-6">
@@ -4818,114 +4822,278 @@ function BookingModal({ isOpen, onClose, service }) {
       </div>
     );
   };
-  /* EXAME DE VISTA GRATUITO — página própria (mesmo texto já usado em
-     Serviços > Consultas de Optometria), para ter URL e SEO dedicados. */
-  const ExameVistaGratuitoPage = ({ openBook }) => (
-    <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-14 fade-up">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>
-            O Nosso Cuidado
-          </p>
-          <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
-            Exame de Vista Gratuito
-          </h1>
-        </div>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-up-1">
-          <div className="relative rounded-3xl overflow-hidden shadow-xl h-[360px] lg:h-[460px] img-zoom">
-            <Img src="/fotos/scroll-exame.webp" alt="Exame de vista gratuito" className="w-full h-full object-cover" />
+  /* EXAME DE VISTA GRATUITO — página própria, com SEO dedicado (H1,
+     JSON-LD tipo Service, meta tags via PAGE_META). */
+  const ExameVistaGratuitoPage = ({ openBook }) => {
+    useEffect(() => {
+      setJsonLd("service-jsonld", {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Exame de Vista Gratuito",
+        provider: {
+          "@type": "Optician",
+          name: "Óptica 13",
+          telephone: "+351214578119",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "R. 31 de Janeiro 8-B",
+            postalCode: "2775-295",
+            addressLocality: "Parede",
+            addressCountry: "PT",
+          },
+        },
+        areaServed: "Parede, Cascais",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "EUR",
+          description: "Gratuito na compra de óculos novos na loja",
+        },
+      });
+      return () => removeJsonLd("service-jsonld");
+    }, []);
+
+    const faq = [
+      {
+        q: "Preciso de marcação prévia?",
+        a: (
+          <>
+            Sim — ligue para{" "}
+            <a href="tel:+351214578119" className="font-semibold underline" style={{ color: "var(--forest)" }}>
+              214 578 119
+            </a>{" "}
+            ou envie mensagem para o WhatsApp{" "}
+            <a href="https://wa.me/351934421310" target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: "var(--forest)" }}>
+              934 421 310
+            </a>
+            .
+          </>
+        ),
+      },
+      { q: "Quanto tempo demora a consulta?", a: "Entre 40 minutos e 1 hora." },
+      {
+        q: "E se eu não avançar para a compra de óculos?",
+        a: "O exame gratuito está associado à compra dos óculos novos na loja. Sem compra, o exame tem o custo de 50€.",
+      },
+    ];
+
+    return (
+      <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-14 fade-up">
+            <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>
+              O Nosso Cuidado
+            </p>
+            <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
+              Exame de vista gratuito em Parede
+            </h1>
+            <p className="text-base leading-relaxed mx-auto" style={{ maxWidth: 620, color: "var(--forest-light)" }}>
+              Uma avaliação completa à sua visão, com os mesmos especialistas que
+              o vão acompanhar na escolha dos óculos — sem custo, quando faz os
+              seus óculos novos na Óptica 13.
+            </p>
           </div>
-          <div className="text-base leading-relaxed" style={{ color: "#555" }}>
-            <p className="mb-4">
-              O Optometrista é um profissional da área da saúde, treinado para
-              identificar a existência de patologias oculares ou problemas
-              sensoriais através de equipamentos oftalmológicos sem o recurso a
-              medicamentos ou técnicas invasivas. Estas consultas visam
-              identificar algum defeito de visão e corrigi-lo ou encaminhá-lo
-              para um Oftalmologista, dependendo da patologia detetada.{" "}
-              <strong>
-                A consulta é totalmente gratuita se fizer os seus óculos connosco ou se não necessitar de levar a prescrição médica. Caso pretenda levar a sua receita consigo, o exame tem o valor de 50€.
-              </strong>
-            </p>
-            <p className="mb-6">
-              A Óptica 13 dispõe de tecnologia avançada e de um Optometrista
-              credenciado para que possa efetuar com segurança o seu exame de
-              visão. Assim, se começou com dificuldades em ver com as suas
-              lentes ou sente algum tipo de desconforto, dores de cabeça e
-              cansaço marque uma consulta de Optometria no nosso espaço.
-            </p>
+
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-up-1 mb-20">
+            <div className="relative rounded-3xl overflow-hidden shadow-xl h-[360px] lg:h-[460px] img-zoom">
+              <Img src="/fotos/scroll-exame.webp" alt="Exame de vista gratuito na Óptica 13" className="w-full h-full object-cover" />
+            </div>
+            <div className="text-base leading-relaxed" style={{ color: "#555" }}>
+              <h2 className="font-display text-2xl font-semibold mb-4" style={{ color: "var(--forest)" }}>
+                O que acontece na consulta
+              </h2>
+              <p>
+                Avaliamos como está a sua visão hoje — ao perto, ao longe, e se
+                há sinais de que a graduação mudou desde o último exame. A
+                consulta dura entre 40 minutos e 1 hora, consoante o caso. No
+                fim, sai com um resultado claro e, se precisar de óculos novos,
+                já sabe exatamente que graduação procurar.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-10 mb-20 fade-up-2">
+            <div className="p-8 rounded-2xl bg-white border" style={{ borderColor: "var(--mist)" }}>
+              <h2 className="font-display text-xl font-semibold mb-3" style={{ color: "var(--forest)" }}>
+                Quando é gratuito
+              </h2>
+              <p className="text-sm leading-relaxed" style={{ color: "#555" }}>
+                O exame é gratuito quando faz os seus óculos novos — graduados
+                ou de sol com graduação — na Óptica 13. Se preferir fazer
+                apenas o exame, sem avançar para a compra, o exame tem o custo
+                de 50€.
+              </p>
+            </div>
+            <div className="p-8 rounded-2xl bg-white border" style={{ borderColor: "var(--mist)" }}>
+              <h2 className="font-display text-xl font-semibold mb-3" style={{ color: "var(--forest)" }}>
+                38 anos a cuidar da visão da Parede
+              </h2>
+              <p className="text-sm leading-relaxed" style={{ color: "#555" }}>
+                Fazemos exames de vista na Parede desde 1986. Registo ERS
+                E131391. A mesma equipa que faz o exame é a que o ajuda a
+                escolher a armação a seguir.
+              </p>
+            </div>
+          </div>
+
+          <div className="mb-20 fade-up-3">
+            <h2 className="font-display text-2xl font-semibold mb-8 text-center" style={{ color: "var(--forest)" }}>
+              Perguntas frequentes
+            </h2>
+            <div className="max-w-2xl mx-auto space-y-6">
+              {faq.map((item, i) => (
+                <div key={i}>
+                  <p className="font-semibold mb-1" style={{ color: "var(--forest)" }}>{item.q}</p>
+                  <p className="text-sm leading-relaxed" style={{ color: "#555" }}>{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="text-center fade-up-4">
             <button
               onClick={() => openBook("Consulta de Optometria")}
               className="btn-forest px-8 py-4 rounded-xl font-semibold text-sm inline-flex items-center gap-2 shadow-lg transition-transform hover:-translate-y-1"
             >
               Marcar Exame Gratuito <ArrowRight size={16} />
             </button>
+            <p className="text-xs mt-4 flex items-center justify-center gap-1.5" style={{ color: "#888" }}>
+              <MapPin size={13} /> R. 31 de Janeiro 8-B, Parede
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
-  /* CONSULTORIA DE IMAGEM — página própria (mesmo texto já usado em
-     Serviços > Aconselhamento Personalizado), para ter URL e SEO dedicados. */
-  const ConsultoriaImagemPage = ({ openBook }) => (
-    <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-14 fade-up">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>
-            O Nosso Cuidado
-          </p>
-          <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
-            Consultoria de Imagem
-          </h1>
-        </div>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-up-1">
-          <div className="relative rounded-3xl overflow-hidden shadow-xl h-[360px] lg:h-[460px] img-zoom">
-            <Img src="/fotos/serv-acompanhamento.webp" alt="Consultoria de Imagem" className="w-full h-full object-cover" />
+  /* CONSULTORIA DE IMAGEM — página própria, com SEO dedicado (H1, JSON-LD
+     tipo Service com duas ofertas, meta tags via PAGE_META). */
+  const ConsultoriaImagemPage = ({ openBook }) => {
+    useEffect(() => {
+      setJsonLd("service-jsonld", {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Consultoria de Imagem",
+        provider: {
+          "@type": "Optician",
+          name: "Óptica 13",
+          telephone: "+351214578119",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "R. 31 de Janeiro 8-B",
+            postalCode: "2775-295",
+            addressLocality: "Parede",
+            addressCountry: "PT",
+          },
+        },
+        areaServed: "Parede, Cascais",
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Aconselhamento de escolha (incluído na compra de óculos)",
+            price: "0",
+            priceCurrency: "EUR",
+          },
+          {
+            "@type": "Offer",
+            name: "Consultoria de Imagem Pessoal",
+            price: "97",
+            priceCurrency: "EUR",
+          },
+        ],
+      });
+      return () => removeJsonLd("service-jsonld");
+    }, []);
+
+    return (
+      <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-14 fade-up">
+            <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>
+              Atendimento Premium
+            </p>
+            <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
+              A sua armação é a moldura do seu rosto
+            </h1>
+            <p className="text-base leading-relaxed mx-auto" style={{ maxWidth: 620, color: "var(--forest-light)" }}>
+              Escolha óculos que combinam consigo — não só com a moda do
+              momento. O aconselhamento de imagem está incluído sempre que
+              compra os seus óculos na Óptica 13.
+            </p>
           </div>
-          <div className="text-base leading-relaxed" style={{ color: "#555" }}>
-            <p className="mb-4">
-              O rosto funciona como a nossa "montra", é a primeira informação a
-              ser absorvida por aqueles com quem interagimos. Por isso, a
-              escolha da armação certa é muito importante. Embora para uns, os
-              óculos possam ser apenas um acessório, para muitos são uma
-              necessidade permanente.
-            </p>
-            <p className="mb-6">
-              Ao longo de todos os nossos anos de experiência, temos aconselhado
-              muitos clientes na escolha das armações, mas tendo como principais
-              preocupações as questões técnicas e de adaptação ao tipo de rosto,
-              garantindo que assenta corretamente no nariz.
-            </p>
-            <p className="font-semibold mb-3" style={{ color: "var(--forest)" }}>
-              Ao optar por este serviço, oferecemos-lhe:
-            </p>
-            <ul className="space-y-2 mb-6 text-sm">
-              <li className="flex items-start gap-2">
-                <div className="w-1.5 h-1.5 mt-1.5 rounded-full" style={{ background: "var(--gold)" }} />{" "}
-                <strong>Teste de Cores</strong> (paleta correspondente,
-                maquilhagem, acessórios, cabelo)
-              </li>
-              <li className="flex items-start gap-2">
-                <div className="w-1.5 h-1.5 mt-1.5 rounded-full" style={{ background: "var(--gold)" }} />{" "}
-                <strong>Análise de Estilos</strong>
-              </li>
-              <li className="flex items-start gap-2">
-                <div className="w-1.5 h-1.5 mt-1.5 rounded-full" style={{ background: "var(--gold)" }} />{" "}
-                <strong>Análise de Formato do Rosto</strong>
-              </li>
-            </ul>
+
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-up-1 mb-20">
+            <div className="relative rounded-3xl overflow-hidden shadow-xl h-[360px] lg:h-[460px] img-zoom">
+              <Img src="/fotos/serv-acompanhamento.webp" alt="Consultoria de imagem na Óptica 13" className="w-full h-full object-cover" />
+            </div>
+            <div className="text-base leading-relaxed" style={{ color: "#555" }}>
+              <h2 className="font-display text-2xl font-semibold mb-4" style={{ color: "var(--forest)" }}>
+                O que está incluído, sem custo adicional
+              </h2>
+              <p className="mb-4">
+                Sempre que compra os seus óculos na Óptica 13, a escolha é
+                acompanhada por:
+              </p>
+              <ul className="space-y-3 text-sm">
+                <li className="flex items-start gap-2">
+                  <div className="w-1.5 h-1.5 mt-1.5 rounded-full flex-shrink-0" style={{ background: "var(--gold)" }} />
+                  <span><strong>Análise Facial</strong> — estudo do formato e das proporções do seu rosto, para identificar que armações o equilibram.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <div className="w-1.5 h-1.5 mt-1.5 rounded-full flex-shrink-0" style={{ background: "var(--gold)" }} />
+                  <span><strong>Coloração Pessoal</strong> — identificação dos tons que mais valorizam a sua pele e o seu olhar.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <div className="w-1.5 h-1.5 mt-1.5 rounded-full flex-shrink-0" style={{ background: "var(--gold)" }} />
+                  <span><strong>Curadoria de Marcas</strong> — seleção dentro do nosso portefólio premium (Tom Ford, Carolina Herrera, Ray-Ban, Persol e outras) ajustada ao que a análise revelou.</span>
+                </li>
+              </ul>
+              <p className="text-sm mt-4 italic" style={{ color: "#888" }}>
+                Não é um serviço à parte que se paga: faz parte da experiência
+                de comprar óculos aqui.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-10 mb-20 fade-up-2">
+            <div className="p-8 rounded-2xl bg-white border" style={{ borderColor: "var(--mist)" }}>
+              <h2 className="font-display text-xl font-semibold mb-3" style={{ color: "var(--forest)" }}>
+                Quer ir mais longe? Consultoria de Imagem Pessoal
+              </h2>
+              <p className="text-sm leading-relaxed" style={{ color: "#555" }}>
+                Para quem quer um trabalho de imagem mais aprofundado — para
+                além da escolha dos óculos — oferecemos uma consultoria de
+                imagem pessoal, em parceria com o MindTheLook e o Pneuma
+                Institute Portugal, pelo valor de 97€.
+              </p>
+            </div>
+            <div className="p-8 rounded-2xl bg-white border" style={{ borderColor: "var(--mist)" }}>
+              <h2 className="font-display text-xl font-semibold mb-3" style={{ color: "var(--forest)" }}>
+                Como funciona o aconselhamento incluído
+              </h2>
+              <ol className="text-sm leading-relaxed space-y-2 list-decimal pl-4" style={{ color: "#555" }}>
+                <li>Vem à loja para escolher os seus óculos novos</li>
+                <li>Fazemos a análise facial e de coloração durante a própria visita</li>
+                <li>Prova guiada de armações selecionadas para o seu perfil, com explicação do porquê de cada escolha</li>
+              </ol>
+            </div>
+          </div>
+
+          <div className="text-center fade-up-3">
             <button
               onClick={() => openBook("Consultoria de Imagem")}
               className="btn-forest px-8 py-4 rounded-xl font-semibold text-sm inline-flex items-center gap-2 shadow-lg transition-transform hover:-translate-y-1"
             >
-              Marcar Consultoria de Imagem <ArrowRight size={16} />
+              Agendar Consulta <ArrowRight size={16} />
             </button>
+            <p className="text-xs mt-4 flex items-center justify-center gap-1.5" style={{ color: "#888" }}>
+              <MapPin size={13} /> R. 31 de Janeiro 8-B, Parede
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   /* COLLECTION PAGE (MEN/WOMEN) */
   const CollectionPage = ({ products: productsProp, title, eyebrow, showDiscount, showGenderFilter, showCategoryFilter, hideAttributeFilters, onProductClick, setSelectedProduct, favorites = [], onToggleFavorite }) => {
@@ -6955,13 +7123,13 @@ const PAGE_META = {
     image: SITE_URL + "/fotos/serv-acompanhamento.webp",
   },
   "consultoria-de-imagem": {
-    title: "Consultoria de Imagem | Óptica 13",
-    description: "Teste de cores, análise de estilo e de formato de rosto — a consultoria de imagem personalizada da Óptica 13 para escolher a armação certa para si.",
+    title: "Consultoria de Imagem e Visagismo | Óptica 13 MindTheLook",
+    description: "Escolha os óculos certos para o seu rosto com a consultoria de imagem da Óptica 13, em parceria com o MindTheLook. Análise facial, coloração pessoal e curadoria de marcas.",
     image: SITE_URL + "/fotos/serv-acompanhamento.webp",
   },
   "exame-de-vista-gratuito": {
-    title: "Exame de Vista Gratuito | Óptica 13",
-    description: "Marque o seu exame de vista na Óptica 13 na Parede, com Optometrista credenciado e tecnologia avançada. Gratuito ao fazer os óculos connosco.",
+    title: "Exame de Vista Gratuito em Parede | Óptica 13",
+    description: "Marque o seu exame de vista gratuito na Óptica 13, em Parede. Avaliação completa com os nossos especialistas, sem custo na compra dos seus óculos.",
     image: SITE_URL + "/fotos/scroll-exame.webp",
   },
   about: {
