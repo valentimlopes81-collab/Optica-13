@@ -12,6 +12,49 @@
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.png" />
     <title>Óptica 13 | Especialistas na sua Visão</title>
     <meta name="description" content="Na Óptica 13 na Parede cuidamos da sua visão. Marque a sua consulta gratuita, descubra a nossa coleção premium e aproveite os nossos descontos exclusivos." />
+
+    <!-- Dados estruturados (JSON-LD) da loja — presentes em todas as páginas,
+         não mudam por rota. NOTA: propositadamente sem "aggregateRating" fixo
+         (esse número muda com o tempo; ligar a uma fonte viva, ex. Google
+         Business Profile, se um dia se quiser mostrar avaliações aqui). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Optician",
+        "name": "Óptica 13",
+        "image": "https://optica13.shop/fotos/logo-optica13.png",
+        "url": "https://optica13.shop/",
+        "telephone": "+351214578119",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "R. 31 de Janeiro 8-B",
+          "postalCode": "2775-295",
+          "addressLocality": "Parede",
+          "addressCountry": "PT"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:30",
+            "closes": "19:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:30",
+            "closes": "13:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "15:00",
+            "closes": "18:00"
+          }
+        ],
+        "sameAs": ["https://www.instagram.com/optica13"]
+      }
+    </script>
   </head>
 
   <body>

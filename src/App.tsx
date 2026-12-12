@@ -2857,13 +2857,14 @@ function ExitPopup({ onClose }) {
 /* ── COOKIE BANNER (LEGALIZADO RGPD) ──────────────────────────── */
 function CookieBanner() {
   const { t } = useTranslation();
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    if (!localStorage.getItem("cookies_optica13")) {
-      setShow(true);
-    }
-  }, []);
+  // Estado inicial calculado já na primeira renderização (não num efeito
+  // depois de montar) — assim a pré-renderização em build-time e a
+  // hidratação no browser do visitante partem sempre do mesmo resultado
+  // (ambas correm num browser "limpo", sem o cookie ainda guardado), sem
+  // o aviso de "hydration mismatch" que surgia ao ligar show só depois.
+  const [show, setShow] = useState(() => {
+    try { return !localStorage.getItem("cookies_optica13"); } catch (e) { return false; }
+  });
 
   const handleCookies = (type) => {
     localStorage.setItem("cookies_optica13", type); // Guarda se foi "all" ou "essential"
@@ -3966,6 +3967,14 @@ function BookingModal({ isOpen, onClose, service }) {
 
     return (
       <div>
+        {/* H1 único da homepage — o hero é só imagem (carrossel), por isso
+           este título não tem espaço visual próprio sem desalinhar o layout
+           cuidadosamente ajustado do hero; fica "sr-only" (visível para
+           leitores de ecrã e motores de busca, sem ocupar espaço no ecrã). */}
+        <h1 className="sr-only">
+          Óptica 13 — Especialistas na Sua Visão em Parede, Cascais
+        </h1>
+
         {/* Hero — carrossel de layouts (estilo Glasshop: rosa/branco dividido) */}
         <section
           className="relative pt-16 md:pt-0"
@@ -4809,6 +4818,115 @@ function BookingModal({ isOpen, onClose, service }) {
       </div>
     );
   };
+  /* EXAME DE VISTA GRATUITO — página própria (mesmo texto já usado em
+     Serviços > Consultas de Optometria), para ter URL e SEO dedicados. */
+  const ExameVistaGratuitoPage = ({ openBook }) => (
+    <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="text-center mb-14 fade-up">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>
+            O Nosso Cuidado
+          </p>
+          <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
+            Exame de Vista Gratuito
+          </h1>
+        </div>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-up-1">
+          <div className="relative rounded-3xl overflow-hidden shadow-xl h-[360px] lg:h-[460px] img-zoom">
+            <Img src="/fotos/scroll-exame.webp" alt="Exame de vista gratuito" className="w-full h-full object-cover" />
+          </div>
+          <div className="text-base leading-relaxed" style={{ color: "#555" }}>
+            <p className="mb-4">
+              O Optometrista é um profissional da área da saúde, treinado para
+              identificar a existência de patologias oculares ou problemas
+              sensoriais através de equipamentos oftalmológicos sem o recurso a
+              medicamentos ou técnicas invasivas. Estas consultas visam
+              identificar algum defeito de visão e corrigi-lo ou encaminhá-lo
+              para um Oftalmologista, dependendo da patologia detetada.{" "}
+              <strong>
+                A consulta é totalmente gratuita se fizer os seus óculos connosco ou se não necessitar de levar a prescrição médica. Caso pretenda levar a sua receita consigo, o exame tem o valor de 50€.
+              </strong>
+            </p>
+            <p className="mb-6">
+              A Óptica 13 dispõe de tecnologia avançada e de um Optometrista
+              credenciado para que possa efetuar com segurança o seu exame de
+              visão. Assim, se começou com dificuldades em ver com as suas
+              lentes ou sente algum tipo de desconforto, dores de cabeça e
+              cansaço marque uma consulta de Optometria no nosso espaço.
+            </p>
+            <button
+              onClick={() => openBook("Consulta de Optometria")}
+              className="btn-forest px-8 py-4 rounded-xl font-semibold text-sm inline-flex items-center gap-2 shadow-lg transition-transform hover:-translate-y-1"
+            >
+              Marcar Exame Gratuito <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  /* CONSULTORIA DE IMAGEM — página própria (mesmo texto já usado em
+     Serviços > Aconselhamento Personalizado), para ter URL e SEO dedicados. */
+  const ConsultoriaImagemPage = ({ openBook }) => (
+    <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="text-center mb-14 fade-up">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>
+            O Nosso Cuidado
+          </p>
+          <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
+            Consultoria de Imagem
+          </h1>
+        </div>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-up-1">
+          <div className="relative rounded-3xl overflow-hidden shadow-xl h-[360px] lg:h-[460px] img-zoom">
+            <Img src="/fotos/serv-acompanhamento.webp" alt="Consultoria de Imagem" className="w-full h-full object-cover" />
+          </div>
+          <div className="text-base leading-relaxed" style={{ color: "#555" }}>
+            <p className="mb-4">
+              O rosto funciona como a nossa "montra", é a primeira informação a
+              ser absorvida por aqueles com quem interagimos. Por isso, a
+              escolha da armação certa é muito importante. Embora para uns, os
+              óculos possam ser apenas um acessório, para muitos são uma
+              necessidade permanente.
+            </p>
+            <p className="mb-6">
+              Ao longo de todos os nossos anos de experiência, temos aconselhado
+              muitos clientes na escolha das armações, mas tendo como principais
+              preocupações as questões técnicas e de adaptação ao tipo de rosto,
+              garantindo que assenta corretamente no nariz.
+            </p>
+            <p className="font-semibold mb-3" style={{ color: "var(--forest)" }}>
+              Ao optar por este serviço, oferecemos-lhe:
+            </p>
+            <ul className="space-y-2 mb-6 text-sm">
+              <li className="flex items-start gap-2">
+                <div className="w-1.5 h-1.5 mt-1.5 rounded-full" style={{ background: "var(--gold)" }} />{" "}
+                <strong>Teste de Cores</strong> (paleta correspondente,
+                maquilhagem, acessórios, cabelo)
+              </li>
+              <li className="flex items-start gap-2">
+                <div className="w-1.5 h-1.5 mt-1.5 rounded-full" style={{ background: "var(--gold)" }} />{" "}
+                <strong>Análise de Estilos</strong>
+              </li>
+              <li className="flex items-start gap-2">
+                <div className="w-1.5 h-1.5 mt-1.5 rounded-full" style={{ background: "var(--gold)" }} />{" "}
+                <strong>Análise de Formato do Rosto</strong>
+              </li>
+            </ul>
+            <button
+              onClick={() => openBook("Consultoria de Imagem")}
+              className="btn-forest px-8 py-4 rounded-xl font-semibold text-sm inline-flex items-center gap-2 shadow-lg transition-transform hover:-translate-y-1"
+            >
+              Marcar Consultoria de Imagem <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   /* COLLECTION PAGE (MEN/WOMEN) */
   const CollectionPage = ({ products: productsProp, title, eyebrow, showDiscount, showGenderFilter, showCategoryFilter, hideAttributeFilters, onProductClick, setSelectedProduct, favorites = [], onToggleFavorite }) => {
     const { t, i18n } = useTranslation();
@@ -4860,6 +4978,29 @@ function BookingModal({ isOpen, onClose, service }) {
         return true;
       });
     }, [products, search, filters, genderFilter, categoryFilter]);
+
+    // Dados estruturados (JSON-LD) dos produtos listados nesta página —
+    // ajuda o Google e motores de IA a perceberem nome/marca/preço de cada
+    // modelo sem terem de correr JS. Limitado a 24 para o HTML não crescer
+    // demasiado em listas longas.
+    useEffect(() => {
+      const items = filtered.slice(0, 24).map((p) => ({
+        "@type": "Product",
+        name: p.name,
+        image: p.image,
+        brand: { "@type": "Brand", name: p.brand },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "EUR",
+          price: Number(p.price).toFixed(2),
+          availability: "https://schema.org/InStock",
+        },
+      }));
+      if (items.length) {
+        setJsonLd("product-jsonld", { "@context": "https://schema.org", "@graph": items });
+      }
+      return () => removeJsonLd("product-jsonld");
+    }, [filtered]);
 
     const activeFilterCount = [filters.material, filters.color, filters.style, filters.shape].filter(Boolean).length;
     const activeChips = [
@@ -6732,47 +6873,111 @@ function BookingModal({ isOpen, onClose, service }) {
     </div>
   );
 
-/* ── SEO: título e meta description por página ─────────────── */
+/* ── SEO: título, meta description, imagem OG e canonical por página ──
+   SITE_URL é o domínio de produção — usado para construir URLs absolutos
+   (canonical, og:url, og:image) exigidos pelo Open Graph e pelos crawlers.
+   upsertHeadTag/setJsonLd escrevem diretamente no <head>, tal como já se
+   fazia aqui para o <title>/meta description — sem bibliotecas novas. */
+const SITE_URL = "https://optica13.shop";
+
+function upsertHeadTag(selector, tagName, attrs) {
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement(tagName);
+    Object.entries(attrs).forEach(([k, v]) => {
+      if (k !== "content" && k !== "href") el.setAttribute(k, v);
+    });
+    document.head.appendChild(el);
+  }
+  if (attrs.content !== undefined) el.setAttribute("content", attrs.content);
+  if (attrs.href !== undefined) el.setAttribute("href", attrs.href);
+  return el;
+}
+
+function setJsonLd(id, data) {
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.id = id;
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(data);
+}
+
+function removeJsonLd(id) {
+  document.getElementById(id)?.remove();
+}
+
 const PAGE_META = {
   home: {
     title: "Óptica 13 | Especialistas na sua Visão",
     description: "Na Óptica 13 na Parede cuidamos da sua visão. Marque a sua consulta gratuita, descubra a nossa coleção premium e aproveite os nossos descontos exclusivos.",
+    image: SITE_URL + "/fotos/front-cuidado.webp",
   },
   services: {
     title: "Serviços | Óptica 13",
     description: "Optometria, contactologia, certificados de condução e mais. Conheça os serviços especializados da Óptica 13 na Parede.",
+    image: SITE_URL + "/fotos/serv-acompanhamento.webp",
   },
   vantagens: {
     title: "Vantagens e Benefícios | Óptica 13",
     description: "Seguros, pagamentos facilitados, ótica ao domicílio e outras vantagens exclusivas para os clientes da Óptica 13.",
+    image: SITE_URL + "/fotos/vant-openday.webp",
   },
   mindthelook: {
     title: "Coleção MindTheLook | Óptica 13",
     description: "Descubra a coleção MindTheLook na Óptica 13. Armações e óculos de sol premium para homem e mulher, das melhores marcas.",
+    image: SITE_URL + "/fotos/front-mindthelook.webp",
   },
   outlet: {
     title: "Outlet | Óptica 13",
     description: "Óculos premium com desconto na Óptica 13. Modelos de coleções anteriores com preços de saldo, por tempo limitado.",
+    image: SITE_URL + "/fotos/front-outlet.webp",
   },
   saldos: {
     title: "Saldos | Óptica 13",
     description: "Liquidação de stock na Óptica 13: aros e óculos de sol de várias marcas com 50% de desconto, até esgotar. Disponíveis em loja.",
+    image: SITE_URL + "/fotos/scroll-outlet.webp",
   },
   quiz: {
     title: "Quiz de Estilo | Óptica 13",
     description: "Não sabe quais os óculos que lhe ficam melhor? Faça o nosso quiz interativo e descubra o seu par perfeito em minutos.",
+    image: SITE_URL + "/fotos/serv-acompanhamento.webp",
+    // O URL canónico passa a ser /quiz-de-estilo — o /quiz continua a
+    // funcionar (todos os botões internos já usam "quiz"), mas declara-se
+    // a si próprio como versão alternativa do mesmo conteúdo.
+    canonicalOverride: "quiz-de-estilo",
+  },
+  "quiz-de-estilo": {
+    title: "Quiz de Estilo | Óptica 13",
+    description: "Não sabe quais os óculos que lhe ficam melhor? Faça o nosso quiz interativo e descubra o seu par perfeito em minutos.",
+    image: SITE_URL + "/fotos/serv-acompanhamento.webp",
+  },
+  "consultoria-de-imagem": {
+    title: "Consultoria de Imagem | Óptica 13",
+    description: "Teste de cores, análise de estilo e de formato de rosto — a consultoria de imagem personalizada da Óptica 13 para escolher a armação certa para si.",
+    image: SITE_URL + "/fotos/serv-acompanhamento.webp",
+  },
+  "exame-de-vista-gratuito": {
+    title: "Exame de Vista Gratuito | Óptica 13",
+    description: "Marque o seu exame de vista na Óptica 13 na Parede, com Optometrista credenciado e tecnologia avançada. Gratuito ao fazer os óculos connosco.",
+    image: SITE_URL + "/fotos/scroll-exame.webp",
   },
   about: {
     title: "Sobre Nós | Óptica 13",
     description: "Conheça a Óptica 13, na vila da Parede desde 1986. A nossa história, missão e equipa dedicada à sua visão.",
+    image: SITE_URL + "/fotos/sobre-1.webp",
   },
   contact: {
     title: "Contactos | Óptica 13",
     description: "Contacte a Óptica 13 na Parede. Telefone, morada, horário e formulário de contacto.",
+    image: SITE_URL + "/fotos/logo-optica13.png",
   },
   terms: {
     title: "Termos e Privacidade | Óptica 13",
     description: "Termos e condições, política de privacidade, envios e devoluções da Óptica 13.",
+    image: SITE_URL + "/fotos/logo-optica13.png",
   },
 };
 
@@ -6842,15 +7047,34 @@ function MainLayout({ lng = "pt" }) {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  // Atualiza o <title> e a meta description por página, para SEO e partilhas.
-  // Para subpáginas (ex.: /saldos/<slug>) usa a chave base (saldos).
+  // Atualiza o <title>, meta description, canonical e Open Graph por página,
+  // para SEO e para as pré-visualizações ao partilhar o link (WhatsApp,
+  // Instagram, etc.). Para subpáginas (ex.: /saldos/<slug>) usa a chave
+  // base (saldos), mas o canonical/og:url usam sempre o URL completo real.
   useEffect(() => {
     const baseKey = page.split("/")[0];
     const meta = PAGE_META[page] || PAGE_META[baseKey] || PAGE_META.home;
     document.title = meta.title;
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) descTag.setAttribute("content", meta.description);
-  }, [page]);
+
+    const canonicalPath = meta.canonicalOverride
+      ? prefix + "/" + meta.canonicalOverride
+      : prefix + rel;
+    const canonicalUrl = SITE_URL + (canonicalPath || "/");
+
+    upsertHeadTag('link[rel="canonical"]', "link", { rel: "canonical", href: canonicalUrl });
+    upsertHeadTag('meta[property="og:title"]', "meta", { property: "og:title", content: meta.title });
+    upsertHeadTag('meta[property="og:description"]', "meta", { property: "og:description", content: meta.description });
+    upsertHeadTag('meta[property="og:image"]', "meta", { property: "og:image", content: meta.image || SITE_URL + "/fotos/logo-optica13.png" });
+    upsertHeadTag('meta[property="og:type"]', "meta", { property: "og:type", content: "website" });
+    upsertHeadTag('meta[property="og:url"]', "meta", { property: "og:url", content: canonicalUrl });
+
+    // Sinal para o script de pré-renderização (scripts/prerender.mjs): só
+    // depois disto é que o <head> e o conteúdo da rota atual estão prontos
+    // para serem capturados como HTML estático.
+    document.documentElement.setAttribute("data-prerender-ready", "true");
+  }, [page, prefix, rel]);
 
   // Deep-link dos Saldos: /saldos/<slug> abre o template de produto (modal)
   // correspondente. Permite partilhar o URL direto de cada artigo.
@@ -7002,6 +7226,9 @@ const openBook = (service = "Consulta Geral") => {
             <Route path="men" element={<Navigate to={`${prefix}/mindthelook?genero=homem`} replace />} />
             <Route path="women" element={<Navigate to={`${prefix}/mindthelook?genero=mulher`} replace />} />
             <Route path="quiz" element={<QuizPage onSelectProduct={setSelectedProduct} />} />
+            <Route path="quiz-de-estilo" element={<QuizPage onSelectProduct={setSelectedProduct} />} />
+            <Route path="consultoria-de-imagem" element={<ConsultoriaImagemPage openBook={openBook} />} />
+            <Route path="exame-de-vista-gratuito" element={<ExameVistaGratuitoPage openBook={openBook} />} />
             <Route path="about" element={<AboutPage setPage={setPage} />} />
             <Route path="contact" element={<ContactPage openBook={openBook} />} />
             <Route path="terms" element={<TermsPage />} />
