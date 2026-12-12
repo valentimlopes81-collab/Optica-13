@@ -5,7 +5,8 @@
 // /index.html em vercel.json só entra se não houver ficheiro correspondente),
 // por isso um crawler sem JavaScript passa a ver o conteúdo real na primeira
 // resposta, sem depender de o browser correr a aplicação.
-import puppeteer from "puppeteer";
+import puppeteer from "puppeteer-core";
+import chromium from "@sparticuz/chromium";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -57,12 +58,22 @@ async function main() {
   }
 
   const server = await startServer();
-  const launchOpts = {
-    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
-  };
-  // Só usado localmente em ambientes sem download de Chromium disponível —
-  // em produção (Vercel) o puppeteer usa o Chromium que ele próprio instala.
-  if (process.env.PUPPETEER_EXECUTABLE_PATH) launchOpts.executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;
+  // @sparticuz/chromium traz um Chromium compilado especificamente para
+  // ambientes mínimos tipo Vercel/Lambda (sem as bibliotecas do sistema que
+  // o Chrome normal precisa, como libnspr4/libnss3, que esses builds não
+  // têm). Em desenvolvimento local, se houver um Chrome já instalado
+  // (PUPPETEER_EXECUTABLE_PATH), usa-se esse em vez de descarregar outro.
+  const launchOpts = process.env.PUPPETEER_EXECUTABLE_PATH
+    ? {
+        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+        args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+        headless: true,
+      }
+    : {
+        executablePath: await chromium.executablePath(),
+        args: chromium.args,
+        headless: chromium.headless,
+      };
   const browser = await puppeteer.launch(launchOpts);
 
   let ok = 0;
