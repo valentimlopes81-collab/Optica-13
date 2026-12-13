@@ -5157,11 +5157,20 @@ function BookingModal({ isOpen, onClose, service }) {
         name: p.name,
         image: p.image,
         brand: { "@type": "Brand", name: p.brand },
+        // Descrição simples e honesta, construída só a partir de dados já
+        // confirmados (nome, marca) — sem inventar especificações técnicas.
+        // NOTA: propositadamente sem "review"/"aggregateRating" — a loja
+        // não tem sistema de reviews por produto instalado; inventar uma
+        // nota/contagem violaria as políticas de dados estruturados do
+        // Google (conteúdo enganoso).
+        description: `${p.name}, da marca ${p.brand}, disponível na Óptica 13.`,
         offers: {
           "@type": "Offer",
           priceCurrency: "EUR",
           price: Number(p.price).toFixed(2),
           availability: "https://schema.org/InStock",
+          hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
+          shippingDetails: SHIPPING_DETAILS,
         },
       }));
       if (items.length) {
@@ -7076,6 +7085,43 @@ function setJsonLd(id, data) {
 function removeJsonLd(id) {
   document.getElementById(id)?.remove();
 }
+
+/* ── Devolução e envio, para o JSON-LD "Offer" dos produtos ──────────────
+   Política de devolução: mesmo texto já publicado em /terms ("Política de
+   Devoluções", Decreto-Lei n.º 24/2014) — 14 dias, só para compras online
+   (produtos sem graduação), custos de envio da devolução a cargo do
+   cliente salvo defeito/erro da loja. Se o texto de /terms mudar, atualizar
+   aqui também (não há ligação automática entre os dois). */
+const MERCHANT_RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "PT",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 14,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/ReturnShippingFees",
+};
+
+/* ⚠️ VALOR FIXO — ATUALIZAR À MÃO sempre que o preço/prazo de envio mudar
+   no Shopify. Lido manualmente numa simulação de checkout (não há ligação
+   viva à API de Shipping Rates do Shopify); última verificação: dez/2026.
+   Âmbito: só Portugal Continental. As Ilhas (Açores e Madeira) são
+   servidas por uma transportadora diferente (ver /terms, "Política de
+   Envios") e o preço para lá não foi confirmado — por isso ficam de fora
+   deste schema, para não prometer um preço/prazo que não se aplica a todo
+   o país. */
+const SHIPPING_DETAILS = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: "4.90", currency: "EUR" },
+  shippingDestination: {
+    "@type": "DefinedRegion",
+    addressCountry: "PT",
+    addressRegion: ["Norte", "Centro", "Área Metropolitana de Lisboa", "Alentejo", "Algarve"],
+  },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 4, unitCode: "DAY" },
+  },
+};
 
 const PAGE_META = {
   home: {
