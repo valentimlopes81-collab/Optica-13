@@ -38,6 +38,26 @@ import {
   BookMarked,
 } from "lucide-react";
 
+/* ── DATA DE FUNDAÇÃO DA ÓPTICA 13 ─────────────────────────────
+   Única fonte de verdade para "X anos de experiência" em todo o site
+   (homepage, /exame-de-vista-gratuito, Sobre Nós, e as 5 línguas) — nunca
+   escrever um número de anos à mão, usar sempre YEARS_IN_BUSINESS.
+   Como o site é pré-renderizado no build (ver scripts/prerender.mjs), o
+   número só atualiza no deploy seguinte a cada aniversário — por exemplo,
+   passa de 40 para 41 no primeiro deploy a partir de 24/07/2027. */
+const FOUNDING_DATE = { year: 1986, month: 7, day: 24 }; // 24 de julho de 1986
+
+function yearsSinceFounding(now = new Date()) {
+  let years = now.getFullYear() - FOUNDING_DATE.year;
+  const hadAnniversaryThisYear =
+    now.getMonth() + 1 > FOUNDING_DATE.month ||
+    (now.getMonth() + 1 === FOUNDING_DATE.month && now.getDate() >= FOUNDING_DATE.day);
+  if (!hadAnniversaryThisYear) years -= 1;
+  return years;
+}
+
+const YEARS_IN_BUSINESS = yearsSinceFounding();
+
 /* ── HELPERS ────────────────────────────────────────────────── */
 function Img({ src, alt, className, style, priority = false, fallbackSrc }) {
   const [err, setErr] = useState(false);
@@ -79,10 +99,14 @@ function Img({ src, alt, className, style, priority = false, fallbackSrc }) {
   );
 }
 
-/* Anima um número a contar a partir de 0 quando entra no viewport */
+/* Anima um número a contar a partir de 0 quando entra no viewport.
+   O valor inicial é sempre "end" (nunca 0) — é o que fica no HTML
+   pré-renderizado (sem JS não há animação, por isso tem de já mostrar o
+   número certo) e também o que aparece no instante antes da animação
+   arrancar. Só ao entrar no ecrã é que volta a 0 e conta até "end". */
 function CountUp({ end, duration = 1500, className, style }) {
   const ref = useRef(null);
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(end);
   const started = useRef(false);
 
   useEffect(() => {
@@ -99,6 +123,7 @@ function CountUp({ end, duration = 1500, className, style }) {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !started.current) {
             started.current = true;
+            setValue(0);
             const start = performance.now();
             const tick = (now) => {
               const progress = Math.min((now - start) / duration, 1);
@@ -4368,11 +4393,11 @@ function BookingModal({ isOpen, onClose, service }) {
                 {t("home.sobreTitlePre")} <br /><em style={{ fontStyle: "italic", fontWeight: 400 }}>{t("home.sobreTitleEm")}</em>
               </h2>
               <p className="text-base leading-relaxed mb-9" style={{ maxWidth: 460, color: "var(--forest-light)" }}>
-                {t("home.sobrePara")}
+                {t("home.sobrePara", { anos: YEARS_IN_BUSINESS })}
               </p>
               <div className="flex flex-wrap gap-x-12 gap-y-5 mb-10">
                 {[
-                  ["38", t("home.stat1")],
+                  [String(YEARS_IN_BUSINESS), t("home.stat1")],
                   ["+15", t("home.stat2")],
                   ["ERS", t("home.stat3")],
                 ].map(([n, l]) => (
@@ -4926,7 +4951,7 @@ function BookingModal({ isOpen, onClose, service }) {
             </div>
             <div className="p-8 rounded-2xl bg-white border" style={{ borderColor: "var(--mist)" }}>
               <h2 className="font-display text-xl font-semibold mb-3" style={{ color: "var(--forest)" }}>
-                38 anos a cuidar da visão da Parede
+                {YEARS_IN_BUSINESS} anos a cuidar da visão da Parede
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: "#555" }}>
                 Fazemos exames de vista na Parede desde 1986. Registo ERS
@@ -5085,6 +5110,150 @@ function BookingModal({ isOpen, onClose, service }) {
               className="btn-forest px-8 py-4 rounded-xl font-semibold text-sm inline-flex items-center gap-2 shadow-lg transition-transform hover:-translate-y-1"
             >
               Agendar Consulta <ArrowRight size={16} />
+            </button>
+            <p className="text-xs mt-4 flex items-center justify-center gap-1.5" style={{ color: "#888" }}>
+              <MapPin size={13} /> R. 31 de Janeiro 8-B, Parede
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  /* SEGUROS E ACORDOS — página própria, para os nomes das seguradoras
+     ficarem no HTML pré-renderizado (antes só existiam dentro de um modal
+     que só abria com JavaScript). Substitui o antigo modal de /vantagens;
+     "Ver Seguros e Acordos" passou a ligar aqui. */
+  const SegurosEAcordosPage = ({ openBook }) => {
+    const acordosDiretos = [
+      { nome: "Multicare", novo: true },
+      { nome: "Médis" },
+      { nome: "AdvanceCare" },
+      { nome: "Allianz" },
+      { nome: "Tranquilidade" },
+      { nome: "Victoria" },
+      { nome: "Future Healthcare" },
+    ];
+    // Entidades que já estavam na lista de acordos diretos antes desta
+    // alteração e não entram na nova lista oficial — mantidas aqui (não
+    // apagadas), para o dono do site confirmar se continuam válidas.
+    const outrosProtocolos = ["BES Seguros", "Ageas", "Lusitânia Seguros", "Açoreana Seguros", "CGD"];
+
+    return (
+      <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="text-center mb-14 fade-up">
+            <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>
+              Benefícios Exclusivos
+            </p>
+            <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
+              Seguros de saúde com acordo direto na Óptica 13, Parede
+            </h1>
+            <p className="text-base leading-relaxed mx-auto" style={{ maxWidth: 640, color: "var(--forest-light)" }}>
+              Temos acordo direto com Multicare, Médis, AdvanceCare, Allianz,
+              Tranquilidade, Victoria e Future Healthcare. A comparticipação é
+              feita na loja e paga só a sua parte. Traga o cartão do seguro. O
+              exame de vista é gratuito na compra dos óculos.
+            </p>
+          </div>
+
+          <div className="mb-14 fade-up-1">
+            <div className="flex items-center gap-3 mb-5 justify-center">
+              <Shield size={22} style={{ color: "var(--gold)" }} />
+              <h2 className="font-display text-2xl font-semibold" style={{ color: "var(--forest)" }}>
+                Acordos Diretos
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2 justify-center mb-4">
+              {acordosDiretos.map(({ nome, novo }) => (
+                <span
+                  key={nome}
+                  className="px-4 py-2 rounded-lg text-sm font-bold border shadow-sm flex items-center gap-2"
+                  style={{ borderColor: novo ? "var(--gold)" : "var(--mist)", color: "var(--forest)", background: "white" }}
+                >
+                  {nome}
+                  {novo && (
+                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold text-white" style={{ background: "var(--gold)" }}>
+                      NOVO
+                    </span>
+                  )}
+                </span>
+              ))}
+            </div>
+            <p className="text-[11px] leading-tight text-center mx-auto" style={{ color: "#999", maxWidth: 520 }}>
+              (*) O desconto direto do benefício depende das condições da
+              apólice contratada com a sua entidade seguradora. Informe-se
+              sobre as condições da mesma.
+            </p>
+          </div>
+
+          {outrosProtocolos.length > 0 && (
+            <div className="mb-14 fade-up-2">
+              <h2 className="font-display text-xl font-semibold mb-4 text-center" style={{ color: "var(--forest)" }}>
+                Outros protocolos
+              </h2>
+              <div className="flex flex-wrap gap-2 justify-center">
+                {outrosProtocolos.map((nome) => (
+                  <span
+                    key={nome}
+                    className="px-4 py-2 rounded-lg text-sm font-bold border shadow-sm"
+                    style={{ borderColor: "var(--mist)", color: "var(--forest)", background: "white" }}
+                  >
+                    {nome}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mb-14 fade-up-3 p-8 rounded-2xl bg-white border" style={{ borderColor: "var(--mist)" }}>
+            <div className="flex items-center gap-3 mb-4">
+              <Award size={22} style={{ color: "var(--gold)" }} />
+              <h2 className="font-display text-xl font-semibold" style={{ color: "var(--forest)" }}>
+                Protocolos de Desconto
+              </h2>
+            </div>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: "#555" }}>
+              A Óptica 13 tem também protocolos de desconto com várias
+              entidades associadas, garantindo-lhe:
+            </p>
+            <ul className="space-y-3 mb-6 p-5 rounded-xl border" style={{ background: "#f8f9fa", borderColor: "var(--mist)" }}>
+              <li className="flex items-start gap-2 text-sm">
+                <CheckCircle size={16} className="flex-shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />
+                <span><strong>10% de desconto</strong> em lentes de contacto e produtos de contactologia.</span>
+              </li>
+              <li className="flex items-start gap-2 text-sm">
+                <CheckCircle size={16} className="flex-shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />
+                <span><strong>15% de desconto</strong> em óculos de sol.</span>
+              </li>
+              <li className="flex items-start gap-2 text-sm">
+                <CheckCircle size={16} className="flex-shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />
+                <span><strong>20% de desconto</strong> em óculos graduados.</span>
+              </li>
+            </ul>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {["Medicare", "Multicare", "ADM", "SAMS", "ACP", "SAD GNR", "ADSE"].map((seg) => (
+                <span
+                  key={seg}
+                  className="px-4 py-2 rounded-lg text-xs font-bold border shadow-sm"
+                  style={{ borderColor: "var(--mist)", color: "var(--forest)", background: "white" }}
+                >
+                  {seg}
+                </span>
+              ))}
+            </div>
+            <p className="text-[11px] leading-tight" style={{ color: "#999" }}>
+              (Descontos não acumuláveis com outras promoções, campanhas ou
+              descontos em vigor).
+            </p>
+          </div>
+
+          <div className="text-center fade-up-4">
+            <button
+              onClick={() => openBook("Consulta de Optometria")}
+              className="btn-forest px-8 py-4 rounded-xl font-semibold text-sm inline-flex items-center gap-2 shadow-lg transition-transform hover:-translate-y-1"
+            >
+              Marcar Exame <ArrowRight size={16} />
             </button>
             <p className="text-xs mt-4 flex items-center justify-center gap-1.5" style={{ color: "#888" }}>
               <MapPin size={13} /> R. 31 de Janeiro 8-B, Parede
@@ -6147,7 +6316,8 @@ function BookingModal({ isOpen, onClose, service }) {
   };
    /* VANTAGENS PAGE */
   const VantagensPage = () => {
-    const [showSeguros, setShowSeguros] = useState(false);
+    const { i18n } = useTranslation();
+    const prefix = i18n.language === "pt" ? "" : "/" + i18n.language;
 
     return (
       <div
@@ -6212,6 +6382,17 @@ function BookingModal({ isOpen, onClose, service }) {
                 highlight: "Mais de 15 Entidades Parceiras",
                 img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=400&fit=crop",
                 isAction: true, // Identifica que este cartão tem um botão especial
+                // Nomes sempre no HTML (não só dentro de um modal), para
+                // quem pesquisar "ótica Multicare Parede" encontrar a
+                // página — ver também /seguros-e-acordos.
+                actionNote: (
+                  <>
+                    Acordo direto: Multicare{" "}
+                    <strong style={{ color: "var(--gold)" }}>(Novo)</strong>,
+                    Médis, AdvanceCare, Allianz, Tranquilidade, Victoria e
+                    Future Healthcare.
+                  </>
+                ),
               },
               {
                 icon: Sparkles,
@@ -6263,13 +6444,20 @@ function BookingModal({ isOpen, onClose, service }) {
                   </p>
 
                 {v.isAction ? (
-                    <button
-                      onClick={() => setShowSeguros(true)}
-                      className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider mt-auto transition-all shadow-md flex items-center justify-center gap-2"
-                      style={{ background: "var(--gold)", color: "white" }}
-                    >
-                      Ver Seguros e Acordos <ChevronRight size={14} />
-                    </button>
+                    <>
+                      {v.actionNote && (
+                        <p className="text-xs leading-relaxed mb-4" style={{ color: "#888" }}>
+                          {v.actionNote}
+                        </p>
+                      )}
+                      <Link
+                        to={`${prefix}/seguros-e-acordos`}
+                        className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider mt-auto transition-all shadow-md flex items-center justify-center gap-2"
+                        style={{ background: "var(--gold)", color: "white" }}
+                      >
+                        Ver Seguros e Acordos <ChevronRight size={14} />
+                      </Link>
+                    </>
                   ) : v.isApp ? (
                     <div className="flex gap-2 mt-auto">
                       <a
@@ -6307,196 +6495,11 @@ function BookingModal({ isOpen, onClose, service }) {
 
         </div>
 
-        {/* MODAL DE SEGUROS E PROTOCOLOS */}
-        {showSeguros && (
-          <div
-            className="modal-backdrop fixed inset-0 z-[200] flex items-center justify-center p-4"
-            style={{
-              background: "rgba(10,20,15,0.85)",
-              backdropFilter: "blur(8px)",
-            }}
-            onClick={() => setShowSeguros(false)}
-          >
-            <div
-              className="relative rounded-2xl overflow-hidden max-w-2xl w-full fade-up flex flex-col"
-              style={{ background: "var(--cream)", maxHeight: "90vh" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div
-                className="p-6 border-b flex items-center justify-between sticky top-0 bg-white z-10"
-                style={{ borderColor: "var(--mist)" }}
-              >
-                <h2
-                  className="font-display text-2xl font-semibold"
-                  style={{ color: "var(--forest)" }}
-                >
-                  Seguros e Protocolos
-                </h2>
-                <button
-                  onClick={() => setShowSeguros(false)}
-                  className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:bg-gray-100"
-                  style={{ background: "var(--mist)" }}
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="p-6 md:p-10 overflow-y-auto scrollbar-hide">
-                {/* Acordos Diretos */}
-                <div className="mb-10">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Shield size={24} style={{ color: "var(--gold)" }} />
-                    <h3
-                      className="font-display text-2xl font-semibold"
-                      style={{ color: "var(--forest)" }}
-                    >
-                      Acordos Diretos
-                    </h3>
-                  </div>
-                  <p
-                    className="text-sm leading-relaxed mb-5"
-                    style={{ color: "#555" }}
-                  >
-                    A Óptica 13 dispõe de acordos diretos(*) com as seguintes
-                    entidades.{" "}
-                    <strong>A comparticipação é direta na loja</strong>, ou
-                    seja, o benefício do seguro é imediatamente retirado no ato
-                    da compra.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {[
-                      "Advancecare",
-                      "Victória",
-                      "Future Health Care",
-                      "Tranquilidade",
-                      "Allianz",
-                      "BES Seguros",
-                      "Ageas",
-                      "Lusitânia Seguros",
-                      "Açoreana Seguros",
-                      "Médis",
-                      "CGD",
-                    ].map((seg) => (
-                      <span
-                        key={seg}
-                        className="px-4 py-2 rounded-lg text-xs font-bold border shadow-sm"
-                        style={{
-                          borderColor: "var(--mist)",
-                          color: "var(--forest)",
-                          background: "white",
-                        }}
-                      >
-                        {seg}
-                      </span>
-                    ))}
-                  </div>
-                  <p
-                    className="text-[11px] leading-tight"
-                    style={{ color: "#999" }}
-                  >
-                    (*) O desconto direto do benefício depende das condições da
-                    apólice contratada com a sua entidade seguradora. Informe-se
-                    sobre as condições da mesma.
-                  </p>
-                </div>
-
-                <div
-                  className="w-full h-px mb-10"
-                  style={{ background: "var(--mist)" }}
-                ></div>
-
-                {/* Protocolos de Desconto */}
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <Award size={24} style={{ color: "var(--gold)" }} />
-                    <h3
-                      className="font-display text-2xl font-semibold"
-                      style={{ color: "var(--forest)" }}
-                    >
-                      Protocolos de Desconto
-                    </h3>
-                  </div>
-                  <p
-                    className="text-sm leading-relaxed mb-4"
-                    style={{ color: "#555" }}
-                  >
-                    A Óptica 13 tem também protocolos de desconto com várias
-                    entidades associadas, garantindo-lhe:
-                  </p>
-                  <ul
-                    className="space-y-3 mb-6 p-5 rounded-xl border"
-                    style={{
-                      background: "#f8f9fa",
-                      borderColor: "var(--mist)",
-                    }}
-                  >
-                    <li className="flex items-start gap-2 text-sm">
-                      <CheckCircle
-                        size={16}
-                        className="flex-shrink-0 mt-0.5"
-                        style={{ color: "var(--gold)" }}
-                      />
-                      <span>
-                        <strong>10% de desconto</strong> em lentes de contacto e
-                        produtos de contactologia.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2 text-sm">
-                      <CheckCircle
-                        size={16}
-                        className="flex-shrink-0 mt-0.5"
-                        style={{ color: "var(--gold)" }}
-                      />
-                      <span>
-                        <strong>15% de desconto</strong> em óculos de sol.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2 text-sm">
-                      <CheckCircle
-                        size={16}
-                        className="flex-shrink-0 mt-0.5"
-                        style={{ color: "var(--gold)" }}
-                      />
-                      <span>
-                        <strong>20% de desconto</strong> em óculos graduados.
-                      </span>
-                    </li>
-                  </ul>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {[
-                      "Medicare",
-                      "Multicare",
-                      "ADM",
-                      "SAMS",
-                      "ACP",
-                      "SAD GNR",
-                      "ADSE",
-                    ].map((seg) => (
-                      <span
-                        key={seg}
-                        className="px-4 py-2 rounded-lg text-xs font-bold border shadow-sm"
-                        style={{
-                          borderColor: "var(--mist)",
-                          color: "var(--forest)",
-                          background: "white",
-                        }}
-                      >
-                        {seg}
-                      </span>
-                    ))}
-                  </div>
-                  <p
-                    className="text-[11px] leading-tight"
-                    style={{ color: "#999" }}
-                  >
-                    (Descontos não acumuláveis com outras promoções, campanhas
-                    ou descontos em vigor).
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* O antigo modal "Seguros e Protocolos" (só abria com JavaScript,
+           por isso invisível para crawlers) foi substituído pela página
+           própria /seguros-e-acordos — ver mais abaixo, componente
+           SegurosEAcordosPage — que tem o mesmo conteúdo, já no HTML
+           pré-renderizado. */}
       </div>
     );
   };
@@ -6705,7 +6708,7 @@ function BookingModal({ isOpen, onClose, service }) {
             className="font-display text-3xl md:text-4xl font-semibold mb-10 max-w-3xl mx-auto relative z-10"
             style={{ color: "var(--forest)", lineHeight: 1.3 }}
           >
-            Temos <CountUp end={38} /> anos de especialização na ótica, totalmente focados em
+            Temos <CountUp end={YEARS_IN_BUSINESS} /> anos de especialização na ótica, totalmente focados em
             satisfazer as suas necessidades.
           </h2>
 
@@ -7178,6 +7181,11 @@ const PAGE_META = {
     description: "Marque o seu exame de vista gratuito na Óptica 13, em Parede. Avaliação completa com os nossos especialistas, sem custo na compra dos seus óculos.",
     image: SITE_URL + "/fotos/scroll-exame.webp",
   },
+  "seguros-e-acordos": {
+    title: "Seguros de Saúde com Acordo Direto | Óptica 13 Parede",
+    description: "Acordo direto com Multicare, Médis, AdvanceCare, Allianz, Tranquilidade, Victoria e Future Healthcare. Comparticipação na loja, na Parede.",
+    image: SITE_URL + "/fotos/vant-seguranca.webp",
+  },
   about: {
     title: "Sobre Nós | Óptica 13",
     description: "Conheça a Óptica 13, na vila da Parede desde 1986. A nossa história, missão e equipa dedicada à sua visão.",
@@ -7443,6 +7451,7 @@ const openBook = (service = "Consulta Geral") => {
             <Route path="quiz-de-estilo" element={<QuizPage onSelectProduct={setSelectedProduct} />} />
             <Route path="consultoria-de-imagem" element={<ConsultoriaImagemPage openBook={openBook} />} />
             <Route path="exame-de-vista-gratuito" element={<ExameVistaGratuitoPage openBook={openBook} />} />
+            <Route path="seguros-e-acordos" element={<SegurosEAcordosPage openBook={openBook} />} />
             <Route path="about" element={<AboutPage setPage={setPage} />} />
             <Route path="contact" element={<ContactPage openBook={openBook} />} />
             <Route path="terms" element={<TermsPage />} />
