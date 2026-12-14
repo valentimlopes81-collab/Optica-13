@@ -16,6 +16,7 @@ export const PT_ROUTES = [
   { path: "/services", priority: "0.7" },
   { path: "/consultoria-de-imagem", priority: "0.7" },
   { path: "/exame-de-vista-gratuito", priority: "0.7" },
+  { path: "/seguros-e-acordos", priority: "0.6" },
   { path: "/vantagens", priority: "0.6" },
   { path: "/contact", priority: "0.6" },
   { path: "/about", priority: "0.5" },
