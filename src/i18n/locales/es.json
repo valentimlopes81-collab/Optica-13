@@ -90,49 +90,334 @@
     "switchLink": "Cambiar",
     "switchedToVera": "ahora hablando con Vera",
     "switchedToRodrigo": "ahora hablando con Rodrigo",
-    "handoffToVera": "Esa pregunta es más para Vera, nuestra especialista en producto. 🙂",
-    "handoffToRodrigo": "Esa pregunta es más para Rodrigo, nuestro especialista en salud ocular y citas. 🙂",
     "placeholder": "Escriba aquí…",
-    "outraCoisa": "Otra cosa",
-    "fallbackReply": "Mmm, no estoy seguro de lo que busca. 🙂 Puede elegir una de las opciones de arriba — o, si lo prefiere, hablar con nosotros directamente.",
-    "fallbackLink": "Hablar con nosotros",
     "vera": {
       "name": "Vera",
       "role": "Asesoramiento de producto",
       "desc": "Gafas de sol, colecciones, rebajas y el estilo ideal para usted.",
       "cta": "Hablar con Vera",
-      "greeting": "¡Hola! Soy Vera 👋 Le ayudo a encontrar las gafas perfectas. ¿Qué busca?",
-      "quizCta": "Hacer el quiz de estilo"
+      "greeting": "¡Hola! Soy Vera, la asistente virtual de Óptica 13. ¿Qué busca?"
     },
     "rodrigo": {
       "name": "Rodrigo",
       "role": "Salud ocular y citas",
       "desc": "Dudas sobre su visión, citas y horarios de la tienda.",
       "cta": "Hablar con Rodrigo",
-      "greeting": "¡Hola! Soy Rodrigo 👋 Estoy aquí para dudas de salud ocular y citas. ¿Cómo puedo ayudar?"
+      "greeting": "¡Hola! Soy Rodrigo, el asistente virtual de Óptica 13. ¿En qué puedo ayudarle?"
     },
-    "labels": {
-      "sol": "Gafas de sol",
-      "saldos": "Ver rebajas/ofertas",
-      "colecao": "Ver la colección MindTheLook",
-      "estilo": "Descubrir mi estilo",
-      "graduados": "Gafas graduadas",
-      "consulta": "Reservar cita",
-      "lentes_contacto": "Lentes de contacto",
-      "seguros_protocolos": "Seguros y protocolos",
-      "contactos": "Horarios y tiendas"
+    "virtual": "Asistente virtual",
+    "e": "y",
+    "enviar": "Enviar",
+    "conversaRotulo": "Conversación con el asistente",
+    "foraDeHoras": "Ahora mismo la tienda está cerrada: el equipo responderá cuando abra.",
+    "botoes": {
+      "whatsapp": "WhatsApp",
+      "telefone": "Llamar a la tienda",
+      "equipa": "Hablar con el equipo",
+      "galeria": "Ver galería",
+      "marcar": "Solicitar cita",
+      "escolher": "Ayúdeme a elegir",
+      "verModelo": "Ver modelo",
+      "112": "Llamar al 112",
+      "sns24": "Llamar a SNS 24"
     },
-    "replies": {
-      "sol": "¡Buena elección! 🕶️ Tenemos gafas de sol de varias marcas — le llevo a nuestra selección.",
-      "saldos": "Tenemos rebajas en marcha, hasta -50%. 🏷️ Le muestro la lista.",
-      "colecao": "¡La colección MindTheLook es realmente nuestro sello! ✨ Le muestro los modelos.",
-      "estilo": "¡Me encanta esta pregunta! 💫 Vamos a descubrir su estilo con nuestro quiz rápido.",
-      "graduados": "Las gafas graduadas requieren primero una cita de optometría — no vendemos lentes graduadas directamente online. Le abro ahora la reserva. 👓",
-      "consulta": "¡Por supuesto! 📅 Le abro la reserva de su cita.",
-      "lentes_contacto": "Las lentes de contacto siempre requieren una cita de adaptación. Le abro la reserva. 👁️",
-      "seguros_protocolos": "Trabajamos con varios seguros y protocolos de descuento. 🤝 Le muestro las condiciones.",
-      "carta_conducao": "Para el examen del permiso de conducir también hay que reservar. Me encargo ahora. 🚗",
-      "contactos": "Aquí tiene nuestra dirección, horarios y contactos. 📍"
+    "paginas": {
+      "contact": "Ver mapa y contactos",
+      "seguros-e-acordos": "Ver seguros y acuerdos",
+      "saldos": "Ver rebajas",
+      "consultoria-de-imagem": "Saber más",
+      "vantagens": "Ver ventajas",
+      "terms": "Ver los Términos",
+      "mindthelook": "Ver colección MindTheLook",
+      "outlet": "Ver Outlet"
+    },
+    "marcacao": {
+      "pergunta": "¿Para qué servicio quiere solicitar cita?",
+      "exame": "Examen de la vista",
+      "contacto": "Lentes de contacto",
+      "carta": "Carné de conducir",
+      "tensao": "Tensión ocular",
+      "rayban": "Reservar visita",
+      "imagem": "Solicitar cita"
+    },
+    "fluxo": {
+      "inicio": "Vamos a encontrar el modelo adecuado.",
+      "tipo": "¿Busca gafas de sol o montura?",
+      "genero": "¿Para hombre, mujer o le da igual?",
+      "orcamento": "¿Qué presupuesto tiene en mente?",
+      "formato": "¿Qué forma tiene su rostro? Si no lo sabe, no pasa nada.",
+      "encontrei": "He encontrado estos modelos en nuestro catálogo:",
+      "semMarca": "No he encontrado modelos {{marca}} en el catálogo de la web. Nuestro equipo le confirma si hay en la tienda.",
+      "encontreiMarca": "He encontrado estos modelos {{marca}} en nuestro catálogo:",
+      "aproximados": "No he encontrado ningún modelo que cumpla todo. Estos son los más parecidos, pero difieren en: {{faltas}}.",
+      "saldosSemDados": "Algunos son de rebajas: de esos no tengo información sobre género ni forma.",
+      "modelo": "He encontrado este modelo en nuestro catálogo:"
+    },
+    "faltas": {
+      "tipo": "tipo de gafas",
+      "marca": "marca",
+      "orcamento": "precio",
+      "genero": "género",
+      "formato": "forma del rostro"
+    },
+    "opcoes": {
+      "tipo": {
+        "sol": "Gafas de sol",
+        "armacao": "Montura"
+      },
+      "genero": {
+        "homem": "Hombre",
+        "mulher": "Mujer",
+        "tanto": "Me da igual"
+      },
+      "orcamento": {
+        "ate75": "Hasta 75 €",
+        "de75a150": "75 a 150 €",
+        "mais150": "Más de 150 €",
+        "tanto": "Me da igual"
+      },
+      "formato": {
+        "round": "Redondo",
+        "oval": "Ovalado",
+        "square": "Cuadrado",
+        "heart": "Corazón",
+        "naosei": "No lo sé"
+      }
+    },
+    "conversa": {
+      "robo": "No, soy un asistente virtual. Si prefiere hablar con una persona, nuestro equipo responde por WhatsApp o en el {{telefone}}.",
+      "pessoa": "Claro. Puede hablar con nuestro equipo por WhatsApp {{whatsapp}} o en el {{telefone}}.",
+      "obrigado": "¡De nada! Si necesita algo más, aquí estoy.",
+      "ola": "¡Hola! ¿En qué puedo ayudarle?",
+      "sim": "Muy bien. ¿Sobre qué tema quiere saber más?",
+      "nao": "Sin problema. Si necesita algo, solo tiene que escribir.",
+      "naoPercebi": "Disculpe, no he entendido la pregunta. ¿Es sobre alguno de estos temas?",
+      "naoPercebiOutraVez": "Lo siento, sigo sin entenderlo. Lo mejor es hablar con nuestro equipo por WhatsApp o en el {{telefone}}.",
+      "empate": "¿Quería saber sobre {{a}} o {{b}}?"
+    },
+    "alarme": {
+      "quimico": "Lávese ya el ojo con abundante agua corriente y llame al 112. Esto puede ser urgente y no debe esperar a una cita en la óptica. Acuda ya a un servicio de urgencias.",
+      "urgente": "Esto puede ser urgente y no debe esperar a una cita en la óptica. Acuda ya a un servicio de urgencias o llame al 112.",
+      "breve": "Conviene que le vea un médico pronto. Llame al SNS 24: 808 24 24 24. Si la visión empeora o el dolor es fuerte, vaya a urgencias. Si usa lentes de contacto, quíteselas."
+    },
+    "seguros": {
+      "direto": "Sí, tenemos acuerdo directo con {{seguro}}. La cobertura se gestiona en la tienda y paga solo su parte. Depende de las condiciones de la póliza.",
+      "desconto": "Con {{seguro}} tenemos un protocolo de descuento, que es distinto de un acuerdo directo. Las condiciones están en la página de seguros y acuerdos.",
+      "outro": "Sí, tenemos protocolo con {{seguro}}. Las condiciones se confirman en la tienda.",
+      "desconhecido": "No tengo información sobre {{seguro}}. Nuestro equipo se lo confirma por WhatsApp o por teléfono."
+    },
+    "resumo": {
+      "inicio": "¡Hola! Vengo del asistente de la web.",
+      "assunto": "Asunto: {{assunto}}.",
+      "procuro": "Busco: {{escolhas}}.",
+      "modelo": "Modelo: {{modelo}}.",
+      "genero": {
+        "homem": "hombre",
+        "mulher": "mujer"
+      },
+      "orcamento": {
+        "ate75": "hasta 75 €",
+        "de75a150": "75 a 150 €",
+        "mais150": "más de 150 €"
+      },
+      "formato": {
+        "round": "rostro redondo",
+        "oval": "rostro ovalado",
+        "square": "rostro cuadrado",
+        "heart": "rostro en forma de corazón"
+      }
+    },
+    "frases": {
+      "robo": ["eres una persona", "es una persona", "es usted una persona", "eres humano", "es humano", "eres un robot", "es un robot", "eres un bot", "robot", "bot", "chatbot", "inteligencia artificial", "eres real", "estoy hablando con una persona", "quién eres", "quién es usted"],
+      "pessoa": ["hablar con una persona", "hablar con alguien", "hablar con un humano", "hablar con el equipo", "hablar con vosotros", "hablar con ustedes", "quiero hablar", "persona real", "atención al cliente", "operador"],
+      "obrigado": ["gracias", "muchas gracias", "agradecido", "agradecida"],
+      "ola": ["hola", "buenos días", "buenas tardes", "buenas noches", "buenas"],
+      "sim": ["sí", "si", "claro", "vale", "ok", "de acuerdo", "por supuesto"],
+      "nao": ["no", "nada", "no gracias"],
+      "tantoFaz": ["me da igual", "da igual", "cualquiera", "indiferente", "no lo sé", "no sé", "sin límite", "no importa"]
+    },
+    "criterios": {
+      "tipo": {
+        "sol": ["gafas de sol", "sol", "gafas oscuras"],
+        "armacao": ["montura", "monturas", "gafas graduadas", "gafas de ver", "armazón"]
+      },
+      "genero": {
+        "homem": ["hombre", "hombres", "masculino", "marido", "novio", "padre"],
+        "mulher": ["mujer", "mujeres", "femenino", "señora", "esposa", "novia", "madre"]
+      },
+      "formato": {
+        "round": ["rostro redondo", "cara redonda"],
+        "oval": ["rostro ovalado", "cara ovalada", "rostro oval", "cara oval"],
+        "square": ["rostro cuadrado", "cara cuadrada"],
+        "heart": ["rostro corazón", "cara corazón", "forma de corazón"]
+      }
+    },
+    "temas": {
+      "exame_preco": {
+        "nome": "Precio del examen",
+        "resposta": "El examen de la vista es gratuito con la compra de las gafas en Óptica 13. Solo el examen, sin compra, cuesta 50 €.",
+        "palavras": ["precio del examen", "cuánto cuesta examen", "cuánto cuesta consulta", "cuánto cuesta revisión", "precio de la consulta", "precio de la revisión", "examen gratuito", "examen gratis", "consulta gratis", "revisión gratis", "pagar el examen", "coste del examen"]
+      },
+      "duracao": {
+        "nome": "Duración de la consulta",
+        "resposta": "La consulta dura entre 40 minutos y 1 hora.",
+        "palavras": ["cuánto tarda", "cuánto dura", "cuánto tiempo consulta", "cuánto tiempo examen", "cuánto dura la consulta", "cuánto tarda la consulta", "duración", "duración de la consulta"]
+      },
+      "marcacao": {
+        "nome": "Pedir cita",
+        "resposta": "Es necesario pedir cita: en la web, en el {{telefone}} o por WhatsApp {{whatsapp}}. ¿Qué servicio necesita?",
+        "palavras": ["cita", "citas", "pedir cita", "reservar cita", "sin cita", "consulta", "consultas", "examen", "examen de la vista", "revisión de la vista", "graduar la vista", "optometrista", "disponibilidad", "cambiar la cita", "anular la cita", "agendar"]
+      },
+      "horario": {
+        "nome": "Horario",
+        "resposta": "Abrimos los días laborables de 9:30 a 19:30. Los sábados, de 9:30 a 13:30 y de 15:00 a 18:00.",
+        "palavras": ["horario", "horarios", "hora", "horas", "a qué hora", "abierto", "abiertos", "abre", "abren", "abrís", "cierra", "cierran", "cerrado", "sábado", "sábados", "domingo", "domingos", "fin de semana", "abiertos el sábado", "abren los sábados", "abren el domingo", "abiertos hoy"]
+      },
+      "morada": {
+        "nome": "Dirección",
+        "resposta": "Estamos en {{morada}}. Aquí atendemos y hacemos las consultas.",
+        "palavras": ["dirección", "dónde están", "dónde está la tienda", "dónde estáis", "ubicación", "cómo llegar", "mapa", "tienda", "tiendas", "parede", "cascais"]
+      },
+      "contactos": {
+        "nome": "Contactos",
+        "resposta": "Puede llamar al {{telefone}}, escribir por WhatsApp {{whatsapp}} o enviar un correo a {{email}}.",
+        "palavras": ["contacto", "contactos", "contactar", "teléfono", "número de teléfono", "móvil", "llamar", "whatsapp", "correo", "email"]
+      },
+      "seguros": {
+        "nome": "Seguros de salud",
+        "resposta": "Tenemos acuerdo directo con {{diretos}}. La cobertura se gestiona en la tienda y paga solo su parte. Depende de las condiciones de la póliza.",
+        "palavras": ["seguro", "seguros", "seguro de salud", "aseguradora", "aseguradoras", "acuerdo", "acuerdos", "cobertura", "tarjeta sanitaria", "póliza", "qué seguros aceptan"]
+      },
+      "protocolos": {
+        "nome": "Otros protocolos",
+        "resposta": "También tenemos otros protocolos con {{outros}}, y protocolos de descuento con {{desconto}}. Las condiciones están en la página de seguros y acuerdos.",
+        "palavras": ["protocolo", "protocolos", "otros protocolos", "protocolo de descuento", "convenio", "convenios", "colaboración", "socio"]
+      },
+      "lentes_contacto": {
+        "nome": "Lentes de contacto",
+        "resposta": "Para usar lentes de contacto es necesaria una consulta de adaptación. El servicio incluye el 1.er par de regalo.",
+        "palavras": ["lentes de contacto", "lentillas", "lentilla", "adaptación", "lentes blandas", "lentes diarias", "lentes mensuales", "lentes tóricas", "usar lentillas"]
+      },
+      "graduados": {
+        "nome": "Gafas graduadas",
+        "resposta": "Las gafas graduadas se hacen en la tienda, después del examen. No vendemos lentes graduadas online.",
+        "palavras": ["gafas graduadas", "lentes graduadas", "cristales graduados", "graduación", "graduadas", "graduar", "dioptrías", "receta", "gafas de ver", "gafas para leer"]
+      },
+      "carta": {
+        "nome": "Carné de conducir",
+        "resposta": "Hacemos el examen de aptitud visual y el informe para que su médico presente el certificado.",
+        "palavras": ["carné de conducir", "carnet de conducir", "permiso de conducir", "renovar el carné", "renovar el carnet", "certificado médico", "certificado", "aptitud visual"]
+      },
+      "tensao": {
+        "nome": "Tensión ocular",
+        "resposta": "Sí, medimos la tensión ocular en la tienda.",
+        "palavras": ["tensión ocular", "presión ocular", "tensión del ojo", "tensión intraocular", "presión intraocular", "medir la tensión", "tonometría"]
+      },
+      "domicilio": {
+        "nome": "Óptica a domicilio",
+        "resposta": "Tenemos servicio a domicilio para arreglos, lentes y entregas, hasta 20 km de la tienda y con desplazamiento gratuito.",
+        "palavras": ["a domicilio", "domicilio", "venir a casa", "vienen a casa", "en mi casa", "en casa", "desplazamiento", "no puedo salir de casa", "movilidad reducida"]
+      },
+      "criancas": {
+        "nome": "Examen a niños",
+        "resposta": "En general, hacemos el examen a partir de los 8 años. Si el niño es más pequeño, hable con nosotros o con su médico.",
+        "palavras": ["niño", "niña", "niños", "niñas", "hijo", "hija", "hijos", "nieto", "nieta", "bebé", "edad mínima", "examen a niños"]
+      },
+      "crianca_sim": {
+        "nome": "Examen a niños",
+        "resposta": "Sí. En general, hacemos el examen a partir de los 8 años.",
+        "palavras": []
+      },
+      "crianca_nao": {
+        "nome": "Examen a niños",
+        "resposta": "En general, hacemos el examen a partir de los 8 años. Como es más pequeño, hable con nosotros o con su médico.",
+        "palavras": []
+      },
+      "segunda_opiniao": {
+        "nome": "Segunda opinión",
+        "resposta": "Sí. Traiga la receta o el presupuesto que ya tiene: lo vemos con usted y le mostramos cuánto costaría aquí, sin coste y sin compromiso.",
+        "palavras": ["segunda opinión", "otra opinión", "presupuesto de otra óptica", "presupuesto otra óptica", "presupuesto otra tienda", "otra óptica", "comparar precios", "comparar presupuesto", "comparar presupuestos", "pueden comparar", "igualan el precio"]
+      },
+      "estacionamento": {
+        "nome": "Aparcamiento",
+        "resposta": "No tenemos aparcamiento propio. Si necesita ayuda para llegar, hable con nosotros.",
+        "palavras": ["aparcamiento", "aparcar", "parking", "dónde aparcar", "dejar el coche", "garaje", "estacionamiento", "estacionar"]
+      },
+      "consertos": {
+        "nome": "Arreglos",
+        "resposta": "Traiga las gafas a la tienda para ver qué es posible.",
+        "palavras": ["arreglo", "arreglos", "arreglar", "arreglar gafas", "reparar", "reparación", "reparaciones", "tornillo", "rotas", "roto", "rota", "se han roto", "patilla", "patillas", "plaquetas", "gafas torcidas", "ajustar", "rayadas", "problema con las gafas", "problema gafas", "soldar"]
+      },
+      "consertos_preco": {
+        "nome": "Precio de los arreglos",
+        "resposta": "No tengo esa información. Nuestro equipo puede ayudarle por WhatsApp o en el {{telefone}}.",
+        "palavras": ["precio del arreglo", "precio de la reparación", "cuánto cuesta arreglar", "cuánto cuesta reparar", "cuánto cuesta arreglo", "cuánto cuesta reparación", "cuánto cuesta tornillo"]
+      },
+      "encomenda": {
+        "nome": "¿Están listas mis gafas?",
+        "resposta": "No tengo acceso a los pedidos. Nuestro equipo se lo confirma por WhatsApp o en el {{telefone}}.",
+        "palavras": ["gafas listas", "están listas", "están mis gafas", "listas", "pedido", "mi pedido", "estado del pedido", "dónde está mi pedido", "recoger gafas", "recoger mis gafas"]
+      },
+      "feriados": {
+        "nome": "Festivos",
+        "resposta": "No tengo información sobre festivos ni horarios especiales. Consúltenos por WhatsApp o en el {{telefone}}.",
+        "palavras": ["festivo", "festivos", "navidad", "nochebuena", "nochevieja", "año nuevo", "semana santa", "pascua", "carnaval", "horario especial", "abiertos en navidad", "abren navidad", "abren festivo", "abierto navidad", "abierto festivo"]
+      },
+      "saude": {
+        "nome": "Salud visual",
+        "resposta": "No puedo hacer diagnósticos ni recomendar tratamientos. Un examen de la vista ayuda a saber cómo está su visión. Si tiene síntomas que le preocupan, hable con su médico.",
+        "palavras": ["miopía", "miope", "astigmatismo", "hipermetropía", "presbicia", "vista cansada", "veo mal", "no veo bien", "visión borrosa", "veo borroso", "ver de cerca", "ver de lejos", "dolor de cabeza", "dolores de cabeza", "ojos cansados", "ojos secos", "ojo seco", "picor de ojos", "ojos llorosos", "ardor en los ojos", "cataratas", "glaucoma", "retina", "diabetes", "queratocono", "daltonismo", "estrabismo", "gotas", "colirio", "síntomas"]
+      },
+      "rayban_meta": {
+        "nome": "Ray-Ban Meta",
+        "resposta": "Las Ray-Ban Meta están disponibles en la tienda, de sol y para graduar. El precio se da en la tienda o por WhatsApp.",
+        "palavras": ["ray-ban meta", "rayban meta", "gafas meta", "meta", "gafas inteligentes", "gafas con cámara", "precio ray-ban meta", "cuánto cuestan ray-ban meta"]
+      },
+      "escolher": {
+        "nome": "Ayúdeme a elegir",
+        "resposta": "",
+        "palavras": ["ayuda a elegir", "ayúdame a elegir", "ayúdeme a elegir", "ayudar a elegir", "qué gafas", "qué me queda bien", "me queda bien", "me quedan bien", "recomendar", "recomienda", "recomendación", "aconsejar", "sugerencia", "sugerir", "forma del rostro", "forma de la cara", "rostro", "cara redonda", "cara ovalada", "cara cuadrada", "estilo", "regalo", "comprar gafas", "ver gafas", "ver modelos", "modelos", "gafas para hombre", "gafas para mujer", "gafas de hombre", "gafas de mujer", "busco gafas", "quiero gafas", "montura", "monturas", "gafas de sol", "sol", "polarizadas", "playa"]
+      },
+      "saldos": {
+        "nome": "Rebajas",
+        "resposta": "Las rebajas son modelos de colecciones anteriores, hasta agotar existencias, con descuento en la montura. Se reserva en la web y se ve en la tienda.",
+        "palavras": ["rebaja", "rebajas", "promoción", "promociones", "descuento", "descuentos", "liquidación", "barato", "baratas", "colecciones anteriores", "outlet", "oferta", "ofertas", "reservar gafas"]
+      },
+      "consultoria": {
+        "nome": "Asesoría incluida",
+        "resposta": "El análisis del rostro y de los colores está incluido en la compra de las gafas.",
+        "palavras": ["asesoría", "asesoramiento", "análisis del rostro", "análisis de colores", "colores que me favorecen", "asesoría incluida", "asesoría gratuita", "visagismo"]
+      },
+      "consultoria_imagem": {
+        "nome": "Asesoría de Imagen Personal",
+        "resposta": "La Asesoría de Imagen Personal es un servicio aparte y cuesta 97 €. El análisis del rostro y de los colores para elegir las gafas ya está incluido en la compra.",
+        "palavras": ["asesoría de imagen", "asesoría de imagen personal", "imagen personal", "asesora de imagen", "precio de la asesoría", "cuánto cuesta asesoría", "consultoría de imagen"]
+      },
+      "prestacoes": {
+        "nome": "Pago a plazos",
+        "resposta": "Sí, con Cofidis Pay, hasta 12 veces sin intereses. Las condiciones se confirman en la tienda.",
+        "palavras": ["plazo", "plazos", "pagar a plazos", "pago a plazos", "cuotas", "cofidis", "cofidis pay", "sin intereses", "intereses", "financiación", "financiar", "crédito", "mensualidades", "pagar en cuotas"]
+      },
+      "seguro_oculos": {
+        "nome": "Seguro de las gafas",
+        "resposta": "Tenemos el seguro IO Segurança para sus gafas, desde 19,99 €/año.",
+        "palavras": ["seguro de gafas", "seguro para gafas", "seguro de las gafas", "seguro gafas", "asegurar las gafas", "asegurar gafas", "seguro contra robo", "seguro contra rotura", "gafas robadas", "io segurança"]
+      },
+      "envios": {
+        "nome": "Envíos",
+        "resposta": "La expedición tarda de 3 a 5 días laborables, más de 3 a 5 días laborables de entrega.",
+        "palavras": ["envío", "envíos", "envían", "entrega", "entregas", "plazo de entrega", "plazo de envío", "cuánto tarda envío", "cuánto tarda entrega", "cuánto tarda en llegar", "transportista", "correo postal", "comprar online", "compra online"]
+      },
+      "devolucoes": {
+        "nome": "Devoluciones online",
+        "resposta": "En las compras online tiene 14 días desde la recepción, con el artículo sin usar y en el embalaje original. Los portes corren a cargo del cliente, salvo defecto o error nuestro. Envíe la solicitud a {{email}}.",
+        "palavras": ["devolver", "devolución", "devoluciones", "devolver una compra", "devolver una compra online", "devolver pedido", "cambiar", "cambio", "reembolso", "política de devolución", "devolver el dinero"]
+      },
+      "lentes_preco": {
+        "nome": "Precio de las lentes",
+        "resposta": "El precio de las lentes depende de la graduación y del tipo de lente. Hacemos el presupuesto en la tienda.",
+        "palavras": ["progresivas", "progresivos", "lentes progresivas", "cristales progresivos", "cuánto cuestan lentes progresivas", "precio de las lentes", "precio de los cristales", "cuánto cuestan lentes", "cuánto cuestan cristales", "cuánto cuestan gafas graduadas", "precio gafas graduadas", "bifocales", "antirreflejante", "luz azul", "fotocromáticas", "presupuesto", "pedir presupuesto", "cambiar las lentes", "cambiar los cristales"]
+      }
     }
   },
   "product": {
@@ -146,7 +431,7 @@
     "aRever": "[REVISAR]",
     "faces": "Rostros recomendados",
     "warranty": "Garantía de 2 años",
-    "returns": "Devolución en 30 días",
+    "returns": "Devolución en 14 días",
     "consultaText": "¿Necesita lentes graduadas? La cita de optometría es gratuita al hacer sus gafas en Óptica 13.",
     "consultaBtn": "Reservar cita",
     "save": "Ahorra",

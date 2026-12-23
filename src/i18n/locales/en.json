@@ -90,49 +90,334 @@
     "switchLink": "Switch",
     "switchedToVera": "now talking to Vera",
     "switchedToRodrigo": "now talking to Rodrigo",
-    "handoffToVera": "That question is more for Vera, our product specialist. 🙂",
-    "handoffToRodrigo": "That question is more for Rodrigo, our eye-health and appointments specialist. 🙂",
     "placeholder": "Type here…",
-    "outraCoisa": "Something else",
-    "fallbackReply": "Hmm, I'm not sure what you're looking for. 🙂 You can pick one of the options above — or, if you prefer, talk to us directly.",
-    "fallbackLink": "Talk to us",
     "vera": {
       "name": "Vera",
       "role": "Product advice",
       "desc": "Sunglasses, collections, sales and the ideal style for you.",
       "cta": "Talk to Vera",
-      "greeting": "Hi! I'm Vera 👋 I help you find the perfect glasses. What are you looking for?",
-      "quizCta": "Take the style quiz"
+      "greeting": "Hello! I'm Vera, Óptica 13's virtual assistant. What are you looking for?"
     },
     "rodrigo": {
       "name": "Rodrigo",
       "role": "Eye health & appointments",
       "desc": "Questions about your vision, appointments and store hours.",
       "cta": "Talk to Rodrigo",
-      "greeting": "Hi! I'm Rodrigo 👋 I'm here for eye-health questions and appointments. How can I help?"
+      "greeting": "Hello! I'm Rodrigo, Óptica 13's virtual assistant. How can I help?"
     },
-    "labels": {
-      "sol": "Sunglasses",
-      "saldos": "See sale/offers",
-      "colecao": "See the MindTheLook collection",
-      "estilo": "Discover my style",
-      "graduados": "Prescription glasses",
-      "consulta": "Book an appointment",
-      "lentes_contacto": "Contact lenses",
-      "seguros_protocolos": "Insurance & protocols",
-      "contactos": "Hours & stores"
+    "virtual": "Virtual assistant",
+    "e": "and",
+    "enviar": "Send",
+    "conversaRotulo": "Conversation with the assistant",
+    "foraDeHoras": "The store is closed right now: the team will reply when it opens.",
+    "botoes": {
+      "whatsapp": "WhatsApp",
+      "telefone": "Call the store",
+      "equipa": "Talk to the team",
+      "galeria": "See gallery",
+      "marcar": "Request an appointment",
+      "escolher": "Help me choose",
+      "verModelo": "View model",
+      "112": "Call 112",
+      "sns24": "Call SNS 24"
     },
-    "replies": {
-      "sol": "Great choice! 🕶️ We have sunglasses from several brands — let me take you to our selection.",
-      "saldos": "We have a sale on, up to -50%. 🏷️ Let me show you the list.",
-      "colecao": "The MindTheLook collection is really our signature! ✨ Let me show you the models.",
-      "estilo": "I love this question! 💫 Let's discover your style with our quick quiz.",
-      "graduados": "Prescription glasses require an optometry appointment first — we don't sell prescription lenses directly online. I'll open the booking for you now. 👓",
-      "consulta": "Of course! 📅 I'll open your appointment booking.",
-      "lentes_contacto": "Contact lenses always require a fitting appointment. I'll open the booking for you. 👁️",
-      "seguros_protocolos": "We work with several insurers and discount protocols. 🤝 Let me show you the details.",
-      "carta_conducao": "The driving licence exam also needs to be booked. I'll take care of that now. 🚗",
-      "contactos": "Here are our address, opening hours and contacts. 📍"
+    "paginas": {
+      "contact": "See map and contacts",
+      "seguros-e-acordos": "See insurance and agreements",
+      "saldos": "See the sale",
+      "consultoria-de-imagem": "Learn more",
+      "vantagens": "See benefits",
+      "terms": "See the Terms",
+      "mindthelook": "See MindTheLook collection",
+      "outlet": "See Outlet"
+    },
+    "marcacao": {
+      "pergunta": "Which service would you like to request an appointment for?",
+      "exame": "Eye test",
+      "contacto": "Contact lenses",
+      "carta": "Driving licence",
+      "tensao": "Eye pressure",
+      "rayban": "Book a visit",
+      "imagem": "Request an appointment"
+    },
+    "fluxo": {
+      "inicio": "Let's find the right model.",
+      "tipo": "Are you looking for sunglasses or frames?",
+      "genero": "For men, women or no preference?",
+      "orcamento": "What budget do you have in mind?",
+      "formato": "What is your face shape? If you don't know, that's fine.",
+      "encontrei": "I found these models in our catalogue:",
+      "semMarca": "I couldn't find {{marca}} models in the website catalogue. Our team can confirm whether we have them in store.",
+      "encontreiMarca": "I found these {{marca}} models in our catalogue:",
+      "aproximados": "I couldn't find a model that meets everything. These are the closest, but they differ in: {{faltas}}.",
+      "saldosSemDados": "Some are sale items: for those I have no information on gender or shape.",
+      "modelo": "I found this model in our catalogue:"
+    },
+    "faltas": {
+      "tipo": "type of glasses",
+      "marca": "brand",
+      "orcamento": "price",
+      "genero": "gender",
+      "formato": "face shape"
+    },
+    "opcoes": {
+      "tipo": {
+        "sol": "Sunglasses",
+        "armacao": "Frames"
+      },
+      "genero": {
+        "homem": "Men",
+        "mulher": "Women",
+        "tanto": "No preference"
+      },
+      "orcamento": {
+        "ate75": "Up to €75",
+        "de75a150": "€75 to €150",
+        "mais150": "Over €150",
+        "tanto": "No preference"
+      },
+      "formato": {
+        "round": "Round",
+        "oval": "Oval",
+        "square": "Square",
+        "heart": "Heart",
+        "naosei": "I don't know"
+      }
+    },
+    "conversa": {
+      "robo": "No, I'm a virtual assistant. If you'd rather talk to a person, our team answers on WhatsApp or on {{telefone}}.",
+      "pessoa": "Of course. You can reach our team on WhatsApp {{whatsapp}} or on {{telefone}}.",
+      "obrigado": "You're welcome! If you need anything else, I'm here.",
+      "ola": "Hello! How can I help?",
+      "sim": "Great. What would you like to know more about?",
+      "nao": "No problem. If you need anything, just write.",
+      "naoPercebi": "Sorry, I didn't understand the question. Is it about one of these topics?",
+      "naoPercebiOutraVez": "I'm sorry, I still don't understand. It's best to talk to our team on WhatsApp or on {{telefone}}.",
+      "empate": "Did you want to know about {{a}} or {{b}}?"
+    },
+    "alarme": {
+      "quimico": "Rinse the eye now with plenty of running water and call 112. This may be urgent and should not wait for an appointment at the optician's. Go to an emergency department now.",
+      "urgente": "This may be urgent and should not wait for an appointment at the optician's. Go to an emergency department now or call 112.",
+      "breve": "You should be seen by a doctor soon. Call SNS 24: 808 24 24 24. If your vision gets worse or the pain is severe, go to the emergency department. If you wear contact lenses, take them out."
+    },
+    "seguros": {
+      "direto": "Yes, we have a direct agreement with {{seguro}}. The reimbursement is handled in store and you only pay your share. It depends on your policy conditions.",
+      "desconto": "With {{seguro}} we have a discount agreement, which is different from a direct agreement. The conditions are on the insurance and agreements page.",
+      "outro": "Yes, we have an agreement with {{seguro}}. The conditions are confirmed in store.",
+      "desconhecido": "I have no information about {{seguro}}. Our team can confirm on WhatsApp or by phone."
+    },
+    "resumo": {
+      "inicio": "Hello! I came from the website assistant.",
+      "assunto": "Subject: {{assunto}}.",
+      "procuro": "Looking for: {{escolhas}}.",
+      "modelo": "Model: {{modelo}}.",
+      "genero": {
+        "homem": "men",
+        "mulher": "women"
+      },
+      "orcamento": {
+        "ate75": "up to €75",
+        "de75a150": "€75 to €150",
+        "mais150": "over €150"
+      },
+      "formato": {
+        "round": "round face",
+        "oval": "oval face",
+        "square": "square face",
+        "heart": "heart-shaped face"
+      }
+    },
+    "frases": {
+      "robo": ["are you a person", "are you human", "are you a human", "are you real", "are you a robot", "are you a bot", "robot", "bot", "chatbot", "artificial intelligence", "am i talking to a person", "am i talking to a", "who are you", "are you ai"],
+      "pessoa": ["talk to a person", "speak to a person", "talk to someone", "speak to someone", "talk to a human", "speak to a human", "speak with someone", "talk with someone", "speak with a person", "talk to the team", "real person", "human agent", "customer service", "operator"],
+      "obrigado": ["thanks", "thank you", "thx", "cheers", "much appreciated"],
+      "ola": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
+      "sim": ["yes", "yeah", "yep", "sure", "ok", "okay", "of course"],
+      "nao": ["no", "nope", "nothing", "no thanks"],
+      "tantoFaz": ["no preference", "any", "either", "anything", "doesn't matter", "don't mind", "don't know", "not sure", "no limit"]
+    },
+    "criterios": {
+      "tipo": {
+        "sol": ["sunglasses", "sunglass", "shades", "sun glasses"],
+        "armacao": ["frames", "frame", "eyeglasses", "prescription glasses", "optical"]
+      },
+      "genero": {
+        "homem": ["man", "men", "men's", "male", "husband", "boyfriend", "father", "dad"],
+        "mulher": ["woman", "women", "women's", "female", "lady", "ladies", "wife", "girlfriend", "mother", "mum", "mom"]
+      },
+      "formato": {
+        "round": ["round face", "face is round"],
+        "oval": ["oval face", "face is oval"],
+        "square": ["square face", "face is square"],
+        "heart": ["heart face", "heart shaped face", "face is heart"]
+      }
+    },
+    "temas": {
+      "exame_preco": {
+        "nome": "Eye test price",
+        "resposta": "The eye test is free when you buy your glasses at Óptica 13. The test alone, without a purchase, costs €50.",
+        "palavras": ["price of eye test", "eye test price", "how much is an eye test", "how much eye test", "how much is an eye exam", "how much exam", "how much consultation", "cost of eye test", "cost of exam", "eye test cost", "free eye test", "free eye exam", "pay for the eye test", "exam price"]
+      },
+      "duracao": {
+        "nome": "Appointment length",
+        "resposta": "The appointment takes between 40 minutes and 1 hour.",
+        "palavras": ["how long does the appointment take", "how long appointment", "how long eye test", "how long exam", "how long consultation", "how long does it take", "duration", "appointment length"]
+      },
+      "marcacao": {
+        "nome": "Book an appointment",
+        "resposta": "Appointments are required: on the website, on {{telefone}} or on WhatsApp {{whatsapp}}. Which service do you need?",
+        "palavras": ["book", "booking", "book an appointment", "make an appointment", "appointment", "appointments", "schedule", "eye test", "eye exam", "sight test", "check my eyes", "optometrist", "availability", "reschedule", "cancel appointment", "walk in"]
+      },
+      "horario": {
+        "nome": "Opening hours",
+        "resposta": "We are open on weekdays from 9:30 to 19:30. On Saturdays, from 9:30 to 13:30 and from 15:00 to 18:00.",
+        "palavras": ["opening hours", "hours", "what time", "open", "opened", "opens", "close", "closed", "closes", "saturday", "saturdays", "sunday", "sundays", "weekend", "open on saturday", "open on sunday", "open today", "lunch time"]
+      },
+      "morada": {
+        "nome": "Address",
+        "resposta": "We are at {{morada}}. This is where we serve customers and hold appointments.",
+        "palavras": ["address", "where are you", "where is the store", "where is the shop", "location", "directions", "how to get there", "map", "store", "shop", "parede", "cascais"]
+      },
+      "contactos": {
+        "nome": "Contacts",
+        "resposta": "You can call {{telefone}}, write on WhatsApp {{whatsapp}} or email {{email}}.",
+        "palavras": ["contact", "contacts", "contact details", "phone", "phone number", "telephone", "call you", "whatsapp", "email", "e-mail"]
+      },
+      "seguros": {
+        "nome": "Health insurance",
+        "resposta": "We have direct agreements with {{diretos}}. The reimbursement is handled in store and you only pay your share. It depends on your policy conditions.",
+        "palavras": ["insurance", "insurances", "health insurance", "insurer", "insurers", "agreement", "agreements", "reimbursement", "health card", "policy", "which insurance do you accept"]
+      },
+      "protocolos": {
+        "nome": "Other agreements",
+        "resposta": "We also have other agreements with {{outros}}, and discount agreements with {{desconto}}. The conditions are on the insurance and agreements page.",
+        "palavras": ["other agreements", "discount agreement", "discount agreements", "partnership", "partnerships", "partner discount", "membership discount", "protocol", "protocols"]
+      },
+      "lentes_contacto": {
+        "nome": "Contact lenses",
+        "resposta": "To wear contact lenses you need a fitting appointment. The service includes the 1st pair free.",
+        "palavras": ["contact lenses", "contact lens", "contacts lenses", "lens fitting", "soft lenses", "daily lenses", "monthly lenses", "toric lenses", "wear lenses", "wear contacts"]
+      },
+      "graduados": {
+        "nome": "Prescription glasses",
+        "resposta": "Prescription glasses are made in store, after the eye test. We don't sell prescription lenses online.",
+        "palavras": ["prescription glasses", "prescription lenses", "prescription", "reading glasses", "new glasses with prescription", "dioptres", "diopters", "glasses prescription"]
+      },
+      "carta": {
+        "nome": "Driving licence",
+        "resposta": "We carry out the visual aptitude test and the report for your doctor to submit the certificate.",
+        "palavras": ["driving licence", "driving license", "driver's license", "drivers license", "driver's licence", "licence renewal", "driving test", "medical certificate", "certificate"]
+      },
+      "tensao": {
+        "nome": "Eye pressure",
+        "resposta": "Yes, we measure eye pressure in store.",
+        "palavras": ["eye pressure", "ocular pressure", "intraocular pressure", "measure eye pressure", "pressure in the eye", "tonometry"]
+      },
+      "domicilio": {
+        "nome": "Home service",
+        "resposta": "We offer a home service for repairs, lenses and deliveries, up to 20 km from the store, with free travel.",
+        "palavras": ["home visit", "home visits", "home service", "come to my house", "come to my home", "at home", "to my home", "cannot leave home", "reduced mobility"]
+      },
+      "criancas": {
+        "nome": "Eye tests for children",
+        "resposta": "In general, we test children from the age of 8. If the child is younger, talk to us or to their doctor.",
+        "palavras": ["child", "children", "kid", "kids", "son", "daughter", "grandson", "granddaughter", "baby", "toddler", "minimum age", "children's eye test"]
+      },
+      "crianca_sim": {
+        "nome": "Eye tests for children",
+        "resposta": "Yes. In general, we test children from the age of 8.",
+        "palavras": []
+      },
+      "crianca_nao": {
+        "nome": "Eye tests for children",
+        "resposta": "In general, we test children from the age of 8. As the child is younger, talk to us or to their doctor.",
+        "palavras": []
+      },
+      "segunda_opiniao": {
+        "nome": "Second opinion",
+        "resposta": "Yes. Bring the prescription or quote you already have: we'll go through it with you and show you how much it would cost here, free of charge and with no obligation.",
+        "palavras": ["second opinion", "another opinion", "quote from another optician", "quote another optician", "quote another store", "another optician", "other optician", "compare prices", "compare quote", "compare quotes", "can you compare", "match the price", "price match"]
+      },
+      "estacionamento": {
+        "nome": "Parking",
+        "resposta": "We don't have our own car park. If you need help getting here, talk to us.",
+        "palavras": ["parking", "park", "car park", "where can i park", "parking space", "garage", "parking lot"]
+      },
+      "consertos": {
+        "nome": "Repairs",
+        "resposta": "Bring your glasses to the store so we can see what is possible.",
+        "palavras": ["repair", "repairs", "fix", "fix my glasses", "broken", "broke", "broken glasses", "screw", "loose screw", "hinge", "temple arm", "nose pads", "nose pad", "bent", "adjust", "adjustment", "scratched", "problem with my glasses", "problem glasses", "lens fell out"]
+      },
+      "consertos_preco": {
+        "nome": "Repair prices",
+        "resposta": "I don't have that information. Our team can help on WhatsApp or on {{telefone}}.",
+        "palavras": ["repair price", "price of repair", "cost of repair", "how much repair", "how much to fix", "how much fix", "how much screw", "repair cost"]
+      },
+      "encomenda": {
+        "nome": "Are my glasses ready?",
+        "resposta": "I don't have access to orders. Our team can confirm on WhatsApp or on {{telefone}}.",
+        "palavras": ["glasses ready", "are my glasses ready", "ready", "order status", "my order", "where is my order", "track my order", "track order", "pick up my glasses", "collect my glasses"]
+      },
+      "feriados": {
+        "nome": "Public holidays",
+        "resposta": "I have no information about public holidays or special hours. Please check with us on WhatsApp or on {{telefone}}.",
+        "palavras": ["public holiday", "public holidays", "bank holiday", "holiday", "holidays", "christmas", "christmas eve", "new year", "new year's eve", "easter", "carnival", "special hours", "open on christmas", "open christmas", "open easter", "open holiday", "open new year"]
+      },
+      "saude": {
+        "nome": "Eye health",
+        "resposta": "I can't make diagnoses or recommend treatments. An eye test helps you understand how your vision is. If you have symptoms that worry you, talk to your doctor.",
+        "palavras": ["myopia", "short sighted", "nearsighted", "farsighted", "long sighted", "astigmatism", "presbyopia", "blurry", "blurred", "blurry vision", "can't see well", "cannot see well", "see badly", "headache", "headaches", "tired eyes", "dry eyes", "dry eye", "itchy eyes", "watery eyes", "burning eyes", "eye twitch", "cataract", "cataracts", "glaucoma", "retina", "diabetes", "keratoconus", "colour blind", "color blind", "eye drops", "symptoms", "eye strain"]
+      },
+      "rayban_meta": {
+        "nome": "Ray-Ban Meta",
+        "resposta": "Ray-Ban Meta glasses are available in store, as sunglasses and for prescription lenses. The price is given in store or on WhatsApp.",
+        "palavras": ["ray-ban meta", "rayban meta", "meta glasses", "meta", "smart glasses", "glasses with camera", "ai glasses", "price ray-ban meta", "how much ray-ban meta"]
+      },
+      "escolher": {
+        "nome": "Help me choose",
+        "resposta": "",
+        "palavras": ["help me choose", "help choosing", "which glasses", "what suits me", "what suits my face", "suits me", "suit me", "recommend", "recommendation", "suggest", "suggestion", "face shape", "round face", "oval face", "square face", "style", "gift", "buy glasses", "see glasses", "see models", "models", "glasses for men", "glasses for women", "looking for glasses", "i want glasses", "frame", "frames", "sunglasses", "polarised", "polarized", "beach"]
+      },
+      "saldos": {
+        "nome": "Sale",
+        "resposta": "The sale includes models from previous collections, while stocks last, with a discount on the frame. You reserve online and see it in store.",
+        "palavras": ["sale", "sales", "promotion", "promotions", "discount", "discounts", "clearance", "cheap", "cheaper", "offers", "deals", "previous collections", "outlet", "reserve glasses"]
+      },
+      "consultoria": {
+        "nome": "Included style advice",
+        "resposta": "Face and colour analysis is included when you buy your glasses.",
+        "palavras": ["consulting", "style advice", "face analysis", "colour analysis", "color analysis", "colours that suit me", "included advice", "free advice"]
+      },
+      "consultoria_imagem": {
+        "nome": "Personal Image Consulting",
+        "resposta": "Personal Image Consulting is a separate service and costs €97. Face and colour analysis for choosing your glasses is already included in the purchase.",
+        "palavras": ["image consulting", "personal image consulting", "personal image", "image consultant", "price of consulting", "how much consulting"]
+      },
+      "prestacoes": {
+        "nome": "Paying in instalments",
+        "resposta": "Yes, with Cofidis Pay, up to 12 interest-free instalments. The conditions are confirmed in store.",
+        "palavras": ["instalment", "instalments", "installment", "installments", "pay in instalments", "pay in installments", "cofidis", "cofidis pay", "interest free", "interest", "financing", "credit", "monthly payments", "pay monthly", "pay later"]
+      },
+      "seguro_oculos": {
+        "nome": "Glasses insurance",
+        "resposta": "We offer IO Segurança insurance for your glasses, from €19.99/year.",
+        "palavras": ["glasses insurance", "insurance for my glasses", "insure my glasses", "insure glasses", "theft insurance", "insurance against theft", "insurance against breakage", "stolen glasses", "io segurança"]
+      },
+      "envios": {
+        "nome": "Shipping",
+        "resposta": "Dispatch takes 3 to 5 working days, plus 3 to 5 working days for delivery.",
+        "palavras": ["shipping", "ship", "delivery", "deliver", "delivery time", "shipping time", "how long delivery", "how long shipping", "how long does delivery take", "dispatch", "courier", "post", "buy online", "online purchase"]
+      },
+      "devolucoes": {
+        "nome": "Online returns",
+        "resposta": "For online purchases you have 14 days from receipt, with the item unused and in its original packaging. Return shipping is paid by the customer, unless there is a defect or an error on our side. Send your request to {{email}}.",
+        "palavras": ["return", "returns", "return an online purchase", "return a purchase", "return my order", "refund", "refunds", "exchange", "return policy", "money back", "send it back"]
+      },
+      "lentes_preco": {
+        "nome": "Lens prices",
+        "resposta": "The price of lenses depends on your prescription and the type of lens. We prepare a quote in store.",
+        "palavras": ["progressive", "progressives", "progressive lenses", "varifocal", "varifocals", "how much progressive lenses", "price of lenses", "how much lenses", "lens price", "how much prescription glasses", "price prescription glasses", "bifocal", "bifocals", "anti reflective", "blue light", "photochromic", "quote", "estimate", "replace my lenses", "change my lenses"]
+      }
     }
   },
   "product": {
@@ -146,7 +431,7 @@
     "aRever": "[TO REVIEW]",
     "faces": "Recommended face shapes",
     "warranty": "2-year warranty",
-    "returns": "30-day returns",
+    "returns": "14-day returns",
     "consultaText": "Need prescription lenses? The optometry appointment is free when you make your glasses at Óptica 13.",
     "consultaBtn": "Book appointment",
     "save": "Save",

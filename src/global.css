@@ -175,3 +175,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--f
   pointer-events: none !important;
   z-index: -1 !important;
 }
+
+/* Assistentes (Vera e Rodrigo): foco visível para quem usa o teclado. */
+.assistente :focus-visible, button.assistente:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.assistente:focus { outline: none; }
+.assistente-topo :focus-visible { outline-color: #ffffff; }
+.assistente [role="log"]:focus-visible { outline-offset: -2px; }
