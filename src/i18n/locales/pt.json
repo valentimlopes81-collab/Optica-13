@@ -90,49 +90,167 @@
     "switchLink": "Trocar",
     "switchedToVera": "agora a falar com a Vera",
     "switchedToRodrigo": "agora a falar com o Rodrigo",
-    "handoffToVera": "Essa pergunta é mais da área da Vera, a nossa especialista em produto. 🙂",
-    "handoffToRodrigo": "Essa pergunta é mais da área do Rodrigo, o nosso especialista em saúde ocular e marcações. 🙂",
     "placeholder": "Escreva aqui…",
-    "outraCoisa": "Outra coisa",
-    "fallbackReply": "Hmm, não tenho a certeza do que procura. 🙂 Pode escolher uma das opções acima — ou, se preferir, falar connosco diretamente.",
-    "fallbackLink": "Falar connosco",
     "vera": {
       "name": "Vera",
       "role": "Aconselhamento de produto",
       "desc": "Óculos de sol, coleções, saldos e qual o estilo ideal para si.",
       "cta": "Falar com a Vera",
-      "greeting": "Olá! Sou a Vera 👋 Ajudo a encontrar os óculos perfeitos para si. O que procura?",
-      "quizCta": "Fazer o quiz de estilo"
+      "greeting": "Olá! Sou a Vera, a assistente virtual da Óptica 13. O que procura?"
     },
     "rodrigo": {
       "name": "Rodrigo",
       "role": "Saúde ocular e marcações",
       "desc": "Dúvidas sobre a sua visão, consultas e horários da loja.",
       "cta": "Falar com o Rodrigo",
-      "greeting": "Olá! Sou o Rodrigo 👋 Estou aqui para dúvidas de saúde ocular e marcações. Como posso ajudar?"
+      "greeting": "Olá! Sou o Rodrigo, o assistente virtual da Óptica 13. Como posso ajudar?"
     },
-    "labels": {
-      "sol": "Óculos de sol",
-      "saldos": "Ver saldos/promoções",
-      "colecao": "Ver coleção MindTheLook",
-      "estilo": "Descobrir o meu estilo",
-      "graduados": "Óculos graduados",
-      "consulta": "Marcar consulta",
-      "lentes_contacto": "Lentes de contacto",
-      "seguros_protocolos": "Seguros e protocolos",
-      "contactos": "Horários e lojas"
+    "virtual": "Assistente virtual",
+    "e": "e",
+    "enviar": "Enviar",
+    "conversaRotulo": "Conversa com o assistente",
+    "foraDeHoras": "Neste momento a loja está fechada: a equipa responde quando abrir.",
+    "botoes": {
+      "whatsapp": "WhatsApp",
+      "telefone": "Ligar para a loja",
+      "equipa": "Falar com a equipa",
+      "galeria": "Ver galeria",
+      "marcar": "Pedir marcação",
+      "escolher": "Ajuda-me a escolher",
+      "verModelo": "Ver modelo",
+      "112": "Ligar 112",
+      "sns24": "Ligar SNS 24"
     },
-    "replies": {
-      "sol": "Boa escolha! 🕶️ Temos óculos de sol de várias marcas — vou levá-lo à nossa seleção.",
-      "saldos": "Temos saldos a decorrer, até -50%. 🏷️ Vou mostrar-lhe a lista.",
-      "colecao": "A coleção MindTheLook tem mesmo a nossa cara! ✨ Vou mostrar-lhe os modelos.",
-      "estilo": "Adoro esta pergunta! 💫 Vamos descobrir o seu estilo com o nosso quiz rápido.",
-      "graduados": "Para óculos graduados é necessária primeiro uma consulta de optometria — não fazemos venda direta de lentes graduadas online. Vou abrir já a marcação para si. 👓",
-      "consulta": "Com certeza! 📅 Vou abrir a marcação da sua consulta.",
-      "lentes_contacto": "As lentes de contacto exigem sempre uma consulta de adaptação. Vou abrir a marcação para si. 👁️",
-      "seguros_protocolos": "Trabalhamos com vários seguros e protocolos de desconto. 🤝 Vou mostrar-lhe as condições.",
-      "carta_conducao": "Para o exame da carta de condução também é preciso marcar. Vou tratar disso já. 🚗",
-      "contactos": "Aqui ficam a nossa morada, horários e contactos. 📍"
+    "paginas": {
+      "contact": "Ver mapa e contactos",
+      "seguros-e-acordos": "Ver seguros e acordos",
+      "saldos": "Ver saldos",
+      "consultoria-de-imagem": "Saber mais",
+      "vantagens": "Ver vantagens",
+      "terms": "Ver os Termos",
+      "mindthelook": "Ver coleção MindTheLook",
+      "outlet": "Ver Outlet"
+    },
+    "marcacao": {
+      "pergunta": "Para que serviço quer fazer o pedido de marcação?",
+      "exame": "Exame de vista",
+      "contacto": "Lentes de contacto",
+      "carta": "Carta de condução",
+      "tensao": "Tensão ocular",
+      "rayban": "Marcar visita",
+      "imagem": "Pedir marcação"
+    },
+    "fluxo": {
+      "inicio": "Vamos encontrar o modelo certo.",
+      "tipo": "Procura óculos de sol ou armação?",
+      "genero": "Para homem, mulher ou tanto faz?",
+      "orcamento": "Que orçamento tem em mente?",
+      "formato": "Qual é o formato do seu rosto? Se não souber, não faz mal.",
+      "encontrei": "Encontrei estes modelos no nosso catálogo:",
+      "semMarca": "Não encontrei modelos {{marca}} no catálogo do site. A nossa equipa confirma-lhe se há na loja.",
+      "encontreiMarca": "Encontrei estes modelos {{marca}} no nosso catálogo:",
+      "aproximados": "Não encontrei nenhum modelo que cumpra tudo. Estes são os mais próximos, mas diferem em: {{faltas}}.",
+      "saldosSemDados": "Alguns são dos saldos: nesses não tenho informação sobre género nem formato.",
+      "modelo": "Encontrei este modelo no nosso catálogo:"
+    },
+    "faltas": {
+      "tipo": "tipo de óculos",
+      "marca": "marca",
+      "orcamento": "preço",
+      "genero": "género",
+      "formato": "formato do rosto"
+    },
+    "opcoes": {
+      "tipo": {
+        "sol": "Óculos de sol",
+        "armacao": "Armação"
+      },
+      "genero": {
+        "homem": "Homem",
+        "mulher": "Mulher",
+        "tanto": "Tanto faz"
+      },
+      "orcamento": {
+        "ate75": "Até 75 €",
+        "de75a150": "75 a 150 €",
+        "mais150": "Mais de 150 €",
+        "tanto": "Tanto faz"
+      },
+      "formato": {
+        "round": "Redondo",
+        "oval": "Oval",
+        "square": "Quadrado",
+        "heart": "Coração",
+        "naosei": "Não sei"
+      }
+    },
+    "conversa": {
+      "robo": "Não, sou um assistente virtual. Se preferir falar com uma pessoa, a nossa equipa responde pelo WhatsApp ou pelo {{telefone}}.",
+      "pessoa": "Claro. Pode falar com a nossa equipa pelo WhatsApp {{whatsapp}} ou pelo {{telefone}}.",
+      "obrigado": "De nada! Se precisar de mais alguma coisa, estou aqui.",
+      "ola": "Olá! Em que posso ajudar?",
+      "sim": "Certo. Sobre que tema quer saber mais?",
+      "nao": "Sem problema. Se precisar de alguma coisa, é só escrever.",
+      "naoPercebi": "Desculpe, não percebi a pergunta. Será sobre um destes temas?",
+      "naoPercebiOutraVez": "Continuo sem perceber, peço desculpa. O melhor é falar com a nossa equipa pelo WhatsApp ou pelo {{telefone}}.",
+      "empate": "Queria saber sobre {{a}} ou {{b}}?"
+    },
+    "alarme": {
+      "quimico": "Lave já o olho com água corrente abundante e ligue 112. Isto pode ser urgente e não deve esperar por uma consulta na ótica. Vá já a um serviço de urgência.",
+      "urgente": "Isto pode ser urgente e não deve esperar por uma consulta na ótica. Vá já a um serviço de urgência ou ligue 112.",
+      "breve": "Convém ser visto por um médico rapidamente. Ligue para o SNS 24: 808 24 24 24. Se a visão piorar ou a dor for forte, vá à urgência. Se usa lentes de contacto, retire-as."
+    },
+    "seguros": {
+      "direto": "Sim, temos acordo direto com {{seguro}}. A comparticipação é feita na loja e paga só a sua parte. Depende das condições da apólice.",
+      "desconto": "Com {{seguro}} temos um protocolo de desconto, que é diferente de um acordo direto. As condições estão na página de seguros e acordos.",
+      "outro": "Sim, temos protocolo com {{seguro}}. As condições são confirmadas na loja.",
+      "desconhecido": "Não tenho informação sobre {{seguro}}. A nossa equipa confirma-lhe pelo WhatsApp ou por telefone."
+    },
+    "resumo": {
+      "inicio": "Olá! Vim do assistente do site.",
+      "assunto": "Assunto: {{assunto}}.",
+      "procuro": "Procuro: {{escolhas}}.",
+      "modelo": "Modelo: {{modelo}}.",
+      "genero": {
+        "homem": "homem",
+        "mulher": "mulher"
+      },
+      "orcamento": {
+        "ate75": "até 75 €",
+        "de75a150": "75 a 150 €",
+        "mais150": "mais de 150 €"
+      },
+      "formato": {
+        "round": "rosto redondo",
+        "oval": "rosto oval",
+        "square": "rosto quadrado",
+        "heart": "rosto em forma de coração"
+      }
+    },
+    "frases": {
+      "robo": ["és uma pessoa", "é uma pessoa", "és humano", "é humano", "és humana", "é humana", "és um robô", "é um robô", "és um bot", "é um bot", "robô", "bot", "chatbot", "inteligência artificial", "és real", "pessoa real ou", "pessoa verdadeira", "estou a falar com uma pessoa", "estou a falar com um", "és uma máquina", "quem és", "quem é você"],
+      "pessoa": ["falar com pessoa", "falar com alguém", "falar com humano", "falar com funcionário", "falar com atendente", "falar com a equipa", "falar com vocês", "falar convosco", "quero uma pessoa", "quero falar", "atendimento humano", "passar a uma pessoa", "assistente humano", "operador"],
+      "obrigado": ["obrigado", "obrigada", "obrigadíssimo", "agradeço", "agradecido", "agradecida", "muito obrigado", "valeu", "brigado", "brigada", "thanks"],
+      "ola": ["olá", "ola", "oi", "viva", "bom dia", "boa tarde", "boa noite", "hello", "hey"],
+      "sim": ["sim", "claro", "certo", "ok", "está bem", "isso mesmo", "quero", "pode ser"],
+      "nao": ["não", "nao", "nada", "não obrigado", "deixe estar"],
+      "tantoFaz": ["tanto faz", "qualquer", "qualquer um", "indiferente", "não sei", "sem limite", "não importa"]
+    },
+    "criterios": {
+      "tipo": {
+        "sol": ["sol", "óculos de sol", "óculos escuros", "solares"],
+        "armacao": ["armação", "armações", "aros", "óculos de ver", "graduados", "óculos para ver"]
+      },
+      "genero": {
+        "homem": ["homem", "homens", "masculino", "rapaz", "marido", "namorado", "pai"],
+        "mulher": ["mulher", "mulheres", "feminino", "senhora", "rapariga", "esposa", "namorada", "mãe"]
+      },
+      "formato": {
+        "round": ["rosto redondo", "cara redonda", "face redonda"],
+        "oval": ["rosto oval", "cara oval", "face oval"],
+        "square": ["rosto quadrado", "cara quadrada", "face quadrada"],
+        "heart": ["rosto em coração", "rosto coração", "cara em coração", "formato de coração", "forma de coração"]
+      }
     }
   },
   "product": {
@@ -146,7 +264,7 @@
     "aRever": "[A REVER]",
     "faces": "Rostos recomendados",
     "warranty": "Garantia de 2 anos",
-    "returns": "Devolução em 30 dias",
+    "returns": "Devolução em 14 dias",
     "consultaText": "Precisa de lentes graduadas? A consulta de optometria é gratuita ao fazer os seus óculos na Óptica 13.",
     "consultaBtn": "Marcar consulta",
     "save": "Poupa",

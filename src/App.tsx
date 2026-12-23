@@ -1,12 +1,13 @@
 // @ts-nocheck
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, Link, useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { Analytics } from '@vercel/analytics/react';
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGS } from "./i18n";
 import { translateAttr } from "./i18n/productTerms";
 import { SALDOS, SALDOS_PLACEHOLDER } from "./saldosData";
-import ASSISTANT from "./assistant-keywords.json";
+import { LOJA, SEGUROS } from "./data/loja";
+import Assistente from "./assistente/Assistente";
 import './global.css';
 import {
   Glasses,
@@ -440,8 +441,6 @@ const PRODUCTS = {
       id: 1,
       name: "Noir Signature",
       shopifyId: "15723698487670",
-      rating: 4.7, 
-      reviews: 149, 
       badge: "Premium",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -468,8 +467,6 @@ const PRODUCTS = {
               id: 2,
               name: "Ruby Fusion",
               shopifyId: "15721505358198",
-              rating: 4.8,
-              reviews: 142,
               brand: "MindTheLook",
               price: 139,
               material: "Acetato",
@@ -491,8 +488,6 @@ const PRODUCTS = {
       id: 3,
      name: "Ametista Harmony",
       shopifyId: "15723577016694",
-      rating: 4.9,
-      reviews: 87,
       brand: "MindTheLook",
       price: 139,
       material: "Acetato",
@@ -515,8 +510,6 @@ const PRODUCTS = {
       id: 4, 
       shopifyId: "15723736039798", 
       name: "Crystal Aura",
-      rating: 4.9, 
-      reviews: 128, 
       badge: "Nova Coleção",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -542,8 +535,6 @@ const PRODUCTS = {
   id: 5,
   shopifyId: "15723777851766",
   name: "Sky Apricot Fusion",
-  rating: 4.9,
-  reviews: 142,
   badge: "Novo",
   brand: "MindTheLook by Vera Velosa",
   price: 139,
@@ -569,8 +560,6 @@ const PRODUCTS = {
   id: 6,
   shopifyId: "15724018958710",
   name: "Aureum Navigator",
-  rating: 4.9,
-  reviews: 128,
   badge: "Premium",
   brand: "MindTheLook by Vera Velosa",
   price: 147,
@@ -595,8 +584,6 @@ const PRODUCTS = {
   id: 7,
   shopifyId: "15724037341558",
   name: "Midnight Edge",
-  rating: 4.8,
-  reviews: 167,
   badge: "Bestseller",
   brand: "MindTheLook by Vera Velosa",
   price: 149,
@@ -621,8 +608,6 @@ const PRODUCTS = {
   id: 8,
   shopifyId: "15724067225974",
   name: "Ivory Skyline",
-  rating: 4.8,
-  reviews: 142,
   badge: "Elegante",
   brand: "MindTheLook by Vera Velosa",
   price: 139,
@@ -651,8 +636,6 @@ const PRODUCTS = {
   id: 9,
   shopifyId: "15724125893418",
   name: "Navy Palette",
-  rating: 4.9,
-  reviews: 145,
   badge: "Original",
   brand: "MindTheLook by Vera Velosa",
   price: 139,
@@ -675,8 +658,6 @@ const PRODUCTS = {
       id: 10,
       shopifyId: "15726320091510",
       name: "Havana Bold",
-      rating: 4.8,
-      reviews: 178,
       badge: "Clássico",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -699,8 +680,6 @@ const PRODUCTS = {
       id: 11,
       shopifyId: "15726335263094",
       name: "Retro Circle Havana",
-      rating: 4.9,
-      reviews: 162,
       badge: "Vintage",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -723,8 +702,6 @@ const PRODUCTS = {
       id: 12,
       shopifyId: "15726347485558", // Atualizar depois com o ID do Shopify
       name: "Pantos Havana",
-      rating: 4.8,
-      reviews: 184,
       badge: "Clássico",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -747,8 +724,6 @@ const PRODUCTS = {
       id: 13,
       shopifyId: "15726358167926",
       name: "Hexa Noir",
-      rating: 4.8,
-      reviews: 156, // Reviews entre 100 e 200, conforme pediste
       badge: "Tendência",
       brand: "MindTheLook by Vera Velosa",
       price: 149,
@@ -771,8 +746,6 @@ const PRODUCTS = {
       id: 14,
       shopifyId: "15726366392694", // Atualizar depois
       name: "Onyx Halo",
-      rating: 4.9,
-      reviews: 172,
       badge: "Elegante",
       brand: "MindTheLook by Vera Velosa",
       price: 149,
@@ -795,8 +768,6 @@ const PRODUCTS = {
       id: 15,
       shopifyId: "15726394835318", // Atualizar depois
       name: "Noir Heritage",
-      rating: 4.8,
-      reviews: 158,
       badge: "Clássico",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -818,8 +789,6 @@ const PRODUCTS = {
       id: 16,
       shopifyId: "15726400438646", // Atualizar depois
       name: "Noir Magenta",
-      rating: 4.8,
-      reviews: 134,
       badge: "Criativo",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -842,8 +811,6 @@ const PRODUCTS = {
     id: 17,
       shopifyId: "15726409941366", // Atualizar depois
       name: "Ocean Mosaic",
-      rating: 4.8,
-      reviews: 148,
       badge: "Vibrante",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -866,8 +833,6 @@ const PRODUCTS = {
       id: 18,
       shopifyId: "15726420296054", // Atualizar depois com o ID do Shopify
       name: "Havana Color Block",
-      rating: 4.8,
-      reviews: 142,
       badge: "Dinâmico",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -890,8 +855,6 @@ const PRODUCTS = {
       id: 19,
       shopifyId: "15726426489206", // Atualizar depois
       name: "Feline Noir",
-      rating: 4.9,
-      reviews: 165,
       badge: "Glamour",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -915,8 +878,6 @@ const PRODUCTS = {
       gender: "", // Propriedade fantasma
       shopifyId: "15745550451062", // Atualizar depois
       name: "Havana Dynamic",
-      rating: 4.8,
-      reviews: 154,
       badge: "Dinâmico",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -939,8 +900,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15745646461302", // Atualizar depois
       name: "Iconic Shadow",
-      rating: 4.9,
-      reviews: 192,
       badge: "Glamour",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -962,8 +921,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15745654096246", // Atualizar depois
       name: "Ultem Hexa",
-      rating: 4.9,
-      reviews: 141,
       badge: "Tecnologia",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -988,8 +945,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15745666482550", // Atualizar depois
       name: "Vintage Cat-Havana",
-      rating: 4.8,
-      reviews: 139,
       badge: "Clássico",
       brand: "MindTheLook by Vera Velosa",
       price: 149,
@@ -1013,8 +968,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15745681555830", // Atualizar depois com o ID do Shopify
       name: "Teal Horizon",
-      rating: 4.8,
-      reviews: 162,
       badge: "Statement",
       brand: "MindTheLook by Vera Velosa",
       price: 149,
@@ -1037,8 +990,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751421690230", // Atualizar depois
       name: "Cosmic Noir (2-in-1)",
-      rating: 4.9,
-      reviews: 188,
       badge: "2-em-1",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -1061,8 +1012,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751425196406", // Atualizar depois
       name: "Ultem Havana (2-in-1)",
-      rating: 4.9,
-      reviews: 176,
       badge: "2-em-1",
       brand: "MindTheLook by Vera Velosa",
       price: 139, // Como é 2-em-1 e Ultem, sugeri o preço premium
@@ -1084,8 +1033,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751431225718", // Atualizar depois com o ID do Shopify
       name: "Pantos Flex Dark Havana",
-      rating: 4.8,
-      reviews: 147,
       badge: "Conforto",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -1106,8 +1053,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751439516022", // Atualizar depois
       name: "Urban Magenta",
-      rating: 4.8,
-      reviews: 132,
       badge: "Moderno",
       brand: "MindTheLook by Vera Velosa",
       price: 139,
@@ -1128,8 +1073,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751445217654", // Atualizar depois
       name: "Aero Gunmetal (2-in-1)",
-      rating: 4.9,
-      reviews: 185,
       badge: "2-em-1",
       brand: "MindTheLook by Vera Velosa",
       price: 149, // Preço premium sugerido para metal 2-em-1
@@ -1152,8 +1095,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751451574646", // Atualizar depois
       name: "Navigator Silver (2-in-1)",
-      rating: 4.8,
-      reviews: 164,
       badge: "2-em-1",
       brand: "MindTheLook by Vera Velosa",
       price: 149, 
@@ -1176,8 +1117,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751458914678", // Atualizar depois com o ID do Shopify
       name: "Havana Sculpt Polarized",
-      rating: 4.9,
-      reviews: 210,
       badge: "Polarizado",
       brand: "MindTheLook by Vera Velosa",
       price: 139, // Ajusta para 139 se for esse o caso
@@ -1200,8 +1139,6 @@ const PRODUCTS = {
       gender: "", 
       shopifyId: "15751460094326", // Atualizar depois com o ID do Shopify
       name: "Noir Prestige",
-      rating: 4.8,
-      reviews: 156,
       badge: "Clássico",
       brand: "MindTheLook by Vera Velosa",
       price: 139, 
@@ -1222,8 +1159,6 @@ const PRODUCTS = {
       gender: "Unisexo", 
       shopifyId: "15751463272822", 
       name: "Midnight Edge",
-      rating: 4.9,
-      reviews: 124,
       badge: "Best Seller",
       brand: "MindTheLook by Vera Velosa",
       price: 139, 
@@ -1244,8 +1179,6 @@ const PRODUCTS = {
       gender: "Unisexo", 
       shopifyId: "15751465206134", 
       name: "Havana Azure",
-      rating: 4.9,
-      reviews: 112,
       badge: "Classic Twist",
       brand: "Vera Velosa by Trevi Coliseum",
       price: 145, 
@@ -1268,8 +1201,6 @@ const PRODUCTS = {
       gender: "Unisexo", 
       shopifyId: "15751467106678", 
       name: "Tortuga Horizon",
-      rating: 4.9,
-      reviews: 138,
       badge: "Best Seller",
       brand: "Vera Velosa by Trevi Coliseum",
       price: 145, 
@@ -1293,8 +1224,6 @@ const PRODUCTS = {
       gender: "Unisexo", 
       shopifyId: "15751468089718", 
       name: "Signature Curve",
-      rating: 4.8,
-      reviews: 84,
       badge: "Tech & Classic",
       brand: "Vera Velosa by Trevi Coliseum",
       price: 155, 
@@ -1317,8 +1246,6 @@ const PRODUCTS = {
       gender: "Feminino", 
       shopifyId: "15751468712310", 
       name: "Burgundy Muse",
-      rating: 4.9,
-      reviews: 98,
       badge: "Elegance",
       brand: "Vera Velosa by Trevi Coliseum",
       price: 145, 
@@ -1341,8 +1268,6 @@ const PRODUCTS = {
       gender: "Unisexo", 
       shopifyId: "15751469531510", 
       name: "Noir Essence",
-      rating: 4.9,
-      reviews: 142,
       badge: "Essential",
       brand: "Vera Velosa by Trevi Coliseum",
       price: 155, 
@@ -1906,6 +1831,9 @@ PRODUCTS.outlet.forEach(p => {
 // entrarem nas recomendações finais
 const QUIZ_PRODUCTS = [...ALL_PRODUCTS, ...PRODUCTS.outlet];
 
+// Catálogo completo, usado pelos assistentes do chat para sugerir modelos reais
+export const CATALOGO = [...QUIZ_PRODUCTS, ...SALDOS];
+
 /* ── ICONS ──────────────────────────────────────────────────── */
 const OptometryIcon = () => (
   <svg viewBox="0 0 64 64" className="w-full h-full" fill="none">
@@ -2103,7 +2031,7 @@ function WhatsAppBtn({ product }) {
 
   return (
     <a
-      href={`https://wa.me/351934421310?text=${encodedMessage}`}
+      href={`https://wa.me/${LOJA.whatsappLink}?text=${encodedMessage}`}
       target="_blank"
       rel="noreferrer"
       className="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl pulse-gold transition-transform hover:scale-110"
@@ -2262,473 +2190,6 @@ function RayBanMetaGallery({ open, onClose, openBook }) {
         </div>
       </div>
     </div>
-  );
-}
-
-/* ── EQUIPA DE APOIO: VERA + RODRIGO (router por palavras-chave, SEM IA) ──
-   Duas pessoas especializadas, encaminham para a página/marcação certa com
-   base em botões rápidos e num mapeamento de palavras-chave (ver
-   src/assistant-keywords.json). Corre 100% no frontend — zero chamadas a
-   APIs externas de IA, zero custo. Nunca aparece a palavra "bot": mostra-se
-   sempre só o nome da pessoa (Vera ou Rodrigo).
-   - Vera  → aconselhamento de produto (óculos de sol, coleções, saldos, estilo).
-   - Rodrigo → saúde ocular e marcações (nunca dá diagnóstico/conteúdo de
-     saúde próprio — encaminha sempre para a marcação de consulta). */
-const assistantNorm = (s) =>
-  (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
-
-const AGENT_META = {
-  vera: { color: "var(--wine)", initial: "V" },
-  rodrigo: { color: "var(--forest)", initial: "R" },
-};
-
-function AssistantAvatar({ agent, size = 22 }) {
-  const meta = AGENT_META[agent];
-  if (!meta) return null;
-  return (
-    <div
-      className="flex items-center justify-center flex-shrink-0"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: "50%",
-        background: meta.color,
-        color: "#fff",
-        fontSize: Math.round(size * 0.46),
-        fontWeight: 700,
-      }}
-    >
-      {meta.initial}
-    </div>
-  );
-}
-
-function AssistantWidget({ setPage, openBook }) {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const [input, setInput] = useState("");
-  const [messages, setMessages] = useState([]);
-  // null = mostra o seletor de pessoa (Vera/Rodrigo); senão, quem está a falar.
-  const [activeAgent, setActiveAgent] = useState(null);
-  const [showPicker, setShowPicker] = useState(true);
-  const scrollRef = useRef(null);
-
-  // Balão de boas-vindas junto ao ícone (uma vez por sessão).
-  const HINT_KEY = "optica13_assistant_hint";
-  const [showHint, setShowHint] = useState(false);
-  const hintDismissed = () => {
-    try { return sessionStorage.getItem(HINT_KEY) === "1"; } catch (e) { return false; }
-  };
-  const dismissHint = () => {
-    setShowHint(false);
-    try { sessionStorage.setItem(HINT_KEY, "1"); } catch (e) {}
-  };
-  const openChat = () => { setOpen(true); dismissHint(); };
-
-  // Aparece ~3s depois de carregar, se ainda não foi fechado nem o chat aberto.
-  useEffect(() => {
-    if (hintDismissed()) return;
-    const t = setTimeout(() => { if (!hintDismissed()) setShowHint(true); }, 3000);
-    return () => clearTimeout(t);
-  }, []);
-
-  // Fechar o balão ao clicar fora dele (sem abrir o chat).
-  useEffect(() => {
-    if (!showHint) return;
-    const onDown = (e) => { if (!e.target.closest?.("[data-assistant-hint]")) dismissHint(); };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, [showHint]);
-
-  useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-  }, [messages, open, showPicker]);
-
-  const intentsFor = (agent) => ASSISTANT.intents.filter((i) => i.agent === agent);
-  const quickIntentsFor = (agent) => intentsFor(agent).filter((i) => i.quickReply);
-
-  const runAction = (action) => {
-    if (!action) return;
-    // Pequeno atraso para a pessoa ler a resposta antes de navegar/abrir.
-    setTimeout(() => {
-      if (action.type === "book") {
-        openBook(action.value);
-        setOpen(false);
-      } else if (action.type === "page") {
-        setPage(action.value);
-        setOpen(false);
-      }
-    }, 650);
-  };
-
-  const matchIntent = (text, agent) => {
-    const tt = assistantNorm(text);
-    if (!tt) return null;
-    return (
-      intentsFor(agent).find((it) =>
-        it.keywords.some((k) => tt.includes(assistantNorm(k)))
-      ) || null
-    );
-  };
-
-  const matchAnyIntent = (text) => {
-    const tt = assistantNorm(text);
-    if (!tt) return null;
-    return (
-      ASSISTANT.intents.find((it) =>
-        it.keywords.some((k) => tt.includes(assistantNorm(k)))
-      ) || null
-    );
-  };
-
-  // Escolher a Vera ou o Rodrigo — na 1ª vez começa a conversa; se já havia
-  // conversa com a outra pessoa, continua no mesmo fio com um separador.
-  const pickAgent = (agent) => {
-    const isFirst = messages.length === 0;
-    setActiveAgent(agent);
-    setShowPicker(false);
-    setMessages((m) => [
-      ...m,
-      ...(isFirst ? [] : [{ from: "divider", agent }]),
-      { from: "bot", agent, greetingKey: true, showQuickReplies: true },
-    ]);
-  };
-
-  const handleIntent = (intent) => {
-    setMessages((m) => [
-      ...m,
-      { from: "user", text: t("assistant.labels." + intent.id) },
-      { from: "bot", agent: activeAgent, text: t("assistant.replies." + intent.id) },
-    ]);
-    runAction(intent.action);
-  };
-
-  const handleFallback = () => {
-    const fb = ASSISTANT.fallback;
-    setMessages((m) => [
-      ...m,
-      {
-        from: "bot",
-        agent: activeAgent,
-        text: t("assistant.fallbackReply"),
-        showQuickReplies: true,
-        fallbackLink: fb,
-        quizCta: activeAgent === "vera",
-      },
-    ]);
-  };
-
-  // A pessoa ativa percebe que a pergunta é da área da outra e propõe o reencaminhamento.
-  const acceptHandoff = (handoff) => {
-    const intent = ASSISTANT.intents.find((it) => it.id === handoff.intentId);
-    setActiveAgent(handoff.toAgent);
-    setMessages((m) => [
-      ...m,
-      { from: "divider", agent: handoff.toAgent },
-      { from: "bot", agent: handoff.toAgent, text: t("assistant.replies." + intent.id) },
-    ]);
-    if (intent) runAction(intent.action);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const text = input.trim();
-    if (!text || !activeAgent) return;
-    setInput("");
-    setMessages((m) => [...m, { from: "user", text }]);
-    const direct = matchIntent(text, activeAgent);
-    if (direct) {
-      setMessages((m) => [...m, { from: "bot", agent: activeAgent, text: t("assistant.replies." + direct.id) }]);
-      runAction(direct.action);
-      return;
-    }
-    const other = matchAnyIntent(text);
-    if (other && other.agent !== activeAgent) {
-      setMessages((m) => [
-        ...m,
-        {
-          from: "bot",
-          agent: activeAgent,
-          text: t("assistant.handoffTo" + (other.agent === "vera" ? "Vera" : "Rodrigo")),
-          handoff: { toAgent: other.agent, intentId: other.id },
-        },
-      ]);
-      return;
-    }
-    handleFallback();
-  };
-
-  return (
-    <>
-      {/* Balão de boas-vindas junto ao ícone (por cima, alinhado à direita) */}
-      {!open && showHint && (
-        <div
-          data-assistant-hint
-          className="fixed bottom-24 right-4 sm:right-6 z-50"
-          style={{ width: "min(240px, calc(100vw - 6rem))" }}
-        >
-          <div
-            onClick={openChat}
-            role="button"
-            className="relative cursor-pointer rounded-2xl shadow-2xl px-4 py-3 pr-8 transition-transform hover:-translate-y-0.5"
-            style={{
-              background: "#fff",
-              border: "1px solid var(--mist)",
-              color: "var(--forest)",
-              fontFamily: "'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif",
-              textTransform: "none",
-            }}
-          >
-            <p className="text-sm font-medium leading-snug">{t("assistant.hint")}</p>
-            <button
-              onClick={(e) => { e.stopPropagation(); dismissHint(); }}
-              aria-label={t("common.close")}
-              className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full flex items-center justify-center transition-colors hover:bg-black/10"
-              style={{ color: "#999" }}
-            >
-              <X size={13} />
-            </button>
-            {/* Bico a apontar para o ícone (canto inferior direito) */}
-            <span
-              className="absolute w-3 h-3 rotate-45"
-              style={{ background: "#fff", borderRight: "1px solid var(--mist)", borderBottom: "1px solid var(--mist)", bottom: "-7px", right: "22px" }}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Ícone do apoio — canto inferior direito (duo Vera + Rodrigo, sem ícone de "bot") */}
-      {!open && (
-        <button
-          onClick={openChat}
-          aria-label={t("assistant.pickerTitle")}
-          className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-2xl transition-transform hover:scale-110"
-          style={{ background: "var(--forest)" }}
-        >
-          <span className="absolute" style={{ left: 7, top: 7 }}>
-            <AssistantAvatar agent="vera" size={26} />
-          </span>
-          <span className="absolute" style={{ right: 7, bottom: 7, boxShadow: "0 0 0 2px var(--forest)", borderRadius: "50%" }}>
-            <AssistantAvatar agent="rodrigo" size={26} />
-          </span>
-        </button>
-      )}
-
-      {/* Painel de chat */}
-      {open && (
-        <div
-          className="fixed bottom-6 right-4 sm:right-6 z-[60] flex flex-col rounded-2xl overflow-hidden shadow-2xl"
-          style={{
-            background: "white",
-            border: "1px solid var(--mist)",
-            width: "min(360px, calc(100vw - 2rem))",
-            height: "min(560px, calc(100vh - 2rem))",
-            // Chat legível: fonte com minúsculas (Nord é só maiúsculas) e sem uppercase.
-            fontFamily: "'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif",
-            textTransform: "none",
-          }}
-        >
-          {/* Cabeçalho */}
-          <div
-            className="flex items-center justify-between px-5 py-4 flex-shrink-0"
-            style={{ background: "var(--forest)", color: "#fff" }}
-          >
-            {showPicker || !activeAgent ? (
-              <p className="font-semibold text-sm leading-tight">Óptica 13</p>
-            ) : (
-              <div className="flex items-center gap-2.5 min-w-0">
-                <AssistantAvatar agent={activeAgent} size={30} />
-                <div className="min-w-0">
-                  <p className="font-semibold text-sm leading-tight truncate">{t("assistant." + activeAgent + ".name")}</p>
-                  <p className="text-[11px] opacity-70 leading-tight normal-case truncate">{t("assistant." + activeAgent + ".role")}</p>
-                </div>
-              </div>
-            )}
-            <div className="flex items-center gap-1 flex-shrink-0">
-              {activeAgent && !showPicker && (
-                <button
-                  onClick={() => setShowPicker(true)}
-                  className="text-xs font-semibold underline opacity-90 hover:opacity-100 px-1.5"
-                  style={{ textTransform: "none" }}
-                >
-                  {t("assistant.switchLink")}
-                </button>
-              )}
-              {showPicker && activeAgent && (
-                <button
-                  onClick={() => setShowPicker(false)}
-                  className="text-xs font-semibold underline opacity-90 hover:opacity-100 px-1.5"
-                  style={{ textTransform: "none" }}
-                >
-                  {t("assistant.backToChat")}
-                </button>
-              )}
-              <button
-                onClick={() => setOpen(false)}
-                aria-label={t("common.close")}
-                className="w-8 h-8 rounded-full flex items-center justify-center transition-colors hover:bg-white/15"
-              >
-                <X size={16} />
-              </button>
-            </div>
-          </div>
-
-          {showPicker ? (
-            /* Seletor: Vera ou Rodrigo */
-            <div className="flex-1 overflow-y-auto scrollbar-hide p-4 space-y-3" style={{ background: "var(--cream-dark)" }}>
-              <p className="font-semibold text-base mb-0.5 normal-case" style={{ color: "var(--forest)" }}>
-                {t("assistant.pickerTitle")}
-              </p>
-              <p className="text-xs mb-3 normal-case" style={{ color: "#777" }}>
-                {t("assistant.pickerSubtitle")}
-              </p>
-              {["vera", "rodrigo"].map((agent) => (
-                <button
-                  key={agent}
-                  onClick={() => pickAgent(agent)}
-                  className="w-full text-left p-4 rounded-2xl border transition-all hover:-translate-y-0.5"
-                  style={{ borderColor: "var(--mist)", background: "#fff" }}
-                >
-                  <div className="flex items-center gap-3 mb-2">
-                    <AssistantAvatar agent={agent} size={40} />
-                    <div>
-                      <p className="font-semibold text-sm normal-case" style={{ color: "var(--forest)" }}>
-                        {t("assistant." + agent + ".name")}
-                      </p>
-                      <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--gold)" }}>
-                        {t("assistant." + agent + ".role")}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-xs leading-relaxed mb-3 normal-case" style={{ color: "#666" }}>
-                    {t("assistant." + agent + ".desc")}
-                  </p>
-                  <p className="text-xs font-semibold normal-case" style={{ color: "var(--forest)" }}>
-                    {t("assistant." + agent + ".cta")} →
-                  </p>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <>
-              {/* Mensagens */}
-              <div ref={scrollRef} className="flex-1 overflow-y-auto scrollbar-hide p-4 space-y-3" style={{ background: "var(--cream-dark)" }}>
-                {messages.map((msg, idx) => {
-                  if (msg.from === "divider") {
-                    return (
-                      <div key={idx} className="flex justify-center my-1">
-                        <span className="text-[10px] font-semibold uppercase tracking-wide px-3 py-1 rounded-full normal-case" style={{ color: "#999", background: "var(--mist)" }}>
-                          {t("assistant.switchedTo" + (msg.agent === "vera" ? "Vera" : "Rodrigo"))}
-                        </span>
-                      </div>
-                    );
-                  }
-                  return (
-                    <div key={idx}>
-                      <div className={`flex items-end gap-1.5 ${msg.from === "user" ? "justify-end" : "justify-start"}`}>
-                        {msg.from === "bot" && <AssistantAvatar agent={msg.agent || activeAgent} size={20} />}
-                        <div
-                          className="max-w-[78%] px-3.5 py-2.5 text-sm leading-snug normal-case"
-                          style={
-                            msg.from === "user"
-                              ? { background: "var(--forest)", color: "#fff", borderRadius: "14px 14px 3px 14px" }
-                              : { background: "#fff", color: "#333", border: "1px solid var(--mist)", borderRadius: "14px 14px 14px 3px" }
-                          }
-                        >
-                          {msg.greetingKey ? t("assistant." + msg.agent + ".greeting") : msg.text}
-                        </div>
-                      </div>
-
-                      {/* Botão de reencaminhamento para a outra pessoa */}
-                      {msg.handoff && (
-                        <div className="mt-2 ml-6 flex justify-start">
-                          <button
-                            onClick={() => acceptHandoff(msg.handoff)}
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all hover:-translate-y-0.5 normal-case"
-                            style={{ borderColor: AGENT_META[msg.handoff.toAgent].color, color: AGENT_META[msg.handoff.toAgent].color, background: "#fff" }}
-                          >
-                            {t("assistant." + msg.handoff.toAgent + ".cta")}
-                          </button>
-                        </div>
-                      )}
-
-                      {/* CTA em destaque para o quiz de estilo (só na Vera, quando não entende o pedido) */}
-                      {msg.quizCta && (
-                        <div className="mt-2 ml-6 flex justify-start">
-                          <button
-                            onClick={() => { setPage("quiz"); setOpen(false); }}
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all hover:-translate-y-0.5 normal-case"
-                            style={{ borderColor: "var(--wine)", color: "#fff", background: "var(--wine)" }}
-                          >
-                            {t("assistant.vera.quizCta")}
-                          </button>
-                        </div>
-                      )}
-
-                      {/* Link de rede de segurança (fallback) */}
-                      {msg.fallbackLink && (
-                        <div className="mt-2 ml-6 flex justify-start">
-                          <button
-                            onClick={() => { setPage(msg.fallbackLink.action.value); setOpen(false); }}
-                            className="text-xs font-semibold underline"
-                            style={{ color: "var(--wine)", textTransform: "none" }}
-                          >
-                            {t("assistant.fallbackLink")} →
-                          </button>
-                        </div>
-                      )}
-
-                      {/* Botões de resposta rápida da pessoa ativa */}
-                      {msg.showQuickReplies && (
-                        <div className="mt-3 ml-6 flex flex-wrap gap-2">
-                          {quickIntentsFor(activeAgent).map((it) => (
-                            <button
-                              key={it.id}
-                              onClick={() => handleIntent(it)}
-                              className="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all hover:-translate-y-0.5"
-                              style={{ borderColor: "var(--forest)", color: "var(--forest)", background: "#fff", textTransform: "none" }}
-                            >
-                              {t("assistant.labels." + it.id)}
-                            </button>
-                          ))}
-                          <button
-                            onClick={handleFallback}
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all hover:-translate-y-0.5"
-                            style={{ borderColor: "var(--mist)", color: "#777", background: "#fff", textTransform: "none" }}
-                          >
-                            {t("assistant.outraCoisa")}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Campo de texto livre */}
-              <form onSubmit={handleSubmit} className="flex items-center gap-2 p-3 flex-shrink-0 border-t" style={{ borderColor: "var(--mist)", background: "#fff" }}>
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={t("assistant.placeholder")}
-                  className="flex-1 px-3 py-2.5 rounded-xl border text-sm outline-none normal-case"
-                  style={{ borderColor: "var(--mist)" }}
-                />
-                <button
-                  type="submit"
-                  aria-label="Enviar"
-                  className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform hover:scale-105"
-                  style={{ background: "var(--forest)", color: "#fff" }}
-                >
-                  <Send size={16} />
-                </button>
-              </form>
-            </>
-          )}
-        </div>
-      )}
-    </>
   );
 }
 
@@ -3748,17 +3209,17 @@ function BookingModal({ isOpen, onClose, service }) {
               <li className="flex items-start gap-2">
                 <Phone size={14} className="mt-1 flex-shrink-0" style={{ color: "var(--gold)" }} />
                 <span>
-                  214 578 119
+                  {LOJA.telefone}
                   <br />
-                  934 421 310
+                  {LOJA.whatsapp}
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin size={14} className="mt-1 flex-shrink-0" style={{ color: "var(--gold)" }} />
                 <span>
-                  Sede: R. 31 de Janeiro 8-B
+                  Sede: {LOJA.morada}
                   <br />
-                  2775-295 Parede
+                  {LOJA.codigoPostal}
                 </span>
               </li>
               <li className="flex items-start gap-2 mt-4 pt-4 border-t border-gray-800">
@@ -5125,16 +4586,9 @@ function BookingModal({ isOpen, onClose, service }) {
      que só abria com JavaScript). Substitui o antigo modal de /vantagens;
      "Ver Seguros e Acordos" passou a ligar aqui. */
   const SegurosEAcordosPage = ({ openBook }) => {
-    const acordosDiretos = [
-      { nome: "Multicare", novo: true },
-      { nome: "Médis" },
-      { nome: "AdvanceCare" },
-      { nome: "Allianz" },
-      { nome: "Tranquilidade" },
-      { nome: "Victoria" },
-      { nome: "Future Healthcare" },
-    ];
-    const outrosProtocolos = ["Ageas", "Lusitânia Seguros", "CGD"];
+    // Listas em src/data/loja.js, partilhadas com os assistentes do chat.
+    const acordosDiretos = SEGUROS.diretos;
+    const outrosProtocolos = SEGUROS.outros;
 
     return (
       <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
@@ -5229,7 +4683,7 @@ function BookingModal({ isOpen, onClose, service }) {
               </li>
             </ul>
             <div className="flex flex-wrap gap-2 mb-4">
-              {["Medicare", "ADM", "SAMS", "ACP", "SAD GNR", "ADSE"].map((seg) => (
+              {SEGUROS.desconto.map((seg) => (
                 <span
                   key={seg}
                   className="px-4 py-2 rounded-lg text-xs font-bold border shadow-sm"
@@ -5721,29 +5175,6 @@ function BookingModal({ isOpen, onClose, service }) {
                           </>
                         ) : (
                           <>€{p.price}</>
-                        )}
-                        {p.rating && (
-                          <div className="flex items-center gap-1.5 mb-1 mt-1">
-                            <div className="flex gap-0.5">
-                              {[1, 2, 3, 4, 5].map((s) => (
-                                <svg
-                                  key={s}
-                                  viewBox="0 0 12 12"
-                                  className="w-3 h-3"
-                                  fill={
-                                    s <= Math.round(p.rating)
-                                      ? "#c9a84c"
-                                      : "#e2e8f0"
-                                  }
-                                >
-                                  <path d="M6 0l1.8 3.6L12 4.2l-3 2.9.7 4.1L6 9.1l-3.7 2.1.7-4.1L0 4.2l4.2-.6z" />
-                                </svg>
-                              ))}
-                            </div>
-                            <span className="text-xs" style={{ color: "#888" }}>
-                              ({p.reviews})
-                            </span>
-                          </div>
                         )}
                       </div>
                     </div>
@@ -7267,6 +6698,10 @@ function MainLayout({ lng = "pt" }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [exitIntent, setExitIntent] = useState(false);
   const exitShown = useRef(false);
+  // O popup dos 20% não abre com o chat aberto nem depois de um alarme de saúde.
+  const popupBloqueado = useRef(false);
+  const bloquearPopup = useCallback((sim) => { popupBloqueado.current = sim; }, []);
+  const [rbGalleryOpen, setRbGalleryOpen] = useState(false);
 
   // Favoritos (guardados no navegador)
   const [favorites, setFavorites] = useState(loadFavorites);
@@ -7400,7 +6835,7 @@ function MainLayout({ lng = "pt" }) {
  useEffect(() => {
     // 1. Gatilho de Saída (Para Computador)
     const h = (e) => {
-      if (e.clientY <= 10 && !exitShown.current) {
+      if (e.clientY <= 10 && !exitShown.current && !popupBloqueado.current) {
         exitShown.current = true;
         setExitIntent(true);
       }
@@ -7409,7 +6844,7 @@ function MainLayout({ lng = "pt" }) {
 
     // 2. Gatilho de Tempo - 12 Segundos (Para Telemóvel e Computador)
     const timer = setTimeout(() => {
-      if (!exitShown.current) {
+      if (!exitShown.current && !popupBloqueado.current) {
         exitShown.current = true;
         setExitIntent(true);
       }
@@ -7547,7 +6982,17 @@ const openBook = (service = "Consulta Geral") => {
 
         <Footer setPage={setPage} />
         <WhatsAppBtn />
-        <AssistantWidget setPage={setPage} openBook={openBook} />
+        <Assistente
+          lng={lng}
+          catalogo={CATALOGO}
+          setPage={setPage}
+          openBook={openBook}
+          openProduct={setSelectedProduct}
+          openGallery={() => setRbGalleryOpen(true)}
+          onBloquearPopup={bloquearPopup}
+        />
+        {/* Mesma galeria da homepage, aberta pelo chat em qualquer página */}
+        <RayBanMetaGallery open={rbGalleryOpen} onClose={() => setRbGalleryOpen(false)} openBook={openBook} />
         <CookieBanner />
         <Analytics />
       </div>

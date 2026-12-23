@@ -90,49 +90,334 @@
     "switchLink": "Changer",
     "switchedToVera": "vous parlez maintenant à Vera",
     "switchedToRodrigo": "vous parlez maintenant à Rodrigo",
-    "handoffToVera": "Cette question concerne plutôt Vera, notre spécialiste produit. 🙂",
-    "handoffToRodrigo": "Cette question concerne plutôt Rodrigo, notre spécialiste en santé oculaire et rendez-vous. 🙂",
     "placeholder": "Écrivez ici…",
-    "outraCoisa": "Autre chose",
-    "fallbackReply": "Hmm, je ne suis pas sûr de ce que vous cherchez. 🙂 Vous pouvez choisir l'une des options ci-dessus — ou, si vous préférez, nous contacter directement.",
-    "fallbackLink": "Nous contacter",
     "vera": {
       "name": "Vera",
       "role": "Conseil produit",
       "desc": "Lunettes de soleil, collections, soldes et le style idéal pour vous.",
       "cta": "Parler à Vera",
-      "greeting": "Bonjour ! Je suis Vera 👋 Je vous aide à trouver les lunettes parfaites. Que recherchez-vous ?",
-      "quizCta": "Faire le quiz de style"
+      "greeting": "Bonjour ! Je suis Vera, l'assistante virtuelle d'Óptica 13. Que recherchez-vous ?"
     },
     "rodrigo": {
       "name": "Rodrigo",
       "role": "Santé oculaire et rendez-vous",
       "desc": "Questions sur votre vue, rendez-vous et horaires du magasin.",
       "cta": "Parler à Rodrigo",
-      "greeting": "Bonjour ! Je suis Rodrigo 👋 Je suis là pour les questions de santé oculaire et les rendez-vous. Comment puis-je aider ?"
+      "greeting": "Bonjour ! Je suis Rodrigo, l'assistant virtuel d'Óptica 13. Comment puis-je vous aider ?"
     },
-    "labels": {
-      "sol": "Lunettes de soleil",
-      "saldos": "Voir soldes/offres",
-      "colecao": "Voir la collection MindTheLook",
-      "estilo": "Découvrir mon style",
-      "graduados": "Lunettes de vue",
-      "consulta": "Prendre rendez-vous",
-      "lentes_contacto": "Lentilles de contact",
-      "seguros_protocolos": "Assurances et accords",
-      "contactos": "Horaires et boutiques"
+    "virtual": "Assistant virtuel",
+    "e": "et",
+    "enviar": "Envoyer",
+    "conversaRotulo": "Conversation avec l'assistant",
+    "foraDeHoras": "Le magasin est fermé en ce moment : l'équipe répondra à l'ouverture.",
+    "botoes": {
+      "whatsapp": "WhatsApp",
+      "telefone": "Appeler le magasin",
+      "equipa": "Parler à l'équipe",
+      "galeria": "Voir la galerie",
+      "marcar": "Demander un rendez-vous",
+      "escolher": "Aidez-moi à choisir",
+      "verModelo": "Voir le modèle",
+      "112": "Appeler le 112",
+      "sns24": "Appeler SNS 24"
     },
-    "replies": {
-      "sol": "Excellent choix ! 🕶️ Nous avons des lunettes de soleil de plusieurs marques — je vous emmène à notre sélection.",
-      "saldos": "Nous avons des soldes en cours, jusqu'à -50%. 🏷️ Je vous montre la liste.",
-      "colecao": "La collection MindTheLook, c'est vraiment notre signature ! ✨ Je vous montre les modèles.",
-      "estilo": "J'adore cette question ! 💫 Découvrons votre style avec notre quiz rapide.",
-      "graduados": "Les lunettes de vue nécessitent d'abord un rendez-vous d'optométrie — nous ne vendons pas de verres correcteurs directement en ligne. J'ouvre la prise de rendez-vous. 👓",
-      "consulta": "Bien sûr ! 📅 J'ouvre la prise de votre rendez-vous.",
-      "lentes_contacto": "Les lentilles de contact nécessitent toujours un rendez-vous d'adaptation. J'ouvre la prise de rendez-vous. 👁️",
-      "seguros_protocolos": "Nous travaillons avec plusieurs assurances et accords de réduction. 🤝 Je vous montre les conditions.",
-      "carta_conducao": "L'examen du permis de conduire doit aussi être réservé. Je m'en occupe tout de suite. 🚗",
-      "contactos": "Voici notre adresse, nos horaires et nos contacts. 📍"
+    "paginas": {
+      "contact": "Voir plan et contacts",
+      "seguros-e-acordos": "Voir assurances et accords",
+      "saldos": "Voir les soldes",
+      "consultoria-de-imagem": "En savoir plus",
+      "vantagens": "Voir les avantages",
+      "terms": "Voir les conditions",
+      "mindthelook": "Voir la collection MindTheLook",
+      "outlet": "Voir l'Outlet"
+    },
+    "marcacao": {
+      "pergunta": "Pour quel service souhaitez-vous demander un rendez-vous ?",
+      "exame": "Examen de la vue",
+      "contacto": "Lentilles de contact",
+      "carta": "Permis de conduire",
+      "tensao": "Tension oculaire",
+      "rayban": "Réserver une visite",
+      "imagem": "Demander un rendez-vous"
+    },
+    "fluxo": {
+      "inicio": "Trouvons le bon modèle.",
+      "tipo": "Cherchez-vous des lunettes de soleil ou une monture ?",
+      "genero": "Pour homme, femme ou peu importe ?",
+      "orcamento": "Quel budget avez-vous en tête ?",
+      "formato": "Quelle est la forme de votre visage ? Si vous ne savez pas, ce n'est pas grave.",
+      "encontrei": "J'ai trouvé ces modèles dans notre catalogue :",
+      "semMarca": "Je n'ai pas trouvé de modèles {{marca}} dans le catalogue du site. Notre équipe vous confirme s'il y en a en magasin.",
+      "encontreiMarca": "J'ai trouvé ces modèles {{marca}} dans notre catalogue :",
+      "aproximados": "Je n'ai trouvé aucun modèle qui réponde à tout. Voici les plus proches, mais ils diffèrent sur : {{faltas}}.",
+      "saldosSemDados": "Certains sont en soldes : pour ceux-là, je n'ai pas d'information sur le genre ni la forme.",
+      "modelo": "J'ai trouvé ce modèle dans notre catalogue :"
+    },
+    "faltas": {
+      "tipo": "type de lunettes",
+      "marca": "marque",
+      "orcamento": "prix",
+      "genero": "genre",
+      "formato": "forme du visage"
+    },
+    "opcoes": {
+      "tipo": {
+        "sol": "Lunettes de soleil",
+        "armacao": "Monture"
+      },
+      "genero": {
+        "homem": "Homme",
+        "mulher": "Femme",
+        "tanto": "Peu importe"
+      },
+      "orcamento": {
+        "ate75": "Jusqu'à 75 €",
+        "de75a150": "75 à 150 €",
+        "mais150": "Plus de 150 €",
+        "tanto": "Peu importe"
+      },
+      "formato": {
+        "round": "Rond",
+        "oval": "Ovale",
+        "square": "Carré",
+        "heart": "Cœur",
+        "naosei": "Je ne sais pas"
+      }
+    },
+    "conversa": {
+      "robo": "Non, je suis un assistant virtuel. Si vous préférez parler à une personne, notre équipe répond sur WhatsApp ou au {{telefone}}.",
+      "pessoa": "Bien sûr. Vous pouvez joindre notre équipe sur WhatsApp {{whatsapp}} ou au {{telefone}}.",
+      "obrigado": "Je vous en prie ! Si vous avez besoin d'autre chose, je suis là.",
+      "ola": "Bonjour ! Comment puis-je vous aider ?",
+      "sim": "Très bien. Sur quel sujet souhaitez-vous en savoir plus ?",
+      "nao": "Pas de problème. Si vous avez besoin de quelque chose, écrivez-moi.",
+      "naoPercebi": "Désolé, je n'ai pas compris la question. S'agit-il de l'un de ces sujets ?",
+      "naoPercebiOutraVez": "Désolé, je ne comprends toujours pas. Le mieux est de parler à notre équipe sur WhatsApp ou au {{telefone}}.",
+      "empate": "Vouliez-vous des informations sur {{a}} ou {{b}} ?"
+    },
+    "alarme": {
+      "quimico": "Rincez tout de suite l'œil abondamment à l'eau courante et appelez le 112. Cela peut être urgent et ne doit pas attendre un rendez-vous chez l'opticien. Allez immédiatement aux urgences.",
+      "urgente": "Cela peut être urgent et ne doit pas attendre un rendez-vous chez l'opticien. Allez immédiatement aux urgences ou appelez le 112.",
+      "breve": "Il est conseillé de voir un médecin rapidement. Appelez SNS 24 : 808 24 24 24. Si la vision baisse ou si la douleur est forte, allez aux urgences. Si vous portez des lentilles de contact, retirez-les."
+    },
+    "seguros": {
+      "direto": "Oui, nous avons un accord direct avec {{seguro}}. La prise en charge se fait en magasin et vous ne payez que votre part. Cela dépend des conditions de votre contrat.",
+      "desconto": "Avec {{seguro}}, nous avons un protocole de remise, différent d'un accord direct. Les conditions se trouvent sur la page assurances et accords.",
+      "outro": "Oui, nous avons un protocole avec {{seguro}}. Les conditions sont confirmées en magasin.",
+      "desconhecido": "Je n'ai pas d'information sur {{seguro}}. Notre équipe vous le confirme sur WhatsApp ou par téléphone."
+    },
+    "resumo": {
+      "inicio": "Bonjour ! Je viens de l'assistant du site.",
+      "assunto": "Sujet : {{assunto}}.",
+      "procuro": "Je cherche : {{escolhas}}.",
+      "modelo": "Modèle : {{modelo}}.",
+      "genero": {
+        "homem": "homme",
+        "mulher": "femme"
+      },
+      "orcamento": {
+        "ate75": "jusqu'à 75 €",
+        "de75a150": "75 à 150 €",
+        "mais150": "plus de 150 €"
+      },
+      "formato": {
+        "round": "visage rond",
+        "oval": "visage ovale",
+        "square": "visage carré",
+        "heart": "visage en forme de cœur"
+      }
+    },
+    "frases": {
+      "robo": ["êtes-vous une personne", "vous êtes une personne", "es-tu une personne", "tu es une personne", "êtes-vous humain", "es-tu humain", "êtes-vous un robot", "es-tu un robot", "robot", "bot", "chatbot", "intelligence artificielle", "êtes-vous réel", "je parle à une personne", "qui êtes-vous", "qui es-tu"],
+      "pessoa": ["parler à une personne", "parler avec une personne", "parler à quelqu'un", "parler avec quelqu'un", "parler à un humain", "parler à l'équipe", "parler à un conseiller", "vraie personne", "service client", "opérateur"],
+      "obrigado": ["merci", "merci beaucoup", "je vous remercie"],
+      "ola": ["bonjour", "bonsoir", "salut", "coucou"],
+      "sim": ["oui", "bien sûr", "d'accord", "ok", "volontiers"],
+      "nao": ["non", "rien", "non merci"],
+      "tantoFaz": ["peu importe", "n'importe", "n'importe lequel", "indifférent", "je ne sais pas", "sais pas", "sans limite", "égal"]
+    },
+    "criterios": {
+      "tipo": {
+        "sol": ["lunettes de soleil", "soleil", "solaires"],
+        "armacao": ["monture", "montures", "lunettes de vue"]
+      },
+      "genero": {
+        "homem": ["homme", "hommes", "masculin", "mari", "père"],
+        "mulher": ["femme", "femmes", "féminin", "épouse", "mère", "copine"]
+      },
+      "formato": {
+        "round": ["visage rond"],
+        "oval": ["visage ovale"],
+        "square": ["visage carré"],
+        "heart": ["visage en coeur", "visage coeur", "forme de coeur"]
+      }
+    },
+    "temas": {
+      "exame_preco": {
+        "nome": "Prix de l'examen",
+        "resposta": "L'examen de la vue est gratuit pour l'achat de vos lunettes chez Óptica 13. L'examen seul, sans achat, coûte 50 €.",
+        "palavras": ["prix de l'examen", "prix examen", "combien coûte examen", "combien coûte un examen de la vue", "combien coûte consultation", "combien examen", "tarif de l'examen", "tarif examen", "prix de la consultation", "examen gratuit", "consultation gratuite", "payer l'examen", "coût de l'examen"]
+      },
+      "duracao": {
+        "nome": "Durée de la consultation",
+        "resposta": "La consultation dure entre 40 minutes et 1 heure.",
+        "palavras": ["combien de temps", "combien de temps dure", "combien de temps consultation", "combien de temps examen", "durée", "durée de la consultation", "durée de l'examen"]
+      },
+      "marcacao": {
+        "nome": "Prendre rendez-vous",
+        "resposta": "Il faut prendre rendez-vous : sur le site, au {{telefone}} ou sur WhatsApp {{whatsapp}}. Quel service vous faut-il ?",
+        "palavras": ["rendez-vous", "prendre rendez-vous", "rdv", "réserver", "réservation", "consultation", "consultations", "examen", "examen de la vue", "examen de vue", "contrôle de la vue", "optométriste", "disponibilité", "sans rendez-vous", "annuler rendez-vous", "déplacer rendez-vous"]
+      },
+      "horario": {
+        "nome": "Horaires",
+        "resposta": "Nous sommes ouverts en semaine de 9h30 à 19h30. Le samedi, de 9h30 à 13h30 et de 15h à 18h.",
+        "palavras": ["horaire", "horaires", "à quelle heure", "heures d'ouverture", "ouvert", "ouverts", "ouvre", "ouvrez", "ferme", "fermez", "fermé", "samedi", "dimanche", "week-end", "weekend", "ouvert le samedi", "ouvert le dimanche", "ouvert aujourd'hui"]
+      },
+      "morada": {
+        "nome": "Adresse",
+        "resposta": "Nous sommes au {{morada}}. C'est ici que nous vous accueillons et que se déroulent les consultations.",
+        "palavras": ["adresse", "où êtes-vous", "où se trouve", "où est le magasin", "localisation", "comment venir", "plan", "carte", "magasin", "magasins", "boutique", "parede", "cascais"]
+      },
+      "contactos": {
+        "nome": "Contacts",
+        "resposta": "Vous pouvez appeler le {{telefone}}, écrire sur WhatsApp {{whatsapp}} ou envoyer un e-mail à {{email}}.",
+        "palavras": ["contacter", "vous contacter", "coordonnées", "téléphone", "numéro de téléphone", "appeler", "whatsapp", "e-mail", "email", "courriel"]
+      },
+      "seguros": {
+        "nome": "Assurances santé",
+        "resposta": "Nous avons un accord direct avec {{diretos}}. La prise en charge se fait en magasin et vous ne payez que votre part. Cela dépend des conditions de votre contrat.",
+        "palavras": ["assurance", "assurances", "assurance santé", "mutuelle", "mutuelles", "assureur", "accord", "accords", "prise en charge", "remboursement mutuelle", "tiers payant", "quelles assurances acceptez-vous"]
+      },
+      "protocolos": {
+        "nome": "Autres protocoles",
+        "resposta": "Nous avons aussi d'autres protocoles avec {{outros}}, et des protocoles de remise avec {{desconto}}. Les conditions se trouvent sur la page assurances et accords.",
+        "palavras": ["protocole", "protocoles", "autres protocoles", "protocole de remise", "partenariat", "partenariats", "convention", "conventions"]
+      },
+      "lentes_contacto": {
+        "nome": "Lentilles de contact",
+        "resposta": "Pour porter des lentilles de contact, une consultation d'adaptation est nécessaire. Le service comprend la 1re paire offerte.",
+        "palavras": ["lentilles de contact", "lentilles", "lentille", "adaptation", "lentilles souples", "lentilles journalières", "lentilles mensuelles", "lentilles toriques", "porter des lentilles"]
+      },
+      "graduados": {
+        "nome": "Lunettes de vue",
+        "resposta": "Les lunettes de vue se font en magasin, après l'examen. Nous ne vendons pas de verres correcteurs en ligne.",
+        "palavras": ["lunettes de vue", "verres correcteurs", "correction", "dioptries", "ordonnance", "lunettes avec correction", "lunettes de lecture"]
+      },
+      "carta": {
+        "nome": "Permis de conduire",
+        "resposta": "Nous réalisons l'examen d'aptitude visuelle et le rapport pour que votre médecin soumette le certificat.",
+        "palavras": ["permis de conduire", "permis", "renouveler le permis", "certificat médical", "certificat", "aptitude visuelle"]
+      },
+      "tensao": {
+        "nome": "Tension oculaire",
+        "resposta": "Oui, nous mesurons la tension oculaire en magasin.",
+        "palavras": ["tension oculaire", "pression oculaire", "tension de l'oeil", "tension intraoculaire", "pression intraoculaire", "mesurer la tension", "tonométrie"]
+      },
+      "domicilio": {
+        "nome": "Opticien à domicile",
+        "resposta": "Nous proposons un service à domicile pour les réparations, les verres et les livraisons, jusqu'à 20 km du magasin et avec déplacement gratuit.",
+        "palavras": ["à domicile", "domicile", "venir chez moi", "venez chez moi", "chez moi", "déplacement", "à la maison", "mobilité réduite"]
+      },
+      "criancas": {
+        "nome": "Examen pour enfants",
+        "resposta": "En général, nous réalisons l'examen à partir de 8 ans. Si l'enfant est plus jeune, parlez-en avec nous ou avec son médecin.",
+        "palavras": ["enfant", "enfants", "fils", "fille", "petit-fils", "petite-fille", "bébé", "garçon", "âge minimum", "examen pour enfants"]
+      },
+      "crianca_sim": {
+        "nome": "Examen pour enfants",
+        "resposta": "Oui. En général, nous réalisons l'examen à partir de 8 ans.",
+        "palavras": []
+      },
+      "crianca_nao": {
+        "nome": "Examen pour enfants",
+        "resposta": "En général, nous réalisons l'examen à partir de 8 ans. Comme l'enfant est plus jeune, parlez-en avec nous ou avec son médecin.",
+        "palavras": []
+      },
+      "segunda_opiniao": {
+        "nome": "Deuxième avis",
+        "resposta": "Oui. Apportez l'ordonnance ou le devis que vous avez déjà : nous le regardons avec vous et vous montrons combien cela coûterait ici, sans frais et sans engagement.",
+        "palavras": ["deuxième avis", "second avis", "autre avis", "devis d'un autre opticien", "devis autre opticien", "devis autre magasin", "autre opticien", "comparer les prix", "comparer prix", "comparer devis", "comparer un devis", "pouvez-vous comparer"]
+      },
+      "estacionamento": {
+        "nome": "Stationnement",
+        "resposta": "Nous n'avons pas de parking propre. Si vous avez besoin d'aide pour venir, parlez-nous.",
+        "palavras": ["parking", "stationnement", "stationner", "se garer", "me garer", "garer la voiture", "garage", "place de parking"]
+      },
+      "consertos": {
+        "nome": "Réparations",
+        "resposta": "Apportez vos lunettes au magasin pour que nous voyions ce qui est possible.",
+        "palavras": ["réparation", "réparations", "réparer", "réparer lunettes", "vis", "cassé", "cassée", "cassées", "cassés", "branche", "plaquettes", "lunettes tordues", "ajuster", "ajustement", "rayées", "problème avec mes lunettes", "problème lunettes", "souder"]
+      },
+      "consertos_preco": {
+        "nome": "Prix des réparations",
+        "resposta": "Je n'ai pas cette information. Notre équipe peut vous aider sur WhatsApp ou au {{telefone}}.",
+        "palavras": ["prix de la réparation", "prix réparation", "prix des réparations", "combien coûte réparation", "combien coûte réparer", "combien pour réparer", "combien réparation", "combien vis"]
+      },
+      "encomenda": {
+        "nome": "Mes lunettes sont-elles prêtes ?",
+        "resposta": "Je n'ai pas accès aux commandes. Notre équipe vous le confirme sur WhatsApp ou au {{telefone}}.",
+        "palavras": ["lunettes prêtes", "lunettes sont prêtes", "prêtes", "prêt", "commande", "ma commande", "suivi de commande", "où est ma commande", "récupérer lunettes", "récupérer mes lunettes"]
+      },
+      "feriados": {
+        "nome": "Jours fériés",
+        "resposta": "Je n'ai pas d'information sur les jours fériés ni les horaires spéciaux. Confirmez avec nous sur WhatsApp ou au {{telefone}}.",
+        "palavras": ["jour férié", "jours fériés", "férié", "fériés", "noël", "réveillon", "nouvel an", "pâques", "carnaval", "horaires spéciaux", "horaire spécial", "ouvert à noël", "ouvert noël", "ouverts noël", "ouvert férié", "ouverts jours fériés"]
+      },
+      "saude": {
+        "nome": "Santé visuelle",
+        "resposta": "Je ne peux pas poser de diagnostic ni recommander de traitement. Un examen de la vue aide à savoir où en est votre vision. Si des symptômes vous inquiètent, parlez-en à votre médecin.",
+        "palavras": ["myopie", "myope", "astigmatisme", "hypermétropie", "presbytie", "je vois mal", "vois mal", "je ne vois pas bien", "vois pas bien", "vision floue", "vois flou", "voir de près", "voir de loin", "maux de tête", "mal de tête", "yeux fatigués", "yeux secs", "oeil sec", "yeux qui grattent", "yeux qui pleurent", "yeux qui brûlent", "cataracte", "glaucome", "rétine", "diabète", "kératocône", "daltonisme", "strabisme", "gouttes", "collyre", "symptômes"]
+      },
+      "rayban_meta": {
+        "nome": "Ray-Ban Meta",
+        "resposta": "Les Ray-Ban Meta sont disponibles en magasin, en solaire et pour verres correcteurs. Le prix est donné en magasin ou sur WhatsApp.",
+        "palavras": ["ray-ban meta", "rayban meta", "lunettes meta", "meta", "lunettes connectées", "lunettes intelligentes", "lunettes avec caméra", "prix ray-ban meta", "combien coûtent ray-ban meta"]
+      },
+      "escolher": {
+        "nome": "Aidez-moi à choisir",
+        "resposta": "",
+        "palavras": ["aidez-moi à choisir", "aide-moi à choisir", "aider à choisir", "aide pour choisir", "quelles lunettes", "ce qui me va", "qui me va", "me va bien", "me vont", "recommander", "recommandez", "recommandation", "conseiller", "conseillez", "suggestion", "suggérer", "forme du visage", "forme de visage", "visage", "visage rond", "visage ovale", "visage carré", "style", "cadeau", "acheter des lunettes", "voir des lunettes", "voir les modèles", "modèles", "lunettes pour homme", "lunettes pour femme", "lunettes homme", "lunettes femme", "je cherche des lunettes", "je veux des lunettes", "monture", "montures", "lunettes de soleil", "soleil", "solaires", "polarisées", "plage"]
+      },
+      "saldos": {
+        "nome": "Soldes",
+        "resposta": "Les soldes sont des modèles d'anciennes collections, jusqu'à épuisement, avec une remise sur la monture. Vous réservez sur le site et vous voyez en magasin.",
+        "palavras": ["solde", "soldes", "promotion", "promotions", "promo", "remise", "remises", "réduction", "réductions", "déstockage", "pas cher", "moins cher", "anciennes collections", "outlet", "offres", "réserver des lunettes"]
+      },
+      "consultoria": {
+        "nome": "Conseil inclus",
+        "resposta": "L'analyse du visage et des couleurs est incluse dans l'achat des lunettes.",
+        "palavras": ["conseil en style", "analyse du visage", "analyse des couleurs", "couleurs qui me vont", "conseil inclus", "conseil gratuit", "visagisme"]
+      },
+      "consultoria_imagem": {
+        "nome": "Conseil en Image Personnelle",
+        "resposta": "Le Conseil en Image Personnelle est un service à part et coûte 97 €. L'analyse du visage et des couleurs pour choisir les lunettes est déjà incluse dans l'achat.",
+        "palavras": ["conseil en image", "conseil en image personnelle", "image personnelle", "conseillère en image", "prix du conseil", "combien coûte conseil"]
+      },
+      "prestacoes": {
+        "nome": "Paiement en plusieurs fois",
+        "resposta": "Oui, avec Cofidis Pay, jusqu'à 12 fois sans intérêts. Les conditions sont confirmées en magasin.",
+        "palavras": ["plusieurs fois", "payer en plusieurs fois", "paiement en plusieurs fois", "cofidis", "cofidis pay", "sans intérêts", "sans frais", "intérêts", "financement", "crédit", "mensualité", "mensualités", "paiement échelonné"]
+      },
+      "seguro_oculos": {
+        "nome": "Assurance lunettes",
+        "resposta": "Nous proposons l'assurance IO Segurança pour vos lunettes, à partir de 19,99 €/an.",
+        "palavras": ["assurance lunettes", "assurance pour lunettes", "assurance pour mes lunettes", "assurer mes lunettes", "assurer lunettes", "assurance vol", "assurance casse", "assurance contre le vol", "lunettes volées", "io segurança"]
+      },
+      "envios": {
+        "nome": "Livraison",
+        "resposta": "L'expédition prend 3 à 5 jours ouvrés, plus 3 à 5 jours ouvrés de livraison.",
+        "palavras": ["livraison", "livraisons", "livrer", "livrez", "expédition", "envoi", "délai de livraison", "combien de temps livraison", "combien de temps pour la livraison", "transporteur", "acheter en ligne", "achat en ligne"]
+      },
+      "devolucoes": {
+        "nome": "Retours en ligne",
+        "resposta": "Pour les achats en ligne, vous avez 14 jours à compter de la réception, article non utilisé et dans son emballage d'origine. Les frais de retour sont à la charge du client, sauf défaut ou erreur de notre part. Envoyez votre demande à {{email}}.",
+        "palavras": ["retour", "retours", "retourner", "retourner un achat", "retourner un achat en ligne", "rendre un achat", "renvoyer", "échange", "échanger", "remboursement", "rembourser", "politique de retour"]
+      },
+      "lentes_preco": {
+        "nome": "Prix des verres",
+        "resposta": "Le prix des verres dépend de la correction et du type de verre. Nous établissons le devis en magasin.",
+        "palavras": ["progressifs", "verres progressifs", "combien coûtent verres progressifs", "prix des verres", "combien coûtent verres", "combien coûtent lunettes de vue", "prix lunettes de vue", "prix des lunettes de vue", "bifocaux", "antireflet", "lumière bleue", "photochromiques", "devis", "demander un devis", "changer les verres", "remplacer les verres"]
+      }
     }
   },
   "product": {
@@ -146,7 +431,7 @@
     "aRever": "[À REVOIR]",
     "faces": "Formes de visage recommandées",
     "warranty": "Garantie de 2 ans",
-    "returns": "Retour sous 30 jours",
+    "returns": "Retour sous 14 jours",
     "consultaText": "Besoin de verres correcteurs ? Le rendez-vous d'optométrie est gratuit lorsque vous faites vos lunettes chez Óptica 13.",
     "consultaBtn": "Prendre rendez-vous",
     "save": "Économisez",
