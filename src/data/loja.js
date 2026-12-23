@@ -35,3 +35,13 @@ export const SEGUROS = {
   outros: ["Ageas", "Lusitânia Seguros", "CGD"],
   desconto: ["Medicare", "ADM", "SAMS", "ACP", "SAD GNR", "ADSE"],
 };
+
+/* Prazo de resposta aos pedidos de orçamento. Mudar nas cinco línguas:
+   entra a meio da frase "Vamos preparar o seu orçamento e responder …". */
+export const PRAZO_ORCAMENTO = {
+  pt: "até ao fim do próximo dia útil",
+  en: "by the end of the next working day",
+  es: "antes del final del próximo día laborable",
+  fr: "avant la fin du prochain jour ouvré",
+  de: "bis zum Ende des nächsten Werktags",
+};

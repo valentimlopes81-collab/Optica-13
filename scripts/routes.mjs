@@ -13,6 +13,7 @@ export const PT_ROUTES = [
   { path: "/mindthelook", priority: "0.9" },
   { path: "/quiz-de-estilo", priority: "0.8" },
   { path: "/saldos", priority: "0.8" },
+  { path: "/orcamento", priority: "0.8" },
   { path: "/services", priority: "0.7" },
   { path: "/consultoria-de-imagem", priority: "0.7" },
   { path: "/exame-de-vista-gratuito", priority: "0.7" },
@@ -24,12 +25,12 @@ export const PT_ROUTES = [
   { path: "/terms", priority: "0.3" },
 ];
 
-// Homepages das outras línguas (prefixo de URL — ver src/i18n/README.md).
-export const INTL_HOME_ROUTES = ["/en", "/es", "/fr", "/de"].map((p) => ({
-  path: p,
-  priority: "0.5",
-}));
+// Páginas pré-renderizadas também nas outras línguas (as de META_INTL em
+// src/App.tsx; prefixo de URL — ver src/i18n/README.md).
+export const INTL_ROUTES = ["/en", "/es", "/fr", "/de"].flatMap((p) => [
+  { path: p, priority: "0.5" },
+  { path: p + "/orcamento", priority: "0.5" },
+]);
 
-// Todas as rotas a pré-renderizar no build (PT completo + raiz das outras
-// línguas). O sitemap usa só PT_ROUTES + INTL_HOME_ROUTES (mesma lista).
-export const ALL_ROUTES = [...PT_ROUTES, ...INTL_HOME_ROUTES];
+// Todas as rotas a pré-renderizar no build (PT completo + as traduzidas). O sitemap usa só PT_ROUTES + INTL_ROUTES (mesma lista).
+export const ALL_ROUTES = [...PT_ROUTES, ...INTL_ROUTES];

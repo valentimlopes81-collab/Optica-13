@@ -8,6 +8,10 @@ import { translateAttr } from "./i18n/productTerms";
 import { SALDOS, SALDOS_PLACEHOLDER } from "./saldosData";
 import { LOJA, SEGUROS } from "./data/loja";
 import Assistente from "./assistente/Assistente";
+import { SERVICOS } from "./data/assistente";
+import OrcamentoPage from "./pedidos/OrcamentoPage";
+import { Armadilha, ErroCampo, ErroEnvio, PartilharLista, PedirOrcamento, Referencia, usePedido } from "./pedidos/Pedido";
+import { TIPOS, dadosDoModelo, emailValido, linhas, nomeCompleto, telefoneValido } from "./pedidos/enviarPedido";
 import './global.css';
 import {
   Glasses,
@@ -324,40 +328,7 @@ function findProductById(id) {
 /* ── DRAWER DE FAVORITOS ──────────────────────────────────────── */
 function FavoritesDrawer({ open, onClose, favorites, onOpenProduct, onToggleFavorite }) {
   const { t } = useTranslation();
-  const [email, setEmail] = useState("");
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState(false);
-
   const items = favorites.map(findProductById).filter(Boolean);
-
-  const sendByEmail = async () => {
-    if (!email || items.length === 0) return;
-    setSending(true);
-    setError(false);
-    try {
-      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          service_id: "service_jd2hmsh",
-          template_id: "template_5wkk8d9",
-          user_id: "r1iXXbQSD6eraiqvx",
-          template_params: {
-            name: email,
-            email: email,
-            service: `Os meus Favoritos — Óptica 13: ${items.map((p) => `${p.name} (€${p.price})`).join(", ")}`,
-          },
-        }),
-      });
-      if (!res.ok) throw new Error(`EmailJS ${res.status}`);
-      setSent(true);
-    } catch (e) {
-      setError(true);
-    } finally {
-      setSending(false);
-    }
-  };
 
   if (!open) return null;
   return (
@@ -402,31 +373,8 @@ function FavoritesDrawer({ open, onClose, favorites, onOpenProduct, onToggleFavo
         </div>
         {items.length > 0 && (
           <div className="px-6 py-5 border-t" style={{ borderColor: "var(--mist)" }}>
-            {sent ? (
-              <p className="text-sm text-center" style={{ color: "var(--forest)" }}>{t("fav.sent", { email })}</p>
-            ) : (
-              <>
-                <p className="text-xs mb-2" style={{ color: "var(--forest-light)" }}>{t("fav.getByEmail")}</p>
-                <div className="flex gap-2">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={t("fav.emailPlaceholder")}
-                    className="flex-1 px-3 py-2.5 border text-sm outline-none"
-                    style={{ borderColor: "var(--mist)" }}
-                  />
-                  <button
-                    onClick={sendByEmail}
-                    disabled={sending || !email}
-                    className="btn-forest px-4 py-2.5 text-xs font-semibold uppercase tracking-widest disabled:opacity-50"
-                  >
-                    {sending ? "..." : t("fav.send")}
-                  </button>
-                </div>
-                {error && <p className="text-xs mt-2" style={{ color: "var(--wine)" }}>{t("fav.sendErr")}</p>}
-              </>
-            )}
+            <p className="text-xs mb-2" style={{ color: "var(--forest-light)" }}>{t("fav.guardar")}</p>
+            <PartilharLista titulo={t("fav.listaTitulo")} itens={items} />
           </div>
         )}
       </div>
@@ -2182,7 +2130,7 @@ function RayBanMetaGallery({ open, onClose, openBook }) {
         {/* Rodapé: CTA */}
         <div className="flex-shrink-0 px-6 py-5 flex justify-center border-t" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
           <button
-            onClick={() => { onClose(); openBook("Visita — Ray-Ban Meta"); }}
+            onClick={() => { onClose(); openBook(SERVICOS.rayban); }}
             className="btn-rose px-8 py-3.5 text-xs font-semibold uppercase tracking-widest"
           >
             {t("rayban.visitBtn")}
@@ -2270,7 +2218,7 @@ function ExitPopup({ onClose }) {
 
         <div className="w-full md:w-7/12 p-8 md:p-12 flex flex-col justify-center">
           {subscribed ? (
-            <div className="text-center fade-up">
+            <div key="fim" className="text-center fade-up">
               <div
                 className="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6"
                 style={{ background: "#e8f5ee" }}
@@ -2291,7 +2239,7 @@ function ExitPopup({ onClose }) {
               </button>
             </div>
           ) : (
-            <div className="fade-up">
+            <div key="form" className="fade-up">
               <span className="text-xs font-bold uppercase tracking-widest mb-3 block" style={{ color: "var(--gold)" }}>
                 {t("newsletter.eyebrow")}
               </span>
@@ -2389,7 +2337,7 @@ function CookieBanner() {
 }
 
 /* ── PRODUCT MODAL ──────────────────────────────────────────── */
-function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, isFavorite, onToggleFavorite }) {
+function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcamento, isFavorite, onToggleFavorite }) {
   const { t, i18n } = useTranslation();
   const [activeImage, setActiveImage] = useState(product?.image);
 
@@ -2667,6 +2615,10 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, isFavor
               </button>
             </div>
 
+            <button onClick={onOrcamento} className="btn-outline-forest hover:bg-gray-50 w-full py-4 mb-8 rounded-xl font-semibold text-sm tracking-wide transition-colors">
+              {t("pedido.pedirOrcamento")}
+            </button>
+
             <div className="mt-auto sticky bottom-0 bg-white pt-3 pb-1 space-y-3">
               {/* Saldos: sem compra direta — só reserva para ver em loja */}
               {!product.isSaldo && (
@@ -2694,59 +2646,58 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, isFavor
 
 /* ── BOOKING MODAL (COM SÁBADOS) ────────────────────────────── */
 /* ── BOOKING MODAL (COM NOTIFICAÇÃO REAL) ────────────────────────────── */
-function BookingModal({ isOpen, onClose, service }) {
+const HORAS_SEMANA = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00"];
+const HORAS_SABADO = ["10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30"];
+
+/** Horas que se podem pedir num dia: nenhuma ao domingo nem as que já passaram. */
+function horasDoDia(dia) {
+  if (!dia || dia.getDay() === 0) return [];
+  const agora = new Date();
+  return (dia.getDay() === 6 ? HORAS_SABADO : HORAS_SEMANA).filter((h) => {
+    const [hh, mm] = h.split(":").map(Number);
+    return new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), hh, mm) > agora;
+  });
+}
+const diaIndisponivel = (dia) => horasDoDia(dia).length === 0;
+
+function BookingModal({ isOpen, onClose, service, tipo, produto }) {
   const { t, i18n } = useTranslation();
   const [step, setStep] = useState(1);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
   const [clientData, setClientData] = useState({ name: "", phone: "", email: "" });
   const [month, setMonth] = useState(new Date());
-  const [confirmed, setConfirmed] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [sendError, setSendError] = useState(false);
+  const [mostrarErros, setMostrarErros] = useState(false);
+  const pedido = usePedido();
 
-  // CONFIGURAÇÃO EMAILJS (Já preenchido com os teus dados)
-  const SERVICE_ID = "service_jd2hmsh";
-  const TEMPLATE_ID = "template_5wkk8d9";
-  const PUBLIC_KEY = "r1iXXbQSD6eraiqvx";
+  const erros = {
+    name: clientData.name.trim() ? "" : t("pedido.erroNome"),
+    phone: telefoneValido(clientData.phone) ? "" : t("pedido.erroTelefone"),
+    email: emailValido(clientData.email) ? "" : t("pedido.erroEmail"),
+  };
 
-  const handleFinalConfirm = async () => {
-    setIsSending(true);
-    setSendError(false);
-
-    const templateParams = {
-      name: clientData.name,
-      phone: clientData.phone,
-      service: service,
+  const enviar = () => {
+    if (diaIndisponivel(selectedDate) || !horasDoDia(selectedDate).includes(selectedTime)) { setSelectedTime(null); setStep(1); return; }
+    pedido.enviar({
+      tipo,
+      nome: clientData.name,
+      telefone: clientData.phone,
       email: clientData.email,
-      date: selectedDate ? new Intl.DateTimeFormat("pt-PT").format(selectedDate) : "",
-      time: selectedTime,
-    };
-
-    try {
-      const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          service_id: SERVICE_ID,
-          template_id: TEMPLATE_ID,
-          user_id: PUBLIC_KEY,
-          template_params: templateParams
-        })
-      });
-      if (!res.ok) throw new Error(`EmailJS respondeu ${res.status}`);
-      setConfirmed(true);
-    } catch (error) {
-      console.error("Erro ao enviar email:", error);
-      setSendError(true);
-    } finally {
-      setIsSending(false);
-    }
+      assunto: produto ? nomeCompleto(produto) : service,
+      data_hora: `${new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(selectedDate)}, às ${selectedTime}`,
+      detalhes: linhas([...(produto ? dadosDoModelo(produto) : [["Serviço", service]]), ["Língua do site", i18n.language.toUpperCase()]]),
+    });
   };
 
   const reset = () => {
-    setStep(1); setSelectedDate(null); setSelectedTime(null);
-    setClientData({ name: "", phone: "", email: "" }); setConfirmed(false);
+    setStep(1); setSelectedDate(null); setSelectedTime(null); setMonth(new Date());
+    setClientData({ name: "", phone: "", email: "" }); setMostrarErros(false);
+  };
+  // Fechar sem ter enviado guarda os dados; depois de enviado, começa de novo.
+  const fechar = () => {
+    if (pedido.enviado) reset();
+    pedido.recomecar();
+    onClose();
   };
 
   if (!isOpen) return null;
@@ -2757,41 +2708,41 @@ function BookingModal({ isOpen, onClose, service }) {
     const y = month.getFullYear(), m = month.getMonth();
     return { daysInMonth: new Date(y, m + 1, 0).getDate(), startDay: new Date(y, m, 1).getDay() };
   })();
-  const slotsSemana = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00"];
-  const slotsSabado = ["10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30"];
-  const currentSlots = selectedDate && selectedDate.getDay() === 6 ? slotsSabado : slotsSemana;
+  const mesAtual = month.getFullYear() === today.getFullYear() && month.getMonth() === today.getMonth();
+  const currentSlots = selectedDate ? horasDoDia(selectedDate) : [];
 
   return (
-    <div className="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: "rgba(10,20,15,0.85)", backdropFilter: "blur(8px)" }} onClick={onClose}>
+    <div className="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: "rgba(10,20,15,0.85)", backdropFilter: "blur(8px)" }} onClick={fechar}>
       <div className="relative rounded-2xl overflow-hidden max-w-3xl w-full fade-up flex flex-col shadow-2xl" style={{ background: "var(--cream)", maxHeight: "90vh" }} onClick={(e) => e.stopPropagation()}>
         
         {/* Header */}
         <div className="p-6 border-b flex items-center justify-between" style={{ borderColor: "var(--mist)" }}>
           <div>
             <p className="font-display text-2xl font-semibold" style={{ color: "var(--forest)" }}>
-              {confirmed ? t("booking.confirmedTitle") : t("booking.title")}
+              {pedido.enviado ? t("pedido.recebido") : t("booking.title")}
             </p>
-            {!confirmed && <p className="text-xs mt-1 text-gray-400">{t("booking.stepOf", { step })}</p>}
+            {!pedido.enviado && <p className="text-xs mt-1 text-gray-400">{t("booking.stepOf", { step })}</p>}
           </div>
-          <button onClick={() => { reset(); onClose(); }} className="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100"><X size={18} /></button>
+          <button onClick={fechar} aria-label={t("common.close")} className="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100"><X size={18} /></button>
         </div>
 
-        {/* Content */}
+        {/* Content — cada passo tem a sua key: sem ela o React reaproveita o
+            elemento, perde a classe "in-view" e o passo fica invisível. */}
         <div className="p-6 overflow-y-auto scrollbar-hide">
-          {confirmed ? (
-            <div className="text-center py-8 fade-up">
+          {pedido.enviado ? (
+            <div key="fim" className="text-center py-8 fade-up">
               <div className="w-20 h-20 rounded-full mx-auto flex items-center justify-center mb-6" style={{ background: "#e8f5ee" }}>
                 <CheckCircle size={40} style={{ color: "#16a34a" }} />
               </div>
-              <p className="font-display text-3xl font-semibold mb-2" style={{ color: "var(--forest)" }}>{t("booking.doneTitle")}</p>
-              <p className="text-sm mb-8 text-gray-500">{t("booking.doneText", { time: selectedTime, date: selectedDate?.toLocaleDateString(i18n.language) })}</p>
-              <button onClick={() => { reset(); onClose(); }} className="btn-forest px-10 py-4 rounded-xl font-bold text-sm w-full">{t("booking.backToStore")}</button>
+              <p className="text-base mb-5 text-gray-500">{t("booking.doneText", { time: selectedTime, date: selectedDate?.toLocaleDateString(i18n.language) })}</p>
+              <Referencia pedido={pedido} />
+              <button onClick={fechar} className="btn-forest px-10 py-4 rounded-xl font-bold text-sm w-full">{t("booking.backToStore")}</button>
             </div>
           ) : step === 1 ? (
             /* Passo 1: Calendário */
-            <div className="fade-up">
+            <div key="1" className="fade-up">
               <div className="flex items-center justify-between mb-6">
-                <button onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1))} disabled={month.getMonth() === today.getMonth()} className="p-2 bg-gray-100 rounded-lg disabled:opacity-30"><ChevronRight size={16} className="rotate-180" /></button>
+                <button onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1))} disabled={mesAtual} className="p-2 bg-gray-100 rounded-lg disabled:opacity-30"><ChevronRight size={16} className="rotate-180" /></button>
                 <p className="font-bold capitalize">{new Intl.DateTimeFormat(i18n.language, { month: "long", year: "numeric" }).format(month)}</p>
                 <button onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1))} className="p-2 bg-gray-100 rounded-lg"><ChevronRight size={16} /></button>
               </div>
@@ -2801,10 +2752,10 @@ function BookingModal({ isOpen, onClose, service }) {
                 {Array(daysInMonth).fill(0).map((_, i) => {
                   const day = i + 1;
                   const d = new Date(month.getFullYear(), month.getMonth(), day);
-                  const disabled = d < today.setHours(0,0,0,0) || d.getDay() === 0;
+                  const disabled = diaIndisponivel(d);
                   const isSel = selectedDate?.toDateString() === d.toDateString();
                   return (
-                    <button key={day} onClick={() => setSelectedDate(d)} disabled={disabled} className={`aspect-square rounded-xl text-sm font-bold transition-all ${isSel ? 'bg-black text-white' : disabled ? 'opacity-10' : 'hover:bg-gray-100'}`}>
+                    <button key={day} onClick={() => { setSelectedDate(d); setSelectedTime(null); }} disabled={disabled} className={`aspect-square rounded-xl text-sm font-bold transition-all ${isSel ? 'bg-black text-white' : disabled ? 'opacity-10' : 'hover:bg-gray-100'}`}>
                       {day}
                     </button>
                   );
@@ -2814,7 +2765,7 @@ function BookingModal({ isOpen, onClose, service }) {
             </div>
           ) : step === 2 ? (
             /* Passo 2: Horas */
-            <div className="fade-up">
+            <div key="2" className="fade-up">
               <div className="grid grid-cols-3 gap-3">
                 {currentSlots.map(t => (
                   <button key={t} onClick={() => setSelectedTime(t)} className={`py-3 rounded-xl text-sm font-bold border-2 transition-all ${selectedTime === t ? 'border-black bg-black text-white' : 'border-gray-100'}`}>{t}</button>
@@ -2827,41 +2778,41 @@ function BookingModal({ isOpen, onClose, service }) {
             </div>
           ) : step === 3 ? (
             /* Passo 3: Dados */
-            <div className="fade-up space-y-4">
-              <input type="text" placeholder={t("booking.namePlaceholder")} value={clientData.name} onChange={e => setClientData({...clientData, name: e.target.value})} className="w-full px-5 py-4 rounded-xl border-2 outline-none focus:border-black" />
-              <input type="tel" placeholder={t("booking.phonePlaceholder")} value={clientData.phone} onChange={e => setClientData({...clientData, phone: e.target.value})} className="w-full px-5 py-4 rounded-xl border-2 outline-none focus:border-black" />
-              <input type="email" placeholder={t("booking.emailPlaceholder")} value={clientData.email} onChange={e => setClientData({...clientData, email: e.target.value})} className="w-full px-5 py-4 rounded-xl border-2 outline-none focus:border-black" />
+            <div key="3" className="fade-up space-y-4">
+              {[["name", "text", "name"], ["phone", "tel", "tel"], ["email", "email", "email"]].map(([campo, type, auto]) => (
+                <div key={campo}>
+                  <input type={type} autoComplete={auto} maxLength={120} placeholder={t(`booking.${campo}Placeholder`)} aria-label={t(`booking.${campo}Placeholder`)} value={clientData[campo]} onChange={e => setClientData({...clientData, [campo]: e.target.value})} className="w-full px-5 py-4 rounded-xl border-2 outline-none focus:border-black" />
+                  <ErroCampo>{mostrarErros && erros[campo]}</ErroCampo>
+                </div>
+              ))}
               <div className="flex gap-3 mt-8">
                 <button onClick={() => setStep(2)} className="btn-outline-forest flex-1 py-4 rounded-xl font-bold">{t("booking.back")}</button>
-                <button onClick={() => setStep(4)} disabled={!clientData.name || !clientData.phone} className="btn-forest flex-1 py-4 rounded-xl font-bold">{t("booking.continue")}</button>
+                <button onClick={() => (Object.values(erros).some(Boolean) ? setMostrarErros(true) : setStep(4))} className="btn-forest flex-1 py-4 rounded-xl font-bold">{t("booking.continue")}</button>
               </div>
             </div>
           ) : (
             /* Passo 4: Resumo Final */
-            <div className="fade-up">
+            <div key="4" className="fade-up">
               <div className="bg-gray-50 rounded-2xl p-6 mb-8 border border-gray-100">
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">{t("booking.summary")}</p>
                 <div className="space-y-3">
-                  <div className="flex justify-between"><span>{t("booking.date")}</span><span className="font-bold">{selectedDate?.toLocaleDateString()}</span></div>
+                  <div className="flex justify-between"><span>{t("booking.date")}</span><span className="font-bold">{selectedDate?.toLocaleDateString(i18n.language)}</span></div>
                   <div className="flex justify-between"><span>{t("booking.time")}</span><span className="font-bold">{selectedTime}</span></div>
                   <div className="flex justify-between"><span>{t("booking.client")}</span><span className="font-bold">{clientData.name}</span></div>
                 </div>
               </div>
               <div className="flex gap-3">
-                <button onClick={() => setStep(3)} className="btn-outline-forest flex-1 py-4 rounded-xl font-bold">{t("booking.back")}</button>
+                <button onClick={() => setStep(3)} disabled={pedido.aEnviar} className="btn-outline-forest flex-1 py-4 rounded-xl font-bold">{t("booking.back")}</button>
                 <button
-                  onClick={handleFinalConfirm}
-                  disabled={isSending}
+                  onClick={enviar}
+                  disabled={pedido.aEnviar}
                   className="btn-forest flex-1 py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg"
                 >
-                  {isSending ? t("booking.sending") : <><CheckCircle size={18} /> {t("booking.confirm")}</>}
+                  {pedido.aEnviar ? t("booking.sending") : <><CheckCircle size={18} /> {t("booking.confirm")}</>}
                 </button>
               </div>
-              {sendError && (
-                <p className="text-xs mt-4 text-center" style={{ color: "#c0392b" }}>
-                  {t("booking.confirmErr")}
-                </p>
-              )}
+              <Armadilha pedido={pedido} />
+              <ErroEnvio pedido={pedido} />
             </div>
           )}
         </div>
@@ -4258,6 +4209,7 @@ function BookingModal({ isOpen, onClose, service }) {
               preparou para si, sempre com a máxima qualidade e atenção ao
               detalhe.
             </p>
+            <div className="mt-8"><PedirOrcamento /></div>
           </div>
 
           <div className="space-y-24">
@@ -4443,6 +4395,7 @@ function BookingModal({ isOpen, onClose, service }) {
             >
               Marcar Exame Gratuito <ArrowRight size={16} />
             </button>
+            <div className="mt-4"><PedirOrcamento /></div>
             <p className="text-xs mt-4 flex items-center justify-center gap-1.5" style={{ color: "#888" }}>
               <MapPin size={13} /> R. 31 de Janeiro 8-B, Parede
             </p>
@@ -4706,6 +4659,7 @@ function BookingModal({ isOpen, onClose, service }) {
             >
               Marcar Exame <ArrowRight size={16} />
             </button>
+            <div className="mt-4"><PedirOrcamento /></div>
             <p className="text-xs mt-4 flex items-center justify-center gap-1.5" style={{ color: "#888" }}>
               <MapPin size={13} /> R. 31 de Janeiro 8-B, Parede
             </p>
@@ -5380,7 +5334,7 @@ function BookingModal({ isOpen, onClose, service }) {
                       {/* Ação: reservar para ver em loja */}
                       <div className="flex-shrink-0">
                         <button
-                          onClick={() => openBook(`Reserva de "${p.brand} ${p.name}" para ver em loja`)}
+                          onClick={() => openBook("Reserva para ver em loja", p)}
                           className="btn-outline-forest w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap"
                         >
                           <Calendar size={14} /> {t("saldos.reservar")}
@@ -5409,6 +5363,7 @@ function BookingModal({ isOpen, onClose, service }) {
   };
  /* QUIZ REFINADO - PT-PT */
   const QuizPage = ({ onSelectProduct }) => {
+    const { t } = useTranslation();
     const [step, setStep] = useState(1);
     const [answers, setAnswers] = useState({
       type: "",
@@ -5421,10 +5376,6 @@ function BookingModal({ isOpen, onClose, service }) {
     });
     const [loading, setLoading] = useState(false);
     const [results, setResults] = useState([]);
-    const [resultEmail, setResultEmail] = useState("");
-    const [sendingResults, setSendingResults] = useState(false);
-    const [resultsSent, setResultsSent] = useState(false);
-    const [resultsSendError, setResultsSendError] = useState(false);
 
   const normalizeText = (text) => {
     if (!text) return "";
@@ -5558,39 +5509,7 @@ function BookingModal({ isOpen, onClose, service }) {
     setStep(1);
     setAnswers({ type: "", gender: "", style: "", colors: [], materials: [], size: "", usage: "" });
     setResults([]);
-    setResultEmail("");
-    setResultsSent(false);
-    setResultsSendError(false);
     window.scrollTo(0, 0);
-  };
-
-  const handleSendResults = async () => {
-    if (!resultEmail) return;
-    setSendingResults(true);
-    setResultsSendError(false);
-    try {
-      const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          service_id: 'service_jd2hmsh',
-          template_id: 'template_5wkk8d9',
-          user_id: 'r1iXXbQSD6eraiqvx',
-          template_params: {
-            name: resultEmail,
-            email: resultEmail,
-            service: `Resultados do Quiz de Estilo: ${results.map(p => `${p.name} (€${p.price})`).join(', ')}`,
-          },
-        }),
-      });
-      if (!res.ok) throw new Error(`EmailJS respondeu ${res.status}`);
-      setResultsSent(true);
-    } catch (err) {
-      console.error("Erro ao enviar resultados do quiz:", err);
-      setResultsSendError(true);
-    } finally {
-      setSendingResults(false);
-    }
   };
 
     const totalSteps = answers.type === "Óculos de sol" ? 6 : 7;
@@ -5702,36 +5621,9 @@ function BookingModal({ isOpen, onClose, service }) {
       ))}
     </div>
 
-    {/* E-mail opcional - Removido o "required" */}
     <div className="bg-gray-50 p-6 rounded-2xl border max-w-sm mx-auto">
-      <p className="font-semibold mb-3 text-sm">Guardar estes resultados por e-mail (opcional):</p>
-      {resultsSent ? (
-        <p className="text-sm font-semibold" style={{ color: "var(--forest)" }}>Resultados enviados! Verifique o seu e-mail.</p>
-      ) : (
-        <>
-          <div className="flex gap-2">
-            <input
-              type="email"
-              placeholder="O seu e-mail"
-              value={resultEmail}
-              onChange={(e) => setResultEmail(e.target.value)}
-              className="p-3 border rounded-xl flex-1 outline-none"
-            />
-            <button
-              onClick={handleSendResults}
-              disabled={sendingResults || !resultEmail}
-              className="bg-black text-white px-4 py-3 rounded-xl font-bold text-sm disabled:opacity-50"
-            >
-              {sendingResults ? "..." : "Enviar"}
-            </button>
-          </div>
-          {resultsSendError && (
-            <p className="text-xs mt-2" style={{ color: "#c0392b" }}>
-              Não foi possível enviar agora. Tente novamente.
-            </p>
-          )}
-        </>
-      )}
+      <p className="font-semibold mb-3 text-sm">Guardar ou partilhar estes resultados:</p>
+      <PartilharLista titulo={t("quiz.listaTitulo")} itens={results} />
     </div>
     
     <button onClick={reset} className="mt-8 underline text-sm text-gray-500">Refazer Quiz</button>
@@ -6174,38 +6066,27 @@ function BookingModal({ isOpen, onClose, service }) {
       phone: "",
       msg: "",
     });
-    const [sent, setSent] = useState(false);
-    const [sending, setSending] = useState(false);
-    const [sendError, setSendError] = useState(false);
+    const [mostrarErros, setMostrarErros] = useState(false);
+    const pedido = usePedido();
+    const { t: tr, i18n } = useTranslation();
 
-    const handleSend = async () => {
-      if (!form.name || !form.email || !form.msg) return;
-      setSending(true);
-      setSendError(false);
-      try {
-        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: 'service_jd2hmsh',
-            template_id: 'template_5wkk8d9',
-            user_id: 'r1iXXbQSD6eraiqvx',
-            template_params: {
-              name: form.name,
-              email: form.email,
-              phone: form.phone,
-              service: `Mensagem de contacto do site: ${form.msg}`,
-            },
-          }),
-        });
-        if (!res.ok) throw new Error(`EmailJS respondeu ${res.status}`);
-        setSent(true);
-      } catch (err) {
-        console.error("Erro ao enviar mensagem de contacto:", err);
-        setSendError(true);
-      } finally {
-        setSending(false);
-      }
+    const erros = {
+      name: form.name.trim() ? "" : tr("pedido.erroNome"),
+      email: emailValido(form.email) ? "" : tr("pedido.erroEmail"),
+      phone: !form.phone.trim() || telefoneValido(form.phone) ? "" : tr("pedido.erroTelefone"),
+      msg: form.msg.trim() ? "" : tr("pedido.erroMensagem"),
+    };
+
+    const handleSend = () => {
+      if (Object.values(erros).some(Boolean)) { setMostrarErros(true); return; }
+      pedido.enviar({
+        tipo: TIPOS.mensagem,
+        nome: form.name,
+        telefone: form.phone,
+        email: form.email,
+        assunto: "Mensagem da página de contactos",
+        detalhes: `${form.msg.trim()}\n\nLíngua do site: ${i18n.language.toUpperCase()}`,
+      });
     };
 
     return (
@@ -6289,7 +6170,7 @@ function BookingModal({ isOpen, onClose, service }) {
               className="rounded-2xl p-8"
               style={{ background: "white", border: "1px solid var(--mist)" }}
             >
-              {sent ? (
+              {pedido.enviado ? (
                 <div className="text-center py-10">
                   <CheckCircle
                     size={40}
@@ -6302,9 +6183,10 @@ function BookingModal({ isOpen, onClose, service }) {
                   >
                     Mensagem enviada!
                   </p>
-                  <p className="text-sm" style={{ color: "#666" }}>
+                  <p className="text-sm mb-3" style={{ color: "#666" }}>
                     Responderemos em menos de 24 horas.
                   </p>
+                  <Referencia pedido={pedido} />
                 </div>
               ) : (
                 <>
@@ -6320,9 +6202,11 @@ function BookingModal({ isOpen, onClose, service }) {
                       ["email", "Email", "email"],
                       ["tel", "Telefone", "phone"],
                     ].map(([t, p, k]) => (
+                      <div key={k}>
                       <input
-                        key={k}
                         type={t}
+                        aria-label={p}
+                        maxLength={120}
                         placeholder={p}
                         value={form[k]}
                         onChange={(e) =>
@@ -6334,8 +6218,12 @@ function BookingModal({ isOpen, onClose, service }) {
                           fontFamily: "Nord, Jost, sans-serif",
                         }}
                       />
+                      <ErroCampo>{mostrarErros && erros[k]}</ErroCampo>
+                      </div>
                     ))}
                     <textarea
+                      aria-label="Mensagem"
+                      maxLength={3000}
                       placeholder="Mensagem"
                       rows={4}
                       value={form.msg}
@@ -6348,18 +6236,16 @@ function BookingModal({ isOpen, onClose, service }) {
                         fontFamily: "Nord, Jost, sans-serif",
                       }}
                     />
+                    <ErroCampo>{mostrarErros && erros.msg}</ErroCampo>
+                    <Armadilha pedido={pedido} />
                     <button
                       onClick={handleSend}
-                      disabled={sending || !form.name || !form.email || !form.msg}
+                      disabled={pedido.aEnviar}
                       className="btn-forest w-full py-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
                     >
-                      <Send size={15} /> {sending ? "A enviar..." : "Enviar Mensagem"}
+                      <Send size={15} /> {pedido.aEnviar ? "A enviar..." : "Enviar Mensagem"}
                     </button>
-                    {sendError && (
-                      <p className="text-xs mt-3 text-center" style={{ color: "#c0392b" }}>
-                        Não foi possível enviar agora. Ligue-nos para 934 421 310 ou tente novamente.
-                      </p>
-                    )}
+                    <ErroEnvio pedido={pedido} />
                   </div>
                 </>
               )}
@@ -6442,12 +6328,13 @@ function BookingModal({ isOpen, onClose, service }) {
             </p>
 
             {/* 2. POLÍTICA DE PRIVACIDADE (RGPD) */}
-            <h3 className="text-black font-bold mb-4 text-xl">2. Política de Privacidade (RGPD)</h3>
+            <h3 id="privacidade" className="text-black font-bold mb-4 text-xl" style={{ scrollMarginTop: 100 }}>2. Política de Privacidade (RGPD)</h3>
             <p className="mb-4 text-sm">
               A sua privacidade é fundamental para a Óptica 13. Comprometemo-nos a proteger os seus dados pessoais de acordo com o Regulamento Geral sobre a Proteção de Dados (RGPD).
             </p>
             <ul className="list-disc pl-5 mb-8 text-sm space-y-2">
               <li><strong>Recolha e Uso:</strong> Recolhemos apenas os dados estritamente necessários para o envio da sua encomenda (nome, morada, telefone). Os seus dados não serão vendidos ou cedidos a terceiros, exceto à transportadora responsável pela entrega.</li>
+              <li><strong>Pedidos feitos pelo site:</strong> Quando pede uma marcação, uma reserva, uma visita ou um orçamento, ou nos envia uma mensagem, usamos o seu nome, telefone, email e as respostas do formulário apenas para responder ao pedido. Estes dados chegam-nos por email através do EmailJS, um serviço externo com servidores nos Estados Unidos, que os trata por nossa conta. Não escreva informação de saúde nos formulários: a receita pode ser mostrada na loja ou enviada por si pelo WhatsApp.</li>
               <li><strong>Os Seus Direitos:</strong> Tem o direito de solicitar o acesso, retificação ou apagamento dos seus dados pessoais a qualquer momento, através do e-mail info@optica13.com.</li>
             </ul>
 
@@ -6554,23 +6441,44 @@ const SHIPPING_DETAILS = {
   },
 };
 
-// Título e descrição da homepage em cada língua (a PT está em PAGE_META.home).
-const HOME_META_INTL = {
-  en: {
-    title: "Óptica 13 | Optician in Parede, Cascais",
-    description: "Optician in Parede since 1986. Eye exam free with the purchase of new glasses, contact lenses, premium brands and image consulting.",
+// Título e descrição nas outras línguas, só das páginas pré-renderizadas em
+// todas (a PT está em PAGE_META). Ver também INTL_ROUTES em scripts/routes.mjs.
+const META_INTL = {
+  orcamento: {
+    en: {
+      title: "Prescription Glasses Quote | Óptica 13 Parede",
+      description: "Request a quote for prescription glasses, progressive lenses or contact lenses at Óptica 13 in Parede. It takes less than 2 minutes.",
+    },
+    es: {
+      title: "Presupuesto de Gafas Graduadas | Óptica 13 Parede",
+      description: "Pida un presupuesto para gafas graduadas, lentes progresivas o lentes de contacto en Óptica 13, en Parede. Se hace en menos de 2 minutos.",
+    },
+    fr: {
+      title: "Devis de Lunettes de Vue | Óptica 13 Parede",
+      description: "Demandez un devis pour des lunettes de vue, des verres progressifs ou des lentilles chez Óptica 13, à Parede. En moins de 2 minutes.",
+    },
+    de: {
+      title: "Kostenvoranschlag für Brillen | Óptica 13 Parede",
+      description: "Fordern Sie einen Kostenvoranschlag für Korrektionsbrillen, Gleitsichtgläser oder Kontaktlinsen bei Óptica 13 in Parede an. In weniger als 2 Minuten.",
+    },
   },
-  es: {
-    title: "Óptica 13 | Óptica en Parede, Cascais",
-    description: "Óptica en Parede desde 1986. Examen de la vista gratuito con la compra de sus gafas, lentes de contacto, marcas premium y asesoría de imagen.",
-  },
-  fr: {
-    title: "Óptica 13 | Opticien à Parede, Cascais",
-    description: "Opticien à Parede depuis 1986. Examen de vue gratuit pour l'achat de vos lunettes, lentilles de contact, marques premium et conseil en image.",
-  },
-  de: {
-    title: "Óptica 13 | Optiker in Parede, Cascais",
-    description: "Optiker in Parede seit 1986. Kostenloser Sehtest beim Kauf Ihrer Brille, Kontaktlinsen, Premium-Marken und Imageberatung.",
+  home: {
+    en: {
+      title: "Óptica 13 | Optician in Parede, Cascais",
+      description: "Optician in Parede since 1986. Eye exam free with the purchase of new glasses, contact lenses, premium brands and image consulting.",
+    },
+    es: {
+      title: "Óptica 13 | Óptica en Parede, Cascais",
+      description: "Óptica en Parede desde 1986. Examen de la vista gratuito con la compra de sus gafas, lentes de contacto, marcas premium y asesoría de imagen.",
+    },
+    fr: {
+      title: "Óptica 13 | Opticien à Parede, Cascais",
+      description: "Opticien à Parede depuis 1986. Examen de vue gratuit pour l'achat de vos lunettes, lentilles de contact, marques premium et conseil en image.",
+    },
+    de: {
+      title: "Óptica 13 | Optiker in Parede, Cascais",
+      description: "Optiker in Parede seit 1986. Kostenloser Sehtest beim Kauf Ihrer Brille, Kontaktlinsen, Premium-Marken und Imageberatung.",
+    },
   },
 };
 
@@ -6634,6 +6542,11 @@ const PAGE_META = {
     description: "Acordo direto com Multicare, Médis, AdvanceCare, Allianz, Tranquilidade, Victoria e Future Healthcare. Comparticipação na loja, na Parede.",
     image: SITE_URL + "/fotos/vant-seguranca.webp",
   },
+  orcamento: {
+    title: "Orçamento de Óculos Graduados | Óptica 13 Parede",
+    description: "Peça um orçamento para óculos graduados, lentes progressivas ou lentes de contacto na Óptica 13, na Parede. Faz-se em menos de 2 minutos.",
+    image: SITE_URL + "/fotos/consulta-foto1.webp",
+  },
   about: {
     title: "Sobre Nós | Óptica 13",
     description: "Conheça a Óptica 13, na vila da Parede desde 1986. A nossa história, missão e equipa dedicada à sua visão.",
@@ -6693,6 +6606,7 @@ function MainLayout({ lng = "pt" }) {
 
   const [booking, setBooking] = useState(false);
   const [bookingService, setBookingService] = useState("Consulta Geral");
+  const [bookingProduct, setBookingProduct] = useState(null);
   const [cart, setCart] = useState(loadCart);
   const [cartOpen, setCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -6718,7 +6632,9 @@ function MainLayout({ lng = "pt" }) {
 
   // NOVO CÓDIGO AQUI: Faz o scroll para o topo quando a página muda (Atualizado para o Router)
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const ancora = location.hash && document.getElementById(location.hash.slice(1));
+    if (ancora) ancora.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, [location.pathname]);
 
   // Atualiza o <title>, meta description, canonical e Open Graph por página,
@@ -6727,8 +6643,8 @@ function MainLayout({ lng = "pt" }) {
   // base (saldos), mas o canonical/og:url usam sempre o URL completo real.
   useEffect(() => {
     const baseKey = page.split("/")[0];
-    const intlHome = page === "home" ? HOME_META_INTL[lng] : undefined;
-    const meta = { ...(PAGE_META[page] || PAGE_META[baseKey] || PAGE_META.home), ...intlHome };
+    const metaIntl = META_INTL[page]?.[lng];
+    const meta = { ...(PAGE_META[page] || PAGE_META[baseKey] || PAGE_META.home), ...metaIntl };
     document.documentElement.lang = lng === "pt" ? "pt-PT" : lng;
     document.title = meta.title;
     const descTag = document.querySelector('meta[name="description"]');
@@ -6746,19 +6662,20 @@ function MainLayout({ lng = "pt" }) {
     upsertHeadTag('meta[property="og:type"]', "meta", { property: "og:type", content: "website" });
     upsertHeadTag('meta[property="og:url"]', "meta", { property: "og:url", content: canonicalUrl });
 
-    // hreflang só nas homepages: são as únicas páginas com versão
-    // pré-renderizada em todas as línguas. Todas listam o mesmo conjunto.
+    // hreflang só nas páginas com versão pré-renderizada em todas as
+    // línguas (as de META_INTL). Todas listam o mesmo conjunto.
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
-    if (page === "home") {
+    if (META_INTL[page]) {
+      const sufixo = page === "home" ? "" : "/" + page;
       [...SUPPORTED_LANGS, "x-default"].forEach((l) => {
-        const path = l === "pt" || l === "x-default" ? "/" : "/" + l;
+        const path = l === "pt" || l === "x-default" ? sufixo || "/" : "/" + l + sufixo;
         upsertHeadTag(`link[hreflang="${l}"]`, "link", { rel: "alternate", hreflang: l, href: SITE_URL + path });
       });
     }
 
-    // Só as homepages traduzidas têm tags twitter:*; ao navegar para outra
+    // Só as páginas de META_INTL têm tags twitter:*; ao navegar para outra
     // página retiram-se, para não ficarem com o texto da anterior.
-    if (intlHome) {
+    if (metaIntl) {
       upsertHeadTag('meta[name="twitter:title"]', "meta", { name: "twitter:title", content: meta.title });
       upsertHeadTag('meta[name="twitter:description"]', "meta", { name: "twitter:description", content: meta.description });
     } else {
@@ -6857,8 +6774,9 @@ function MainLayout({ lng = "pt" }) {
     };
   }, []);
 
-const openBook = (service = "Consulta Geral") => {
+const openBook = (service = "Consulta Geral", produto = null) => {
     setBookingService(service); // O site guarda o nome do serviço
+    setBookingProduct(produto); // só nas reservas de modelos
     setBooking(true);
     setExitIntent(false);
   };
@@ -6925,6 +6843,7 @@ const openBook = (service = "Consulta Geral") => {
             <Route path="consultoria-de-imagem" element={<ConsultoriaImagemPage openBook={openBook} />} />
             <Route path="exame-de-vista-gratuito" element={<ExameVistaGratuitoPage openBook={openBook} />} />
             <Route path="seguros-e-acordos" element={<SegurosEAcordosPage openBook={openBook} />} />
+            <Route path="orcamento" element={<OrcamentoPage catalogo={CATALOGO} openBook={openBook} />} />
             <Route path="about" element={<AboutPage setPage={setPage} />} />
             <Route path="contact" element={<ContactPage openBook={openBook} />} />
             <Route path="terms" element={<TermsPage />} />
@@ -6934,6 +6853,8 @@ const openBook = (service = "Consulta Geral") => {
           isOpen={booking} 
           onClose={() => setBooking(false)} 
           service={bookingService}
+          produto={bookingProduct}
+          tipo={bookingProduct ? TIPOS.reserva : bookingService === SERVICOS.rayban ? TIPOS.visita : TIPOS.marcacao}
           />
         {selectedProduct && (
           <ProductModal
@@ -6946,9 +6867,14 @@ const openBook = (service = "Consulta Geral") => {
             isFavorite={favorites.includes(selectedProduct.id)}
             onToggleFavorite={() => toggleFavorite(selectedProduct.id)}
             onBook={() => {
-              const productName = selectedProduct.name;
+              const produto = selectedProduct;
               setSelectedProduct(null);
-              openBook(`Reserva de "${productName}" na Loja`);
+              openBook("Reserva para ver em loja", produto);
+            }}
+            onOrcamento={() => {
+              const { id } = selectedProduct;
+              setSelectedProduct(null);
+              navigate(`${prefix}/orcamento?modelo=${id}`);
             }}
             onBookConsulta={() => {
               setSelectedProduct(null);

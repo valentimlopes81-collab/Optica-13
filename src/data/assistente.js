@@ -342,7 +342,7 @@ export const TEMAS = [
     nome: "Preço das lentes",
     palavras: ["progressivas", "lentes progressivas", "quanto custam lentes progressivas", "preço das lentes", "quanto custam lentes", "preço lentes graduadas", "quanto custam óculos graduados", "preço dos óculos graduados", "bifocais", "antirreflexo", "luz azul", "lentes fotocromáticas", "fotocromáticas", "orçamento", "pedir orçamento", "trocar as lentes", "mudar as lentes"],
     resposta: "O preço das lentes depende da graduação e do tipo de lente. Fazemos o orçamento na loja.",
-    botoes: ["marcar:exame", "tema:morada", "whatsapp"],
+    botoes: ["pagina:orcamento", "marcar:exame", "whatsapp"],
     ativo: true,
   },
 
