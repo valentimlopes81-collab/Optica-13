@@ -4001,7 +4001,7 @@ function BookingModal({ isOpen, onClose, service }) {
            cuidadosamente ajustado do hero; fica "sr-only" (visível para
            leitores de ecrã e motores de busca, sem ocupar espaço no ecrã). */}
         <h1 className="sr-only">
-          Óptica 13 — Especialistas na Sua Visão em Parede, Cascais
+          {t("home.h1")}
         </h1>
 
         {/* Hero — carrossel de layouts (estilo Glasshop: rosa/branco dividido) */}
@@ -5134,10 +5134,7 @@ function BookingModal({ isOpen, onClose, service }) {
       { nome: "Victoria" },
       { nome: "Future Healthcare" },
     ];
-    // Entidades que já estavam na lista de acordos diretos antes desta
-    // alteração e não entram na nova lista oficial — mantidas aqui (não
-    // apagadas), para o dono do site confirmar se continuam válidas.
-    const outrosProtocolos = ["BES Seguros", "Ageas", "Lusitânia Seguros", "Açoreana Seguros", "CGD"];
+    const outrosProtocolos = ["Ageas", "Lusitânia Seguros", "CGD"];
 
     return (
       <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
@@ -5232,7 +5229,7 @@ function BookingModal({ isOpen, onClose, service }) {
               </li>
             </ul>
             <div className="flex flex-wrap gap-2 mb-4">
-              {["Medicare", "Multicare", "ADM", "SAMS", "ACP", "SAD GNR", "ADSE"].map((seg) => (
+              {["Medicare", "ADM", "SAMS", "ACP", "SAD GNR", "ADSE"].map((seg) => (
                 <span
                   key={seg}
                   className="px-4 py-2 rounded-lg text-xs font-bold border shadow-sm"
@@ -7126,6 +7123,26 @@ const SHIPPING_DETAILS = {
   },
 };
 
+// Título e descrição da homepage em cada língua (a PT está em PAGE_META.home).
+const HOME_META_INTL = {
+  en: {
+    title: "Óptica 13 | Optician in Parede, Cascais",
+    description: "Optician in Parede since 1986. Eye exam free with the purchase of new glasses, contact lenses, premium brands and image consulting.",
+  },
+  es: {
+    title: "Óptica 13 | Óptica en Parede, Cascais",
+    description: "Óptica en Parede desde 1986. Examen de la vista gratuito con la compra de sus gafas, lentes de contacto, marcas premium y asesoría de imagen.",
+  },
+  fr: {
+    title: "Óptica 13 | Opticien à Parede, Cascais",
+    description: "Opticien à Parede depuis 1986. Examen de vue gratuit pour l'achat de vos lunettes, lentilles de contact, marques premium et conseil en image.",
+  },
+  de: {
+    title: "Óptica 13 | Optiker in Parede, Cascais",
+    description: "Optiker in Parede seit 1986. Kostenloser Sehtest beim Kauf Ihrer Brille, Kontaktlinsen, Premium-Marken und Imageberatung.",
+  },
+};
+
 const PAGE_META = {
   home: {
     title: "Óptica 13 | Especialistas na sua Visão",
@@ -7275,7 +7292,9 @@ function MainLayout({ lng = "pt" }) {
   // base (saldos), mas o canonical/og:url usam sempre o URL completo real.
   useEffect(() => {
     const baseKey = page.split("/")[0];
-    const meta = PAGE_META[page] || PAGE_META[baseKey] || PAGE_META.home;
+    const intlHome = page === "home" ? HOME_META_INTL[lng] : undefined;
+    const meta = { ...(PAGE_META[page] || PAGE_META[baseKey] || PAGE_META.home), ...intlHome };
+    document.documentElement.lang = lng === "pt" ? "pt-PT" : lng;
     document.title = meta.title;
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) descTag.setAttribute("content", meta.description);
@@ -7292,11 +7311,20 @@ function MainLayout({ lng = "pt" }) {
     upsertHeadTag('meta[property="og:type"]', "meta", { property: "og:type", content: "website" });
     upsertHeadTag('meta[property="og:url"]', "meta", { property: "og:url", content: canonicalUrl });
 
+    // Só as homepages traduzidas têm tags twitter:*; ao navegar para outra
+    // página retiram-se, para não ficarem com o texto da anterior.
+    if (intlHome) {
+      upsertHeadTag('meta[name="twitter:title"]', "meta", { name: "twitter:title", content: meta.title });
+      upsertHeadTag('meta[name="twitter:description"]', "meta", { name: "twitter:description", content: meta.description });
+    } else {
+      document.querySelectorAll('meta[name^="twitter:"]').forEach((el) => el.remove());
+    }
+
     // Sinal para o script de pré-renderização (scripts/prerender.mjs): só
     // depois disto é que o <head> e o conteúdo da rota atual estão prontos
     // para serem capturados como HTML estático.
     document.documentElement.setAttribute("data-prerender-ready", "true");
-  }, [page, prefix, rel]);
+  }, [page, prefix, rel, lng]);
 
   // Deep-link dos Saldos: /saldos/<slug> abre o template de produto (modal)
   // correspondente. Permite partilhar o URL direto de cada artigo.
