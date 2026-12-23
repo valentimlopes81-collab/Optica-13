@@ -7301,7 +7301,7 @@ function MainLayout({ lng = "pt" }) {
 
     const canonicalPath = meta.canonicalOverride
       ? prefix + "/" + meta.canonicalOverride
-      : prefix + rel;
+      : page === "home" ? prefix : prefix + rel;
     const canonicalUrl = SITE_URL + (canonicalPath || "/");
 
     upsertHeadTag('link[rel="canonical"]', "link", { rel: "canonical", href: canonicalUrl });
@@ -7310,6 +7310,16 @@ function MainLayout({ lng = "pt" }) {
     upsertHeadTag('meta[property="og:image"]', "meta", { property: "og:image", content: meta.image || SITE_URL + "/fotos/logo-optica13.png" });
     upsertHeadTag('meta[property="og:type"]', "meta", { property: "og:type", content: "website" });
     upsertHeadTag('meta[property="og:url"]', "meta", { property: "og:url", content: canonicalUrl });
+
+    // hreflang só nas homepages: são as únicas páginas com versão
+    // pré-renderizada em todas as línguas. Todas listam o mesmo conjunto.
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    if (page === "home") {
+      [...SUPPORTED_LANGS, "x-default"].forEach((l) => {
+        const path = l === "pt" || l === "x-default" ? "/" : "/" + l;
+        upsertHeadTag(`link[hreflang="${l}"]`, "link", { rel: "alternate", hreflang: l, href: SITE_URL + path });
+      });
+    }
 
     // Só as homepages traduzidas têm tags twitter:*; ao navegar para outra
     // página retiram-se, para não ficarem com o texto da anterior.
