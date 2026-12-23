@@ -129,7 +129,8 @@
       "vantagens": "Ver ventajas",
       "terms": "Ver los Términos",
       "mindthelook": "Ver colección MindTheLook",
-      "outlet": "Ver Outlet"
+      "outlet": "Ver Outlet",
+      "orcamento": "Pedir presupuesto"
     },
     "marcacao": {
       "pergunta": "¿Para qué servicio quiere solicitar cita?",
@@ -519,11 +520,8 @@
     "title": "Favoritos",
     "empty1": "Aún no ha guardado favoritos.",
     "empty2": "Toque el corazón de un modelo para guardarlo aquí.",
-    "sent": "Hemos enviado sus favoritos a {{email}}.",
-    "getByEmail": "Recibir mis favoritos por correo:",
-    "emailPlaceholder": "Su correo",
-    "send": "Enviar",
-    "sendErr": "No se pudo enviar. Inténtelo de nuevo.",
+    "guardar": "Guardar o compartir mis favoritos:",
+    "listaTitulo": "Mis favoritos en Óptica 13",
     "removeAria": "Quitar de favoritos"
   },
   "cookie": {
@@ -534,10 +532,8 @@
   },
   "booking": {
     "title": "Reservar cita",
-    "confirmedTitle": "Cita Confirmada",
     "stepOf": "Paso {{step}} de 4",
-    "doneTitle": "¡Todo Listo!",
-    "doneText": "Su cita para las {{time}} del {{date}} está confirmada. ¡Revise su correo!",
+    "doneText": "Hemos recibido su solicitud para el {{date}} a las {{time}}. Nos pondremos en contacto con usted para confirmar la disponibilidad.",
     "backToStore": "Volver a la Tienda",
     "continue": "Continuar",
     "back": "Volver",
@@ -549,8 +545,7 @@
     "time": "Hora",
     "client": "Cliente",
     "sending": "Enviando...",
-    "confirm": "Confirmar Cita",
-    "confirmErr": "No se pudo enviar la solicitud de cita. Llámenos al 934 421 310 o inténtelo de nuevo.",
+    "confirm": "Enviar solicitud",
     "wd0": "Dom",
     "wd1": "Lun",
     "wd2": "Mar",
@@ -579,5 +574,99 @@
     "of": "{{current}} de {{total}}",
     "prev": "Anterior",
     "next": "Siguiente"
+  },
+  "quiz": {
+    "listaTitulo": "Mis sugerencias del quiz de Óptica 13"
+  },
+  "pedido": {
+    "recebido": "Solicitud recibida",
+    "referencia": "Su referencia:",
+    "erroTitulo": "No hemos podido enviarla",
+    "erroTexto": "Sus datos siguen aquí. Inténtelo de nuevo, llámenos o envíe el resumen por WhatsApp.",
+    "erroNome": "Escriba su nombre.",
+    "erroTelefone": "Escriba un teléfono válido. Si no es portugués, añada el prefijo (ej.: +34).",
+    "erroEmail": "Escriba un correo válido.",
+    "erroMensagem": "Escriba su mensaje.",
+    "copiar": "Copiar lista",
+    "copiada": "Lista copiada",
+    "copiarErro": "No se pudo copiar. Use WhatsApp.",
+    "porWhatsApp": "Enviar por WhatsApp",
+    "pedirOrcamento": "Pedir presupuesto"
+  },
+  "orcamento": {
+    "h1": "Pida un presupuesto para sus gafas",
+    "sub": "Seis preguntas rápidas, menos de 2 minutos.",
+    "passo": "Paso {{n}} de {{total}}",
+    "progresso": "Progreso de la solicitud",
+    "q": {
+      "tipo": "¿Qué busca?",
+      "receita": "¿Tiene receta?",
+      "armacao": "¿Qué montura?",
+      "valor": "¿Qué importe tiene en mente?",
+      "extras": "¿Algo más? (opcional)",
+      "contacto": "¿Cómo podemos responderle?"
+    },
+    "op": {
+      "tipo": {
+        "graduados": "Gafas para ver de lejos o de cerca",
+        "progressivos": "Gafas progresivas",
+        "computador": "Gafas para ordenador",
+        "sol": "Gafas de sol graduadas",
+        "contacto": "Lentes de contacto",
+        "naosei": "No lo sé"
+      },
+      "receita": {
+        "recente": "Sí, de hace menos de 1 año",
+        "antiga": "Sí, más antigua",
+        "nao": "No"
+      },
+      "armacao": {
+        "nova": "Quiero elegir una nueva",
+        "tenho": "Ya tengo montura, solo necesito lentes",
+        "modelo": "Me gustó un modelo de la web"
+      },
+      "valor": {
+        "ate150": "Hasta 150 €",
+        "de150a300": "150 a 300 €",
+        "de300a500": "300 a 500 €",
+        "mais500": "Más de 500 €",
+        "semvalor": "Prefiero no decirlo"
+      },
+      "outra": {
+        "sim": "Sí",
+        "nao": "No"
+      },
+      "preferencia": {
+        "whatsapp": "WhatsApp",
+        "telefone": "Teléfono",
+        "email": "Correo"
+      }
+    },
+    "semReceita": "No hay problema. El examen de la vista es gratuito con la compra de las gafas.",
+    "procurar": "Busque por marca o modelo",
+    "semModelos": "No hemos encontrado ese modelo.",
+    "trocarModelo": "Cambiar de modelo",
+    "seguro": "¿Tiene seguro de salud? ¿Cuál?",
+    "outra": "¿Ya tiene un presupuesto de otra óptica?",
+    "obs": "Observaciones",
+    "aviso": "No escriba aquí información de salud.",
+    "preferencia": "Prefiere que le respondamos por:",
+    "autorizo": "Autorizo a Óptica 13 a usar estos datos para responder a mi solicitud.",
+    "politica": "Política de privacidad",
+    "erroAutorizo": "Necesitamos su autorización para responderle.",
+    "fim": "Prepararemos su presupuesto y le responderemos {{prazo}}. El importe es una estimación: lo confirmamos en la tienda, después de tomar las medidas.",
+    "receitaTexto": "Para un importe más exacto, envíenos una foto de la receta por WhatsApp.",
+    "receitaBotao": "Enviar receta por WhatsApp",
+    "receitaMensagem": "¡Hola! He hecho la solicitud de presupuesto {{referencia}} en la web y envío mi receta."
+  },
+  "privacidade": {
+    "titulo": "Política de Privacidad (RGPD)",
+    "intro": "Su privacidad es fundamental para Óptica 13. Nos comprometemos a proteger sus datos personales de acuerdo con el Reglamento General de Protección de Datos (RGPD).",
+    "recolhaT": "Recogida y uso:",
+    "recolha": "Solo recogemos los datos necesarios para gestionar su pedido o responder a su solicitud. No vendemos sus datos. Solo los compartimos con los proveedores que necesitamos para ello, como el transportista y el servicio de envío de correos.",
+    "pedidosT": "Solicitudes hechas en la web:",
+    "pedidos": "Cuando solicita una cita, una reserva, una visita o un presupuesto, o nos envía un mensaje, usamos su nombre, teléfono, correo y las respuestas del formulario únicamente para responder a la solicitud. Estos datos nos llegan por correo a través de EmailJS, un servicio externo con servidores en Estados Unidos, que los trata por cuenta nuestra. No escriba información de salud en los formularios: puede mostrar la receta en la tienda o enviárnosla usted por WhatsApp. Guardamos estos datos durante el tiempo necesario para gestionar la solicitud y, como máximo, 12 meses, salvo que se convierta en nuestro cliente.",
+    "direitosT": "Sus derechos:",
+    "direitos": "Tiene derecho a solicitar el acceso, la rectificación o la supresión de sus datos personales en cualquier momento, escribiendo a info@optica13.com. También puede presentar una reclamación ante la autoridad portuguesa de protección de datos, la Comissão Nacional de Proteção de Dados (CNPD)."
   }
 }

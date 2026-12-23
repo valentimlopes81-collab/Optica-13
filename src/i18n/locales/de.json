@@ -129,7 +129,8 @@
       "vantagens": "Vorteile ansehen",
       "terms": "AGB ansehen",
       "mindthelook": "MindTheLook-Kollektion",
-      "outlet": "Zum Outlet"
+      "outlet": "Zum Outlet",
+      "orcamento": "Kostenvoranschlag anfragen"
     },
     "marcacao": {
       "pergunta": "Für welche Leistung möchten Sie einen Termin anfragen?",
@@ -519,11 +520,8 @@
     "title": "Favoriten",
     "empty1": "Sie haben noch keine Favoriten gespeichert.",
     "empty2": "Tippen Sie auf das Herz eines Modells, um es hier zu speichern.",
-    "sent": "Wir haben Ihre Favoriten an {{email}} gesendet.",
-    "getByEmail": "Meine Favoriten per E-Mail erhalten:",
-    "emailPlaceholder": "Ihre E-Mail",
-    "send": "Senden",
-    "sendErr": "Senden fehlgeschlagen. Bitte erneut versuchen.",
+    "guardar": "Meine Favoriten speichern oder teilen:",
+    "listaTitulo": "Meine Favoriten bei Óptica 13",
     "removeAria": "Aus Favoriten entfernen"
   },
   "cookie": {
@@ -534,10 +532,8 @@
   },
   "booking": {
     "title": "Termin buchen",
-    "confirmedTitle": "Termin bestätigt",
     "stepOf": "Schritt {{step}} von 4",
-    "doneTitle": "Alles erledigt!",
-    "doneText": "Ihr Termin um {{time}} am {{date}} ist bestätigt. Bitte prüfen Sie Ihre E-Mail!",
+    "doneText": "Wir haben Ihre Anfrage für den {{date}} um {{time}} Uhr erhalten. Wir melden uns bei Ihnen, um die Verfügbarkeit zu klären.",
     "backToStore": "Zurück zum Shop",
     "continue": "Weiter",
     "back": "Zurück",
@@ -549,8 +545,7 @@
     "time": "Uhrzeit",
     "client": "Kunde",
     "sending": "Senden...",
-    "confirm": "Termin bestätigen",
-    "confirmErr": "Die Terminanfrage konnte nicht gesendet werden. Rufen Sie uns unter 934 421 310 an oder versuchen Sie es erneut.",
+    "confirm": "Anfrage senden",
     "wd0": "So",
     "wd1": "Mo",
     "wd2": "Di",
@@ -579,5 +574,99 @@
     "of": "{{current}} von {{total}}",
     "prev": "Zurück",
     "next": "Weiter"
+  },
+  "quiz": {
+    "listaTitulo": "Meine Vorschläge aus dem Quiz von Óptica 13"
+  },
+  "pedido": {
+    "recebido": "Anfrage erhalten",
+    "referencia": "Ihre Referenz:",
+    "erroTitulo": "Senden nicht möglich",
+    "erroTexto": "Ihre Angaben sind noch da. Versuchen Sie es erneut, rufen Sie uns an oder senden Sie die Zusammenfassung per WhatsApp.",
+    "erroNome": "Bitte geben Sie Ihren Namen ein.",
+    "erroTelefone": "Bitte geben Sie eine gültige Telefonnummer ein. Ist sie nicht portugiesisch, mit Ländervorwahl (z. B. +49).",
+    "erroEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "erroMensagem": "Bitte schreiben Sie Ihre Nachricht.",
+    "copiar": "Liste kopieren",
+    "copiada": "Liste kopiert",
+    "copiarErro": "Kopieren nicht möglich. Nutzen Sie WhatsApp.",
+    "porWhatsApp": "Per WhatsApp senden",
+    "pedirOrcamento": "Kostenvoranschlag anfragen"
+  },
+  "orcamento": {
+    "h1": "Kostenvoranschlag für Ihre Brille anfragen",
+    "sub": "Sechs kurze Fragen, weniger als 2 Minuten.",
+    "passo": "Schritt {{n}} von {{total}}",
+    "progresso": "Fortschritt der Anfrage",
+    "q": {
+      "tipo": "Was suchen Sie?",
+      "receita": "Haben Sie ein Rezept?",
+      "armacao": "Welche Fassung?",
+      "valor": "An welchen Betrag denken Sie?",
+      "extras": "Noch etwas? (optional)",
+      "contacto": "Wie können wir Ihnen antworten?"
+    },
+    "op": {
+      "tipo": {
+        "graduados": "Brille für die Ferne oder die Nähe",
+        "progressivos": "Gleitsichtbrille",
+        "computador": "Computerbrille",
+        "sol": "Sonnenbrille mit Sehstärke",
+        "contacto": "Kontaktlinsen",
+        "naosei": "Ich weiß es nicht"
+      },
+      "receita": {
+        "recente": "Ja, weniger als 1 Jahr alt",
+        "antiga": "Ja, älter",
+        "nao": "Nein"
+      },
+      "armacao": {
+        "nova": "Ich möchte eine neue aussuchen",
+        "tenho": "Ich habe eine Fassung und brauche nur Gläser",
+        "modelo": "Mir gefällt ein Modell auf der Website"
+      },
+      "valor": {
+        "ate150": "Bis 150 €",
+        "de150a300": "150 bis 300 €",
+        "de300a500": "300 bis 500 €",
+        "mais500": "Über 500 €",
+        "semvalor": "Möchte ich nicht sagen"
+      },
+      "outra": {
+        "sim": "Ja",
+        "nao": "Nein"
+      },
+      "preferencia": {
+        "whatsapp": "WhatsApp",
+        "telefone": "Telefon",
+        "email": "E-Mail"
+      }
+    },
+    "semReceita": "Kein Problem. Der Sehtest ist beim Kauf Ihrer Brille kostenlos.",
+    "procurar": "Nach Marke oder Modell suchen",
+    "semModelos": "Dieses Modell haben wir nicht gefunden.",
+    "trocarModelo": "Modell ändern",
+    "seguro": "Haben Sie eine Krankenversicherung? Welche?",
+    "outra": "Haben Sie schon einen Kostenvoranschlag von einem anderen Optiker?",
+    "obs": "Anmerkungen",
+    "aviso": "Bitte schreiben Sie hier keine Gesundheitsdaten.",
+    "preferencia": "Wie sollen wir Ihnen antworten?",
+    "autorizo": "Ich erlaube Óptica 13, diese Daten zur Beantwortung meiner Anfrage zu verwenden.",
+    "politica": "Datenschutzerklärung",
+    "erroAutorizo": "Wir brauchen Ihre Zustimmung, um zu antworten.",
+    "fim": "Wir erstellen Ihren Kostenvoranschlag und antworten Ihnen {{prazo}}. Der Betrag ist eine Schätzung: Wir bestätigen ihn im Geschäft, nachdem wir Maß genommen haben.",
+    "receitaTexto": "Für einen genaueren Betrag senden Sie uns ein Foto des Rezepts per WhatsApp.",
+    "receitaBotao": "Rezept per WhatsApp senden",
+    "receitaMensagem": "Hallo! Ich habe die Anfrage {{referencia}} auf der Website gestellt und sende mein Rezept."
+  },
+  "privacidade": {
+    "titulo": "Datenschutzerklärung (DSGVO)",
+    "intro": "Ihre Privatsphäre ist für Óptica 13 sehr wichtig. Wir verpflichten uns, Ihre personenbezogenen Daten gemäß der Datenschutz-Grundverordnung (DSGVO) zu schützen.",
+    "recolhaT": "Erhebung und Nutzung:",
+    "recolha": "Wir erheben nur die Daten, die wir brauchen, um Ihre Bestellung zu bearbeiten oder Ihre Anfrage zu beantworten. Wir verkaufen Ihre Daten nicht. Wir geben sie nur an die Dienstleister weiter, die wir dafür benötigen, etwa das Transportunternehmen und den E-Mail-Versanddienst.",
+    "pedidosT": "Anfragen über die Website:",
+    "pedidos": "Wenn Sie einen Termin, eine Reservierung, einen Besuch oder einen Kostenvoranschlag anfragen oder uns eine Nachricht senden, verwenden wir Ihren Namen, Ihre Telefonnummer, Ihre E-Mail-Adresse und Ihre Formularantworten nur, um die Anfrage zu beantworten. Diese Daten erreichen uns per E-Mail über EmailJS, einen externen Dienst mit Servern in den USA, der sie in unserem Auftrag verarbeitet. Bitte schreiben Sie keine Gesundheitsdaten in die Formulare: Das Rezept können Sie im Geschäft vorzeigen oder uns selbst per WhatsApp senden. Wir speichern diese Daten so lange, wie es für die Bearbeitung der Anfrage nötig ist, höchstens jedoch 12 Monate, es sei denn, Sie werden unser Kunde.",
+    "direitosT": "Ihre Rechte:",
+    "direitos": "Sie haben das Recht, jederzeit per E-Mail an info@optica13.com Auskunft über Ihre personenbezogenen Daten sowie deren Berichtigung oder Löschung zu verlangen. Sie können auch eine Beschwerde bei der portugiesischen Datenschutzbehörde Comissão Nacional de Proteção de Dados (CNPD) einreichen."
   }
 }

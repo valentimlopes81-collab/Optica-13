@@ -4,11 +4,11 @@
 // scripts/routes.mjs.
 import { writeFileSync } from "node:fs";
 import path from "node:path";
-import { SITE_URL, PT_ROUTES, INTL_HOME_ROUTES } from "./routes.mjs";
+import { SITE_URL, PT_ROUTES, INTL_ROUTES } from "./routes.mjs";
 
 const today = new Date().toISOString().slice(0, 10);
 
-const urls = [...PT_ROUTES, ...INTL_HOME_ROUTES]
+const urls = [...PT_ROUTES, ...INTL_ROUTES]
   .map(
     ({ path: p, priority }) => `  <url>
     <loc>${SITE_URL}${p}</loc>
@@ -26,4 +26,4 @@ ${urls}
 
 const outPath = path.join(process.cwd(), "build", "sitemap.xml");
 writeFileSync(outPath, xml, "utf8");
-console.log(`[sitemap] escrito em ${outPath} (${PT_ROUTES.length + INTL_HOME_ROUTES.length} URLs)`);
+console.log(`[sitemap] escrito em ${outPath} (${PT_ROUTES.length + INTL_ROUTES.length} URLs)`);
