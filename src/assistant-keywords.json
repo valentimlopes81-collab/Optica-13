@@ -69,7 +69,7 @@
       "agent": "rodrigo",
       "label": "Seguros e protocolos",
       "quickReply": true,
-      "keywords": ["seguro", "seguros", "protocolo", "protocolos", "comparticipacao", "comparticipação", "comparticipa", "adse", "multicare", "medis", "médis", "advancecare", "allianz", "fidelidade", "generali", "lusitania", "lusitânia", "acoreana", "açoreana", "convenio", "convénio", "convencao", "convenção", "desconto do seguro", "cartao de saude", "cartão de saúde"],
+      "keywords": ["seguro", "seguros", "protocolo", "protocolos", "comparticipacao", "comparticipação", "comparticipa", "adse", "multicare", "medis", "médis", "advancecare", "allianz", "fidelidade", "generali", "lusitania", "lusitânia", "convenio", "convénio", "convencao", "convenção", "desconto do seguro", "cartao de saude", "cartão de saúde"],
       "reply": "Trabalhamos com vários seguros e protocolos de desconto. Vou mostrar-lhe as condições.",
       "action": { "type": "page", "value": "vantagens" }
     },
