@@ -6304,7 +6304,9 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
     );
   };
  /* TERMS & PRIVACY PAGE */
-  const TermsPage = () => (
+  const TermsPage = () => {
+    const { t } = useTranslation();
+    return (
     <div className="pt-28 pb-24 min-h-screen" style={{ background: "var(--cream)" }}>
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-16 fade-up">
@@ -6329,14 +6331,12 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             </p>
 
             {/* 2. POLÍTICA DE PRIVACIDADE (RGPD) */}
-            <h3 id="privacidade" className="text-black font-bold mb-4 text-xl" style={{ scrollMarginTop: 100 }}>2. Política de Privacidade (RGPD)</h3>
-            <p className="mb-4 text-sm">
-              A sua privacidade é fundamental para a Óptica 13. Comprometemo-nos a proteger os seus dados pessoais de acordo com o Regulamento Geral sobre a Proteção de Dados (RGPD).
-            </p>
+            <h3 id="privacidade" className="text-black font-bold mb-4 text-xl" style={{ scrollMarginTop: 100 }}>2. {t("privacidade.titulo")}</h3>
+            <p className="mb-4 text-sm">{t("privacidade.intro")}</p>
             <ul className="list-disc pl-5 mb-8 text-sm space-y-2">
-              <li><strong>Recolha e Uso:</strong> Recolhemos apenas os dados estritamente necessários para o envio da sua encomenda (nome, morada, telefone). Os seus dados não serão vendidos ou cedidos a terceiros, exceto à transportadora responsável pela entrega.</li>
-              <li><strong>Pedidos feitos pelo site:</strong> Quando pede uma marcação, uma reserva, uma visita ou um orçamento, ou nos envia uma mensagem, usamos o seu nome, telefone, email e as respostas do formulário apenas para responder ao pedido. Estes dados chegam-nos por email através do EmailJS, um serviço externo com servidores nos Estados Unidos, que os trata por nossa conta. Não escreva informação de saúde nos formulários: a receita pode ser mostrada na loja ou enviada por si pelo WhatsApp.</li>
-              <li><strong>Os Seus Direitos:</strong> Tem o direito de solicitar o acesso, retificação ou apagamento dos seus dados pessoais a qualquer momento, através do e-mail info@optica13.com.</li>
+              {["recolha", "pedidos", "direitos"].map((k) => (
+                <li key={k}><strong>{t(`privacidade.${k}T`)}</strong> {t(`privacidade.${k}`)}</li>
+              ))}
             </ul>
 
             {/* 3. POLÍTICA DE ENVIOS */}
@@ -6367,7 +6367,8 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
         </div>
       </div>
     </div>
-  );
+    );
+  };
 
 /* ── SEO: título, meta description, imagem OG e canonical por página ──
    SITE_URL é o domínio de produção — usado para construir URLs absolutos

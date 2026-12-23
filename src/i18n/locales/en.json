@@ -658,5 +658,15 @@
     "receitaTexto": "For a more accurate amount, send us a photo of your prescription on WhatsApp.",
     "receitaBotao": "Send prescription on WhatsApp",
     "receitaMensagem": "Hello! I made quote request {{referencia}} on the website and I'm sending my prescription."
+  },
+  "privacidade": {
+    "titulo": "Privacy Policy (GDPR)",
+    "intro": "Your privacy is essential to Óptica 13. We are committed to protecting your personal data in accordance with the General Data Protection Regulation (GDPR).",
+    "recolhaT": "Collection and Use:",
+    "recolha": "We only collect the data needed to process your order or respond to your request. We do not sell your data. We only share it with the providers we need for this, such as the carrier and the email delivery service.",
+    "pedidosT": "Requests made through the website:",
+    "pedidos": "When you request an appointment, a reservation, a visit or a quote, or send us a message, we use your name, phone number, email and form answers only to respond to your request. This data reaches us by email through EmailJS, an external service with servers in the United States, which processes it on our behalf. Please do not write health information in the forms: you can show your prescription in store or send it to us yourself on WhatsApp. We keep this data for as long as needed to deal with the request and for a maximum of 12 months, unless you become our customer.",
+    "direitosT": "Your Rights:",
+    "direitos": "You have the right to request access to, correction of or deletion of your personal data at any time, by emailing info@optica13.com. You can also lodge a complaint with the Portuguese data protection authority, Comissão Nacional de Proteção de Dados (CNPD)."
   }
 }

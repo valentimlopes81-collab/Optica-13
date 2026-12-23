@@ -55,7 +55,7 @@ test.each([["a@b.pt", true], [" a@b.pt ", true], ["a@b", false], ["a b@c.pt", fa
 const chaves = (o, p = "") => Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? chaves(v, `${p}${k}.`) : `${p}${k}`)).sort();
 const vars = (s) => (JSON.stringify(s).match(/{{\w+}}/g) || []).sort();
 test.each([["en", en], ["es", es], ["fr", fr], ["de", de]])("traduções completas: %s", (_, l) => {
-  for (const k of ["pedido", "orcamento", "booking", "fav", "quiz"]) {
+  for (const k of ["pedido", "orcamento", "booking", "fav", "quiz", "privacidade"]) {
     expect(chaves(l[k])).toEqual(chaves(pt[k]));
     expect(vars(l[k])).toEqual(vars(pt[k]));
   }

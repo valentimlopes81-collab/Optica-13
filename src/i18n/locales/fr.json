@@ -658,5 +658,15 @@
     "receitaTexto": "Pour un montant plus précis, envoyez-nous une photo de l'ordonnance par WhatsApp.",
     "receitaBotao": "Envoyer l'ordonnance par WhatsApp",
     "receitaMensagem": "Bonjour ! J'ai fait la demande de devis {{referencia}} sur le site et j'envoie mon ordonnance."
+  },
+  "privacidade": {
+    "titulo": "Politique de confidentialité (RGPD)",
+    "intro": "Votre vie privée est essentielle pour Óptica 13. Nous nous engageons à protéger vos données personnelles conformément au Règlement général sur la protection des données (RGPD).",
+    "recolhaT": "Collecte et utilisation :",
+    "recolha": "Nous recueillons uniquement les données nécessaires pour traiter votre commande ou répondre à votre demande. Nous ne vendons pas vos données. Nous les partageons seulement avec les prestataires dont nous avons besoin pour cela, comme le transporteur et le service d'envoi d'e-mails.",
+    "pedidosT": "Demandes faites sur le site :",
+    "pedidos": "Lorsque vous demandez un rendez-vous, une réservation, une visite ou un devis, ou que vous nous envoyez un message, nous utilisons votre nom, votre téléphone, votre e-mail et les réponses du formulaire uniquement pour répondre à la demande. Ces données nous parviennent par e-mail via EmailJS, un service externe dont les serveurs sont aux États-Unis et qui les traite pour notre compte. N'écrivez pas d'informations de santé dans les formulaires : vous pouvez montrer l'ordonnance en magasin ou nous l'envoyer vous-même par WhatsApp. Nous conservons ces données le temps nécessaire pour traiter la demande et 12 mois au maximum, sauf si vous devenez notre client.",
+    "direitosT": "Vos droits :",
+    "direitos": "Vous avez le droit de demander l'accès à vos données personnelles, leur rectification ou leur effacement à tout moment, en écrivant à info@optica13.com. Vous pouvez aussi introduire une réclamation auprès de l'autorité portugaise de protection des données, la Comissão Nacional de Proteção de Dados (CNPD)."
   }
 }

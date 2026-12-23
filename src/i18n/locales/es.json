@@ -658,5 +658,15 @@
     "receitaTexto": "Para un importe más exacto, envíenos una foto de la receta por WhatsApp.",
     "receitaBotao": "Enviar receta por WhatsApp",
     "receitaMensagem": "¡Hola! He hecho la solicitud de presupuesto {{referencia}} en la web y envío mi receta."
+  },
+  "privacidade": {
+    "titulo": "Política de Privacidad (RGPD)",
+    "intro": "Su privacidad es fundamental para Óptica 13. Nos comprometemos a proteger sus datos personales de acuerdo con el Reglamento General de Protección de Datos (RGPD).",
+    "recolhaT": "Recogida y uso:",
+    "recolha": "Solo recogemos los datos necesarios para gestionar su pedido o responder a su solicitud. No vendemos sus datos. Solo los compartimos con los proveedores que necesitamos para ello, como el transportista y el servicio de envío de correos.",
+    "pedidosT": "Solicitudes hechas en la web:",
+    "pedidos": "Cuando solicita una cita, una reserva, una visita o un presupuesto, o nos envía un mensaje, usamos su nombre, teléfono, correo y las respuestas del formulario únicamente para responder a la solicitud. Estos datos nos llegan por correo a través de EmailJS, un servicio externo con servidores en Estados Unidos, que los trata por cuenta nuestra. No escriba información de salud en los formularios: puede mostrar la receta en la tienda o enviárnosla usted por WhatsApp. Guardamos estos datos durante el tiempo necesario para gestionar la solicitud y, como máximo, 12 meses, salvo que se convierta en nuestro cliente.",
+    "direitosT": "Sus derechos:",
+    "direitos": "Tiene derecho a solicitar el acceso, la rectificación o la supresión de sus datos personales en cualquier momento, escribiendo a info@optica13.com. También puede presentar una reclamación ante la autoridad portuguesa de protección de datos, la Comissão Nacional de Proteção de Dados (CNPD)."
   }
 }
