@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { CheckCircle, Search, X } from "lucide-react";
 import { PRAZO_ORCAMENTO } from "../data/loja";
 import { normalizar } from "../assistente/texto";
-import { TIPOS, emailValido, linhas, nomeCompleto, referenciaDoModelo, telefoneValido, whatsAppLoja } from "./enviarPedido";
+import { SERVICO, TIPOS, emailValido, linhas, nomeCompleto, referenciaDoModelo, telefoneValido, whatsAppLoja } from "./enviarPedido";
 import { Armadilha, ErroCampo, ErroEnvio, Referencia, usePedido } from "./Pedido";
 
 const OPCOES = {
@@ -68,11 +68,11 @@ export default function OrcamentoPage({ catalogo, openBook }) {
     mudou.current = true;
     pedido.enviar({
       tipo: TIPOS.orcamento,
-      nome: r.nome,
-      telefone: r.telefone,
+      name: r.nome,
+      phone: r.telefone,
       email: r.email,
       preferencia: op("preferencia"),
-      assunto: op("tipo"),
+      service: SERVICO[TIPOS.orcamento],
       detalhes: linhas([
         ["O que procura", op("tipo")],
         ["Tem receita", op("receita")],

@@ -11,7 +11,7 @@ import Assistente from "./assistente/Assistente";
 import { SERVICOS } from "./data/assistente";
 import OrcamentoPage from "./pedidos/OrcamentoPage";
 import { Armadilha, ErroCampo, ErroEnvio, PartilharLista, PedirOrcamento, Referencia, usePedido } from "./pedidos/Pedido";
-import { TIPOS, dadosDoModelo, emailValido, linhas, nomeCompleto, telefoneValido } from "./pedidos/enviarPedido";
+import { SERVICO, TIPOS, dadosDoModelo, emailValido, linhas, telefoneValido } from "./pedidos/enviarPedido";
 import './global.css';
 import {
   Glasses,
@@ -2680,12 +2680,13 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
     if (diaIndisponivel(selectedDate) || !horasDoDia(selectedDate).includes(selectedTime)) { setSelectedTime(null); setStep(1); return; }
     pedido.enviar({
       tipo,
-      nome: clientData.name,
-      telefone: clientData.phone,
+      name: clientData.name,
+      phone: clientData.phone,
       email: clientData.email,
-      assunto: produto ? nomeCompleto(produto) : service,
-      data_hora: `${new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(selectedDate)}, às ${selectedTime}`,
-      detalhes: linhas([...(produto ? dadosDoModelo(produto) : [["Serviço", service]]), ["Língua do site", i18n.language.toUpperCase()]]),
+      service: SERVICO[tipo] || service,
+      date: new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(selectedDate),
+      time: selectedTime,
+      detalhes: linhas([...(produto ? dadosDoModelo(produto) : []), ["Língua do site", i18n.language.toUpperCase()]]),
     });
   };
 
@@ -6081,10 +6082,10 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
       if (Object.values(erros).some(Boolean)) { setMostrarErros(true); return; }
       pedido.enviar({
         tipo: TIPOS.mensagem,
-        nome: form.name,
-        telefone: form.phone,
+        name: form.name,
+        phone: form.phone,
         email: form.email,
-        assunto: "Mensagem da página de contactos",
+        service: SERVICO[TIPOS.mensagem],
         detalhes: `${form.msg.trim()}\n\nLíngua do site: ${i18n.language.toUpperCase()}`,
       });
     };

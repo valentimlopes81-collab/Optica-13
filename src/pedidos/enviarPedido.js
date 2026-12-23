@@ -1,7 +1,11 @@
 /* ── PEDIDOS DO SITE → EMAIL DA LOJA ────────────────────────────
    Único sítio que envia pedidos. O EmailJS manda o aviso para a loja: o
    destinatário está fixo no painel do EmailJS, nunca vem do browser. A
-   confirmação ao cliente é a resposta automática desse modelo.
+   confirmação ao cliente é a resposta automática desse modelo; o site
+   nunca a chama.
+
+   "service" aparece no email do cliente: só leva textos fixos e curtos (ver
+   SERVICO e SERVICOS). O que o cliente escreve vai sempre em "detalhes".
 
    Plano gratuito: 200 envios por mês, e cada pedido gasta 2 (aviso +
    confirmação). Acima disso o EmailJS deixa de entregar. */
@@ -9,7 +13,7 @@ import { LOJA } from "../data/loja";
 
 export const EMAILJS = {
   servico: "service_jd2hmsh",
-  modeloLoja: "", // ID do modelo "Aviso para a loja"
+  modeloLoja: "template_5wkk8d9", // "Aviso para a loja"
   chave: "r1iXXbQSD6eraiqvx",
 };
 
@@ -21,8 +25,16 @@ export const TIPOS = {
   orcamento: "Pedido de orçamento",
 };
 
-const CAMPOS = ["tipo", "nome", "telefone", "email", "preferencia", "assunto", "data_hora", "detalhes"];
-const ROTULOS = { tipo: "Tipo", nome: "Nome", telefone: "Telefone", email: "Email", preferencia: "Prefere resposta por", assunto: "Assunto", data_hora: "Data e hora pedidas" };
+/** Texto fixo de "service"; as marcações usam o nome do serviço escolhido. */
+export const SERVICO = {
+  [TIPOS.reserva]: "Reserva de modelo para ver na loja",
+  [TIPOS.visita]: "Visita Ray-Ban Meta",
+  [TIPOS.mensagem]: "Mensagem de contacto",
+  [TIPOS.orcamento]: "Pedido de orçamento",
+};
+
+const CAMPOS = ["tipo", "name", "phone", "email", "preferencia", "service", "date", "time", "detalhes"];
+const ROTULOS = { tipo: "Tipo", name: "Nome", phone: "Telefone", email: "Email", preferencia: "Prefere resposta por", service: "Serviço", date: "Data pedida", time: "Hora pedida" };
 const LIMITE = 4000; // o plano gratuito aceita até 50 KB por pedido
 const ESPERA = 20000;
 const REPETIDO = 10 * 60 * 1000;
@@ -47,8 +59,11 @@ export function novaReferencia() {
 /* ── Envio ─────────────────────────────────────────────────────── */
 const limpar = (campos) => Object.fromEntries(CAMPOS.map((c) => [c, String(campos[c] ?? "").trim().slice(0, LIMITE)]));
 
-/** Sem modelo configurado, só a pré-visualização do Vercel simula o envio. */
-export const simulado = () => !EMAILJS.modeloLoja && /\.vercel\.app$/.test(window.location.hostname);
+/* Fora do site publicado o envio é simulado, para não saírem emails de teste.
+   Na pré-visualização, abrir o site com ?enviar envia mesmo, e com ?falhar
+   mostra o erro (valem até recarregar a página). */
+const OPCOES = window.location.search;
+export const simulado = () => !/(^|\.)optica13\.(shop|com)$/.test(window.location.hostname) && !/[?&]enviar\b/.test(OPCOES);
 
 const enviados = new Map(); // conteúdo → { referencia, quando }
 
@@ -62,9 +77,8 @@ export async function enviarPedido(campos, { referencia = novaReferencia(), arma
 
   if (simulado()) {
     await new Promise((r) => setTimeout(r, 600));
-    if (/[?&]falhar\b/.test(window.location.search)) throw new Error("Falha simulada");
+    if (/[?&]falhar\b/.test(OPCOES)) throw new Error("Falha simulada");
   } else {
-    if (!EMAILJS.modeloLoja) throw new Error("Falta o ID do modelo do EmailJS");
     const controlo = new AbortController();
     const relogio = setTimeout(() => controlo.abort(), ESPERA);
     try {
@@ -76,7 +90,7 @@ export async function enviarPedido(campos, { referencia = novaReferencia(), arma
           service_id: EMAILJS.servico,
           template_id: EMAILJS.modeloLoja,
           user_id: EMAILJS.chave,
-          template_params: { ...Object.fromEntries(Object.entries(dados).map(([k, v]) => [k, v || (k === "detalhes" ? "" : "Não indicado")])), referencia },
+          template_params: { ...Object.fromEntries(Object.entries(dados).map(([k, v]) => [k, v || (k === "detalhes" ? "" : "—")])), referencia },
         }),
       });
       if (!res.ok) throw new Error(`EmailJS respondeu ${res.status}`);
