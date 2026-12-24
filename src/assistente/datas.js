@@ -16,6 +16,11 @@ const somarDias = (data, n) => new Date(Date.parse(`${data}T12:00:00Z`) + n * 86
 export const dataEspecial = (data) => DATAS_ESPECIAIS.find((d) => d.ativo && d.data === data);
 export const eFeriado = (data) => FERIADOS.includes(data.slice(5));
 
+/** "normal" | "manha" | "fechada". Uma data especial ganha ao feriado; as
+    vésperas de Natal e de Ano Novo sem data especial são só de manhã. */
+export const lojaNoDia = (data) =>
+  dataEspecial(data)?.loja || (!eFeriado(data) ? "normal" : ["12-24", "12-31"].includes(data.slice(5)) ? "manha" : "fechada");
+
 /** Fechos e horários reduzidos entre hoje e daqui a `dias`. */
 export const avisosProximos = (agora, dias = 7) => {
   const hoje = horaDeLisboa(agora).data;

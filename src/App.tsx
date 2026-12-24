@@ -14,6 +14,7 @@ import OrcamentoPage from "./pedidos/OrcamentoPage";
 import { Armadilha, ErroCampo, ErroEnvio, PartilharLista, PedirOrcamento, Referencia, usePedido } from "./pedidos/Pedido";
 import PaginaLocal from "./paginas/PaginaLocal";
 import { PAGINAS_LOCAIS } from "./paginas/paginasLocais";
+import { diaIndisponivel, horasDoDia } from "./marcacoes";
 import { SITE_URL, removeJsonLd, setJsonLd } from "./seo";
 import { SERVICO, TIPOS, dadosDoModelo, emailValido, linhas, telefoneValido, whatsAppLoja } from "./pedidos/enviarPedido";
 import './global.css';
@@ -161,7 +162,8 @@ function CountUp({ end, duration = 1500, className, style }) {
 
 /* ── SHOPIFY (só o cliente Storefront, para o checkout) ────────────────
    O carrinho é 100% nosso (CartDrawer). Ao "Finalizar Compra" criamos um
-   checkout na Shopify com os artigos e reencaminhamos para o webUrl. */
+   checkout na Shopify com os artigos e reencaminhamos para o webUrl.
+   Só se carrega nesse momento: antes disso não há cookies da Shopify. */
 const SHOPIFY_DOMAIN = 'dqih6f-80.myshopify.com';
 const SHOPIFY_TOKEN = 'a9c7a2f027b84643f7ede12707d4e285';
 let _shopifyReady = null;
@@ -407,14 +409,14 @@ const PRODUCTS = {
       description:
         "A elegância no seu estado mais puro. O modelo Noir Signature da coleção MindTheLook by Vera Velosa é a escolha definitiva para quem procura um visual sofisticado e intelectual. Com armação em acetato preto brilhante e linhas retangulares sólidas, destaca-se pela sua presença marcante e conforto superior graças às dobradiças flexíveis OBE flexUno. Perfeito para equilibrar rostos redondos ou ovais, especialmente quando combinado com cores quentes.",
       image:
-        "https://i.postimg.cc/Z0kfQyS1/P1023073.jpg",
+        "/fotos/produtos/Z0kfQyS1.webp",
        // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/pyN0SnHf/P1023074.jpg",
-        "https://i.postimg.cc/mhxdnFs7/P1023075.jpg",
-        "https://i.postimg.cc/5jcPrFVw/P1023076.jpg",
-        "https://i.postimg.cc/9z3xkqh9/P1023077.jpg",
-        "https://i.postimg.cc/qvVYbWBv/P1023078.jpg"
+        "/fotos/produtos/pyN0SnHf.webp",
+        "/fotos/produtos/mhxdnFs7.webp",
+        "/fotos/produtos/5jcPrFVw.webp",
+        "/fotos/produtos/9z3xkqh9.webp",
+        "/fotos/produtos/qvVYbWBv.webp"
       ],
     },
    {
@@ -430,12 +432,12 @@ const PRODUCTS = {
               faceShape: ["round", "oval"],
               budget: "mid",
               description: "Onde a audácia encontra o equilíbrio. Frente em acetato vermelho translúcido oversized e hastes em azul profundo. Design MindTheLook by Vera Velosa, ideal para criar ângulos e definição no rosto.",
-              image: "https://dqih6f-80.myshopify.com/cdn/shop/files/P1023047.jpg?v=1777653438&width=832",
+              image: "/fotos/produtos/P1023047.webp",
      
      // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/TY2RPLMN/P1023050.jpg",
-        "https://i.postimg.cc/rmCkVcfB/P1023047.jpg"
+        "/fotos/produtos/TY2RPLMN.webp",
+        "/fotos/produtos/rmCkVcfB.webp"
       ],
      },
     {
@@ -451,13 +453,13 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid",
       description: "Sofisticação arrojada em acetato translúcido lavanda com hastes em amarelo âmbar. Formato quadrado oversized retro e elegante, perfeito para equilibrar rostos redondos ou ovais. Design exclusivo by Vera Velosa (Made in Italy).",
-      image: "https://i.postimg.cc/R0kDjfdD/P1023065.jpg",
+      image: "/fotos/produtos/R0kDjfdD.webp",
       
       // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/CxBpZbvQ/P1023066.jpg",
-        "https://i.postimg.cc/kg03WDZz/P1023071.jpg",
-        "https://i.postimg.cc/JzfVjtvs/P1023072.jpg"
+        "/fotos/produtos/CxBpZbvQ.webp",
+        "/fotos/produtos/kg03WDZz.webp",
+        "/fotos/produtos/JzfVjtvs.webp"
          ],
      },
     {
@@ -475,14 +477,14 @@ const PRODUCTS = {
       budget: "mid", 
       description:
         "Uma fusão perfeita de leveza e luxo. O modelo Crystal Aura destaca-se pela sua armação frontal translúcida que ilumina o rosto, complementada por hastes metálicas douradas com um acabamento texturado exclusivo. Este design cat-eye suave é ideal para elevar o estilo de rostos redondos ou ovais. Para um look radiante, combine-os com uma paleta de cores quentes que realce o brilho sofisticado do dourado.",
-      image:"https://i.postimg.cc/nhXWLZdR/P1023080.jpg",
+      image:"/fotos/produtos/nhXWLZdR.webp",
 
        // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/y8DGNBff/P1023081.jpg",
-        "https://i.postimg.cc/138dzPW7/P1023082.jpg",
-        "https://i.postimg.cc/RZWY09P1/P1023084.jpg",
-        "https://i.postimg.cc/sDD8t576/P1023085.jpg"
+        "/fotos/produtos/y8DGNBff.webp",
+        "/fotos/produtos/138dzPW7.webp",
+        "/fotos/produtos/RZWY09P1.webp",
+        "/fotos/produtos/sDD8t576.webp"
          ],     
     },
    {
@@ -500,14 +502,14 @@ const PRODUCTS = {
   budget: "mid",
   description: 
     "Uma fusão audaz da coleção MindTheLook. O modelo Sky Apricot Fusion combina a transparência do azul frontal com o calor das hastes em tom pêssego. Desenhado para favorecer rostos redondos e ovais, este par brilha intensamente quando acompanhado por uma paleta de cores quentes e solares.",
-  image: "https://i.postimg.cc/bJmMJJj3/P1023086.jpg", 
+  image: "/fotos/produtos/bJmMJJj3.webp", 
 
       // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/ZRwgRRhw/P1023087.jpg",
-        "https://i.postimg.cc/Kz0Vzzyf/P1023088.jpg",
-        "https://i.postimg.cc/1tvTttZH/P1023089.jpg",
-        "https://i.postimg.cc/13FLHspX/P1023090.jpg"
+        "/fotos/produtos/ZRwgRRhw.webp",
+        "/fotos/produtos/Kz0Vzzyf.webp",
+        "/fotos/produtos/1tvTttZH.webp",
+        "/fotos/produtos/13FLHspX.webp"
          ],     
     },
     {
@@ -524,14 +526,14 @@ const PRODUCTS = {
   faceShape: ["round", "oval"],
   budget: "mid",
   description: "O epítome do luxo clássico. O Aureum Navigator combina uma estrutura metálica dourada ultra-fina com detalhes gravados nas hastes e o selo de qualidade Made in Italy. Desenhado para conferir estrutura a rostos redondos e ovais, brilha intensamente quando coordenado com paletas de cores quentes e terrosas.",
-  image: "https://i.postimg.cc/vBzjTwjZ/P1023115.jpg",
+  image: "/fotos/produtos/vBzjTwjZ.webp",
 
        // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/26wJyNJz/P1023116.jpg",
-        "https://i.postimg.cc/0Qf3j13P/P1023117.jpg",
-        "https://i.postimg.cc/Ssr5Rb5m/P1023118.jpg",
-        "https://i.postimg.cc/Yqy5QkS2/P1023119.jpg"
+        "/fotos/produtos/26wJyNJz.webp",
+        "/fotos/produtos/0Qf3j13P.webp",
+        "/fotos/produtos/Ssr5Rb5m.webp",
+        "/fotos/produtos/Yqy5QkS2.webp"
          ],     
 },
     {
@@ -548,14 +550,14 @@ const PRODUCTS = {
   faceShape: ["round", "oval"],
   budget: "mid",
   description: "Pura autoridade de estilo. O modelo Midnight Edge destaca-se pela sua armação robusta em acetato preto e detalhes prateados icónicos. Ideal para estruturar rostos redondos ou ovais, este par da coleção MindTheLook é o complemento perfeito para um guarda-roupa de tons quentes e sofisticados.",
-  image: "https://i.postimg.cc/Sx11wG99/P1023120.jpg",
+  image: "/fotos/produtos/Sx11wG99.webp",
 
       // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/htZZH0md/P1023121.jpg",
-        "https://i.postimg.cc/rwZZv94W/P1023122.jpg",
-        "https://i.postimg.cc/9QggvB9Z/P1023123.jpg",
-        "https://i.postimg.cc/NMHn8rLZ/P1023124.jpg"
+        "/fotos/produtos/htZZH0md.webp",
+        "/fotos/produtos/rwZZv94W.webp",
+        "/fotos/produtos/9QggvB9Z.webp",
+        "/fotos/produtos/NMHn8rLZ.webp"
          ],     
 },
     {
@@ -572,14 +574,14 @@ const PRODUCTS = {
   faceShape: ["round", "oval"],
   budget: "mid",
   description: "Sofisticação moderna com um toque clássico. O modelo Ivory Skyline combina a leveza do tom marfim com a sobriedade do azul marinho. Ideal para estruturar rostos redondos e ovais, esta peça da coleção MindTheLook destaca-se especialmente quando acompanhada por paletas de cores quentes e acessórios dourados.",
-  image: "https://i.postimg.cc/t4yJ6hvW/P1023210.jpg",
+  image: "/fotos/produtos/t4yJ6hvW.webp",
 
       // NOVA LINHA PARA AS FOTOS EXTRA!
       gallery: [
-        "https://i.postimg.cc/Vk1vtjZB/P1023211.jpg",
-        "https://i.postimg.cc/CxY58jr4/P1023212.jpg",
-        "https://i.postimg.cc/4xZycz26/P1023213.jpg",
-        "https://i.postimg.cc/sfq3Ypx5/P1023214.jpg"
+        "/fotos/produtos/Vk1vtjZB.webp",
+        "/fotos/produtos/CxY58jr4.webp",
+        "/fotos/produtos/4xZycz26.webp",
+        "/fotos/produtos/sfq3Ypx5.webp"
          ],      
 },
     ],   // <--- AQUI FECHAS A LISTA "men"
@@ -600,12 +602,12 @@ const PRODUCTS = {
   faceShape: ["round", "oval"],
   budget: "mid",
   description: "Onde a sobriedade encontra a expressão artística. O modelo Navy Palette combina uma frente clássica em azul profundo com hastes padronizadas em estilo mosaico. Desenhado para favorecer rostos redondos e ovais, este par da coleção MindTheLook ganha vida quando coordenado com paletas de cores quentes e acessórios vibrantes.",
-  image: "https://i.postimg.cc/GtWrsd5R/P1023464-(1).jpg",
+  image: "/fotos/produtos/GtWrsd5R.webp",
   gallery: [
-    "https://i.postimg.cc/Y0GM9hbS/P1023465.jpg",
-    "https://i.postimg.cc/wMygv70T/P1023466.jpg",
-    "https://i.postimg.cc/XqG4JpQj/P1023467.jpg",
-    "https://i.postimg.cc/7hGw6fmZ/P1023468.jpg"
+    "/fotos/produtos/Y0GM9hbS.webp",
+    "/fotos/produtos/wMygv70T.webp",
+    "/fotos/produtos/XqG4JpQj.webp",
+    "/fotos/produtos/7hGw6fmZ.webp"
   ],
 },
     {
@@ -622,11 +624,11 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid",
       description: "Um clássico reinventado com ousadia. O Havana Bold destaca-se pela sua armação robusta em acetato padrão tartaruga e rebites prateados retro. Perfeito para estruturar rostos redondos ou ovais, este modelo versátil é um verdadeiro camaleão que se adapta a qualquer guarda-roupa, seja em tons terrosos ou cores vibrantes.",
-      image: "https://i.postimg.cc/15bc425m/P1023417-(1).jpg", // Substituir pelos teus links se já os tiveres gerado no postimg
+      image: "/fotos/produtos/15bc425m.webp", // Substituir pelos teus links se já os tiveres gerado no postimg
       gallery: [
-        "https://i.postimg.cc/4NjbnqN3/P1023419.jpg",
-        "https://i.postimg.cc/RV2QqyVv/P1023420.jpg",
-        "https://i.postimg.cc/zX4S36XD/P1023421-(1).jpg"
+        "/fotos/produtos/4NjbnqN3.webp",
+        "/fotos/produtos/RV2QqyVv.webp",
+        "/fotos/produtos/zX4S36XD.webp"
       ],
     },
     /*
@@ -644,11 +646,11 @@ const PRODUCTS = {
       faceShape: ["square", "oval"],
       budget: "mid",
       description: "O charme intemporal do design vintage. O modelo Retro Circle Havana destaca-se pela sua armação redonda em padrão tartaruga e a clássica ponte em fechadura. Ideal para suavizar rostos quadrados ou retangulares, esta peça de forte personalidade é o complemento perfeito para coordenados em tons terrosos e quentes.",
-      image: "https://i.postimg.cc/cH6c5nsQ/P1023397.jpg", // Lembra-te de trocar pelos teus links reais
+      image: "/fotos/produtos/cH6c5nsQ.webp", // Lembra-te de trocar pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/gJrKBZYq/P1023398.jpg",
-        "https://i.postimg.cc/HxjtPypw/P1023399.jpg",
-        "https://i.postimg.cc/k4DyhbnN/P1023401.jpg"
+        "/fotos/produtos/gJrKBZYq.webp",
+        "/fotos/produtos/HxjtPypw.webp",
+        "/fotos/produtos/k4DyhbnN.webp"
       ],
     },
     */
@@ -666,12 +668,12 @@ const PRODUCTS = {
       faceShape: ["square", "oval"],
       budget: "mid",
       description: "A essência do estilo intelectual chic. O modelo Pantos Havana recupera o clássico formato arredondado, enriquecido por um padrão tartaruga profundo e distintos rebites prateados quadrados. Com dobradiças flexíveis para conforto extremo, este modelo é perfeito para suavizar rostos quadrados e combina brilhantemente com tons neutros, camel ou verde esmeralda.",
-      image: "https://i.postimg.cc/c4WnvnVV/P1023391.jpg", // Substituir pelos teus links reais
+      image: "/fotos/produtos/c4WnvnVV.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/fTs9V96r/P1023392.jpg",
-        "https://i.postimg.cc/dtFyhyzH/P1023393.jpg",
-        "https://i.postimg.cc/kXCb2bkj/P1023394.jpg",
-        "https://i.postimg.cc/yYKZDZwp/P1023395.jpg"
+        "/fotos/produtos/fTs9V96r.webp",
+        "/fotos/produtos/dtFyhyzH.webp",
+        "/fotos/produtos/kXCb2bkj.webp",
+        "/fotos/produtos/yYKZDZwp.webp"
       ],
     },
     {
@@ -688,12 +690,12 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid",
       description: "Minimalismo com atitude arquitetónica. O modelo Hexa Noir apresenta uma estrutura metálica negra ultrafina com um formato geométrico moderno. Incrivelmente leve e com plaquetas ajustáveis, é a peça ideal para adicionar ângulos e definição a rostos redondos e ovais. Uma aposta segura para looks urbanos e sofisticados.",
-      image: "https://i.postimg.cc/nztH3vKd/P1023385.jpg", // Substituir pelo teu link real
+      image: "/fotos/produtos/nztH3vKd.webp", // Substituir pelo teu link real
       gallery: [
-        "https://i.postimg.cc/8c4PJj6R/P1023386.jpg",
-        "https://i.postimg.cc/vThHgcVL/P1023387.jpg",
-        "https://i.postimg.cc/6qc52yvV/P1023388.jpg",
-        "https://i.postimg.cc/RhdV6NHL/P1023389.jpg"
+        "/fotos/produtos/8c4PJj6R.webp",
+        "/fotos/produtos/vThHgcVL.webp",
+        "/fotos/produtos/6qc52yvV.webp",
+        "/fotos/produtos/RhdV6NHL.webp"
       ],
     },
     {
@@ -710,12 +712,12 @@ const PRODUCTS = {
       faceShape: ["square", "oval"],
       budget: "mid",
       description: "Uma verdadeira peça de joalharia para o olhar. O modelo Onyx Halo combina a leveza do metal dourado com um elegante contorno negro nas lentes e um detalhe geométrico sofisticado nas hastes. Ideal para suavizar rostos quadrados e perfeito para elevar qualquer look, harmonizando de forma divinal com acessórios dourados.",
-      image: "https://i.postimg.cc/0231tYPn/P1023379.jpg", // Substituir pelos teus links reais
+      image: "/fotos/produtos/0231tYPn.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/65SxHrtv/P1023380.jpg",
-        "https://i.postimg.cc/bNMf6xpS/P1023381.jpg",
-        "https://i.postimg.cc/fTFQHcD0/P1023382.jpg",
-        "https://i.postimg.cc/J4gCTNMJ/P1023383.jpg"
+        "/fotos/produtos/65SxHrtv.webp",
+        "/fotos/produtos/bNMf6xpS.webp",
+        "/fotos/produtos/fTFQHcD0.webp",
+        "/fotos/produtos/J4gCTNMJ.webp"
       ],
     },
     {
@@ -732,11 +734,11 @@ const PRODUCTS = {
       faceShape: ["square", "oval"],
       budget: "mid",
       description: "Um ícone que transcende tendências. O Noir Heritage em acetato preto brilhante recupera o formato vintage arredondado com a icónica ponte em fechadura e rebites prateados autênticos. Ideal para suavizar rostos quadrados ou retangulares, é a peça mais versátil da coleção, combinando na perfeição com qualquer paleta de cores ou estilo pessoal.",
-      image: "https://i.postimg.cc/K8wLvHFz/P1023316.jpg", // Lembra-te de trocar pelos links reais do postimg
+      image: "/fotos/produtos/K8wLvHFz.webp", // Lembra-te de trocar pelos links reais do postimg
       gallery: [
-        "https://i.postimg.cc/HkR5shHk/P1023317.jpg",
-        "https://i.postimg.cc/0yFm2Bx2/P1023318.jpg",
-        "https://i.postimg.cc/GmVYh5rp/P1023320.jpg"
+        "/fotos/produtos/HkR5shHk.webp",
+        "/fotos/produtos/0yFm2Bx2.webp",
+        "/fotos/produtos/GmVYh5rp.webp"
       ],
     },
     {
@@ -753,12 +755,12 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid",
       description: "O clássico preto com uma surpresa de perfil. O modelo Noir Magenta apresenta uma frente sólida e elegante em acetato negro, complementada por hastes com um vibrante bloco de cor em magenta e bege. Ideal para estruturar rostos redondos ou ovais, é a escolha perfeita para quem gosta de detalhes únicos e cheios de atitude.",
-      image: "https://i.postimg.cc/NMpjLKTV/P1023221.jpg", // Lembra-te de trocar pelos links reais
+      image: "/fotos/produtos/NMpjLKTV.webp", // Lembra-te de trocar pelos links reais
       gallery: [
-        "https://i.postimg.cc/262S31vG/P1023222.jpg",
-        "https://i.postimg.cc/50n2jXvm/P1023223.jpg",
-        "https://i.postimg.cc/G2qm94YQ/P1023224.jpg",
-        "https://i.postimg.cc/vB3ZD49t/P1023225.jpg"
+        "/fotos/produtos/262S31vG.webp",
+        "/fotos/produtos/50n2jXvm.webp",
+        "/fotos/produtos/G2qm94YQ.webp",
+        "/fotos/produtos/vB3ZD49t.webp"
       ],
     },
     {
@@ -775,12 +777,12 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid",
       description: "Uma afirmação de estilo e criatividade. O modelo Ocean Mosaic cativa com a sua frente num padrão vibrante de tons azuis e violetas, em perfeito equilíbrio com as hastes num azul profundo sólido. O formato borboleta suave levanta o olhar, sendo ideal para favorecer rostos redondos ou ovais. Uma peça de destaque para quem adora originalidade.",
-      image: "https://i.postimg.cc/Kvgmhqqy/P1023226.jpg", // Substituir pelos teus links reais
+      image: "/fotos/produtos/Kvgmhqqy.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/YqmtBnXZ/P1023227.jpg",
-        "https://i.postimg.cc/8PrTgKyx/P1023228.jpg",
-        "https://i.postimg.cc/J4BRC6Td/P1023229.jpg",
-        "https://i.postimg.cc/ZKyJz7fg/P1023230.jpg"
+        "/fotos/produtos/YqmtBnXZ.webp",
+        "/fotos/produtos/8PrTgKyx.webp",
+        "/fotos/produtos/J4BRC6Td.webp",
+        "/fotos/produtos/ZKyJz7fg.webp"
       ],
 },
     {
@@ -797,12 +799,12 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid",
       description: "A reinvenção do clássico com energia moderna. O modelo Havana Color Block funde a elegância do acetato tartaruga escuro com um detalhe surpreendente nas hastes em blocos de cor vermelho e azul. Ideal para dar estrutura a rostos redondos e ovais, é a escolha perfeita para quem procura um look que transita na perfeição do escritório para o fim de semana.",
-      image: "https://i.postimg.cc/CLYp9hqF/P1023233.jpg", // Lembra-te de trocar pelos links reais!
+      image: "/fotos/produtos/CLYp9hqF.webp", // Lembra-te de trocar pelos links reais!
       gallery: [
-        "https://i.postimg.cc/DyF3RvXh/P1023234.jpg",
-        "https://i.postimg.cc/7YDrjH2y/P1023235.jpg",
-        "https://i.postimg.cc/7YDrjH2r/P1023236.jpg",
-        "https://i.postimg.cc/zX5Y4zg5/P1023237.jpg"
+        "/fotos/produtos/DyF3RvXh.webp",
+        "/fotos/produtos/7YDrjH2y.webp",
+        "/fotos/produtos/7YDrjH2r.webp",
+        "/fotos/produtos/zX5Y4zg5.webp"
       ],
 },
     {
@@ -819,12 +821,12 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "mid",
       description: "Puro glamour e feminilidade. O modelo Feline Noir destaca-se pelo seu formato olho de gato vincado em acetato preto espesso. Famoso por criar um efeito de 'lifting' no olhar, é a escolha perfeita para destacar as maçãs do rosto em rostos redondos, ovais ou coração. Uma armação de poder para mulheres com atitude.",
-      image: "https://i.postimg.cc/m2dpVB3K/P1023276.jpg", // Substituir pelos teus links
+      image: "/fotos/produtos/m2dpVB3K.webp", // Substituir pelos teus links
       gallery: [
-        "https://i.postimg.cc/Kv9pQx7H/P1023277.jpg",
-        "https://i.postimg.cc/15W7Ms0W/P1023278.jpg",
-        "https://i.postimg.cc/X721x4K1/P1023280.jpg",
-        "https://i.postimg.cc/X721x4KQ/P1023281.jpg"
+        "/fotos/produtos/Kv9pQx7H.webp",
+        "/fotos/produtos/15W7Ms0W.webp",
+        "/fotos/produtos/X721x4K1.webp",
+        "/fotos/produtos/X721x4KQ.webp"
       ],
 }, 
     {
@@ -842,11 +844,11 @@ const PRODUCTS = {
       faceShape: ["square", "oval"],
       budget: "mid",
       description: "A fusão perfeita entre tradição e originalidade. O modelo Havana Dynamic apresenta uma frente clássica em tartaruga escuro, contrastando com hastes desportivas com blocos de cor em vermelho e azul. O seu formato arredondado é ideal para suavizar rostos quadrados ou retangulares. Uma aposta cheia de atitude para os seus looks casuais.",
-      image: "https://i.postimg.cc/d0x9NMRs/1.jpg", // Substituir pelo link real
+      image: "/fotos/produtos/d0x9NMRs.webp", // Substituir pelo link real
       gallery: [
-        "https://i.postimg.cc/T1TD2CfD/1-1.png",
-        "https://i.postimg.cc/FzGJY3HD/1-2.png",
-        "https://i.postimg.cc/sxKZM7gK/1-3.png"
+        "/fotos/produtos/T1TD2CfD.webp",
+        "/fotos/produtos/FzGJY3HD.webp",
+        "/fotos/produtos/sxKZM7gK.webp"
       ],
 },
     {
@@ -864,10 +866,10 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "mid",
       description: "Glamour intemporal para o seu rosto. O modelo Iconic Shadow destaca-se pelo seu formato cat-eye arrojado em acetato preto de alta densidade e lentes em degradé. Um acessório indispensável que levanta o olhar e confere uma atitude poderosa. Ideal para rostos redondos, ovais ou coração.",
-      image: "https://i.postimg.cc/FFWJjbxx/2.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/FFWJjbxx.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/Bb6LrtJT/2-1.png",
-        "https://i.postimg.cc/qq5h40Rg/2-2.png"
+        "/fotos/produtos/Bb6LrtJT.webp",
+        "/fotos/produtos/qq5h40Rg.webp"
       ],
 },
         {
@@ -885,13 +887,13 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid",
       description: "A vanguarda da ótica ao seu dispor. O modelo Ultem Hexa é fabricado em material de tecnologia aeroespacial, garantindo uma leveza incomparável e flexibilidade extrema. O seu formato hexagonal moderno cria ângulos que definem rostos arredondados, enquanto a sua construção robusta oferece durabilidade superior. Uma escolha inteligente para quem não abdica de conforto e estilo.",
-      image: "https://i.postimg.cc/YSz5vzFK/3.png", // Substituir pelo teu link real
+      image: "/fotos/produtos/YSz5vzFK.webp", // Substituir pelo teu link real
       gallery: [
-        "https://i.postimg.cc/7L4vPWf5/3-1.png",
-        "https://i.postimg.cc/257s17Zx/3-2.png",
-        "https://i.postimg.cc/MGmCnmBW/3-3.png",
-        "https://i.postimg.cc/3RrPm0XV/3-4.png",
-        "https://i.postimg.cc/FKVMYVL8/3-5.png"
+        "/fotos/produtos/7L4vPWf5.webp",
+        "/fotos/produtos/257s17Zx.webp",
+        "/fotos/produtos/MGmCnmBW.webp",
+        "/fotos/produtos/3RrPm0XV.webp",
+        "/fotos/produtos/FKVMYVL8.webp"
       ],
 },
         {
@@ -909,12 +911,12 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "mid",
       description: "Glamour intemporal com um toque retro. O modelo Vintage Cat-Havana combina o icónico formato olho de gato com um padrão tartaruga rico e sofisticado. Desenhado para levantar o olhar e definir rostos redondos ou ovais, é uma peça de autor que alia conforto a uma presença inconfundível. Fabricado com a excelência do design italiano.",
-      image: "https://i.postimg.cc/gjfWdcCQ/4.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/gjfWdcCQ.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/QCR3sN2q/4-1.png",
-        "https://i.postimg.cc/KcVFtQ12/4-2.png",
-        "https://i.postimg.cc/8k3DLw7G/4-3.png",
-        "https://i.postimg.cc/8k3DLw7D/4-4.png"
+        "/fotos/produtos/QCR3sN2q.webp",
+        "/fotos/produtos/KcVFtQ12.webp",
+        "/fotos/produtos/8k3DLw7G.webp",
+        "/fotos/produtos/8k3DLw7D.webp"
       ],
 },
        /* {
@@ -932,11 +934,11 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "high",
       description: "Uma verdadeira peça de 'statement' para o seu olhar. O modelo Teal Horizon deslumbra com o seu formato cat-eye estruturado e um design bicolor único: topo em azul petróleo vibrante e base em padrão mosaico escuro. Criado para levantar a expressão facial, é o acessório ideal para transformar instantaneamente qualquer look num visual de alta moda.",
-      image: "https://i.postimg.cc/fLVdgBD0/5.png", // Substituir pelo link real gerado
+      image: "/fotos/produtos/fLVdgBD0.webp", // Substituir pelo link real gerado
       gallery: [
-        "https://i.postimg.cc/mDP968Bg/5-1.png",
-        "https://i.postimg.cc/JnsXdPMD/5-2.png",
-        "https://i.postimg.cc/638Z1Ytv/5-3.png"
+        "/fotos/produtos/mDP968Bg.webp",
+        "/fotos/produtos/JnsXdPMD.webp",
+        "/fotos/produtos/638Z1Ytv.webp"
       ],
 },*/
    {
@@ -954,11 +956,11 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "high",
       description: "Praticidade aliada ao glamour absoluto. O Cosmic Noir é um modelo 2-em-1: uma elegante armação cat-eye em preto sólido que se transforma instantaneamente nuns óculos de sol arrojados graças ao seu clip-on magnético com padrão de flocos brilhantes. O formato perfeito para criar um efeito 'lifting' no rosto, garantindo que está sempre pronta para qualquer ambiente.",
-      image: "https://i.postimg.cc/65sxCkhx/6.png", // Substituir pelo link real
+      image: "/fotos/produtos/65sxCkhx.webp", // Substituir pelo link real
       gallery: [
-        "https://i.postimg.cc/bNXf1793/6-2.png",
-        "https://i.postimg.cc/7Yg89KKR/6-1.png",
-        "https://i.postimg.cc/dtMcGbjN/6-3.png"
+        "/fotos/produtos/bNXf1793.webp",
+        "/fotos/produtos/7Yg89KKR.webp",
+        "/fotos/produtos/dtMcGbjN.webp"
       ],
 },
     /* {
@@ -976,10 +978,10 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "high",
       description: "A inteligência do design em formato de óculos. Fabricado em ULTEM ultra-leve e flexível, o modelo Ultem Havana apresenta um formato quadrado oversize em padrão tartaruga. Graças ao seu clipe magnético integrado, transforma-se instantaneamente nuns sofisticados óculos de sol. Ideal para rostos redondos e ovais, é o derradeiro acessório para quem valoriza conforto e praticidade no dia a dia.",
-      image: "https://i.postimg.cc/Yqyn1YHP/7.png", // Substituir pelo link real gerado
+      image: "/fotos/produtos/Yqyn1YHP.webp", // Substituir pelo link real gerado
       gallery: [
-        "https://i.postimg.cc/8PnKhMS3/7-2.png",
-        "https://i.postimg.cc/RVbscKBk/7-1.png"
+        "/fotos/produtos/8PnKhMS3.webp",
+        "/fotos/produtos/RVbscKBk.webp"
       ],
 },*/
     {
@@ -997,9 +999,9 @@ const PRODUCTS = {
       faceShape: ["square", "oval"],
       budget: "mid",
       description: "O clássico desenhado para o conforto absoluto. O Pantos Flex Dark Havana combina o icónico formato arredondado com dobradiças OBE flexUno de alta flexibilidade, garantindo um ajuste perfeito sem pressão. Com o seu tom tartaruga profundo e detalhes prateados retro, é a escolha ideal para suavizar rostos quadrados e elevar o seu estilo diário com um toque intelectual.",
-      image: "https://i.postimg.cc/nL592Vzr/8-2.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/nL592Vzr.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/MGXj1fWn/8.png"
+        "/fotos/produtos/MGXj1fWn.webp"
       ],
 },
     {
@@ -1017,9 +1019,9 @@ const PRODUCTS = {
       faceShape: ["square", "oval"],
       budget: "mid",
       description: "O clássico preto com um twist feminino. O modelo Urban Magenta apresenta uma frente suave em acetato negro, perfeitamente complementada por hastes com um detalhe em bloco de cor bege e magenta. Ideal para suavizar rostos quadrados ou retangulares, é a escolha certa para quem procura versatilidade diária com um toque de originalidade.",
-      image: "https://i.postimg.cc/fLnmZTND/9.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/fLnmZTND.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/7680DYkD/9-1.png"
+        "/fotos/produtos/7680DYkD.webp"
       ],
 },
     {
@@ -1037,11 +1039,11 @@ const PRODUCTS = {
       faceShape: ["square", "heart", "oval"],
       budget: "high",
       description: "O formato mais icónico do mundo com funcionalidade em dobro. O Aero Gunmetal apresenta o clássico design aviador de ponte dupla numa leve estrutura metálica cinza escuro. O seu prático clip-on magnético converte-o instantaneamente nuns óculos de sol cheios de atitude. Ideal para suavizar rostos quadrados e indispensável para quem valoriza um estilo intemporal e prático.",
-      image: "https://i.postimg.cc/KzjSGFrq/10.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/KzjSGFrq.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/fLynzZjG/10-2.png",
-        "https://i.postimg.cc/ZRntbZFX/10-1.png",
-        "https://i.postimg.cc/k4G3J9Fj/10-3.png"
+        "/fotos/produtos/fLynzZjG.webp",
+        "/fotos/produtos/ZRntbZFX.webp",
+        "/fotos/produtos/k4G3J9Fj.webp"
       ],
 },
     {
@@ -1059,11 +1061,11 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "high",
       description: "A evolução do design clássico com a máxima versatilidade. O Navigator Silver apresenta uma estrutura metálica prateada com ponte dupla e linhas retangulares. Equipado com um prático clip-on magnético, passa de óculos de vista a óculos de sol num instante. A armação perfeita para adicionar estrutura a rostos redondos e ovais com muito estilo.",
-      image: "https://i.postimg.cc/CLFtSwh7/11.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/CLFtSwh7.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/yYV5s710/11-2.png",
-        "https://i.postimg.cc/RVM84vSQ/11-1.png",
-        "https://i.postimg.cc/QxXPhj8J/11-3.png"
+        "/fotos/produtos/yYV5s710.webp",
+        "/fotos/produtos/RVM84vSQ.webp",
+        "/fotos/produtos/QxXPhj8J.webp"
       ],
 },
     {
@@ -1081,11 +1083,11 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "high",
       description: "Alta proteção e design escultural. Os óculos de sol Havana Sculpt destacam-se pelas suas lentes polarizadas premium, que eliminam o brilho e garantem uma visão nítida. A armação oversize em tartaruga escuro possui hastes espessas e geometricamente facetadas para uma presença inesquecível. O acessório definitivo para conduzir com estilo ou brilhar nos dias mais solarengos.",
-      image: "https://i.postimg.cc/vTR4fPmh/13.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/vTR4fPmh.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/hjQJJFK6/13-3.png",
-        "https://i.postimg.cc/xCNkkr9B/13-1.png",
-        "https://i.postimg.cc/Y0cvYXSX/13-2.png"
+        "/fotos/produtos/hjQJJFK6.webp",
+        "/fotos/produtos/xCNkkr9B.webp",
+        "/fotos/produtos/Y0cvYXSX.webp"
       ],
 },
     {
@@ -1103,9 +1105,9 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "mid",
       description: "O clássico indispensável com um toque de luxo. O modelo Noir Prestige apresenta uma armação em acetato preto brilhante, elevada por um elegante traço dourado nas hastes. Com um formato retangular suave e incrivelmente versátil, é o acessório perfeito para estruturar o rosto e garantir um estilo sofisticado e intemporal em qualquer ocasião.",
-      image: "https://i.postimg.cc/s2RHHzND/14.png", // Substituir pelos teus links reais
+      image: "/fotos/produtos/s2RHHzND.webp", // Substituir pelos teus links reais
       gallery: [
-        "https://i.postimg.cc/fbhqqsrV/14-1.png"
+        "/fotos/produtos/fbhqqsrV.webp"
       ],
 },
 {
@@ -1123,9 +1125,9 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid-high",
       description: "Redefina o seu estilo com o Midnight Edge, uma peça que funde a força do acetato de alta densidade com um design urbano inconfundível. Mais do que um acessório de visão, estes óculos são uma autêntica moldura de personalidade para o seu rosto.\n\n✨ Design de Impacto: Armação frontal robusta em preto brilhante, com um perfil flat-top geométrico, acentuada por detalhes metálicos em forma de seta.\n\n☁️ Conforto & Ergonometria: Desenhados para o ritmo da cidade, com hastes estudadas para um ajuste perfeito e conforto supremo.\n\n📐 Visagismo & Contraste: A silhueta retangular é a aliada perfeita para criar definição em rostos redondos ou ovais.\n\n🔥 Dica de Estilo: Combine o preto profundo com tons quentes (terracota, bordeaux ou castanho caramelo) para um visual magnético.",
-      image: "https://i.postimg.cc/tTn59mfv/15.png", 
+      image: "/fotos/produtos/tTn59mfv.webp", 
       gallery: [
-        "https://i.postimg.cc/hjQrK3wy/15-1.png" 
+        "/fotos/produtos/hjQrK3wy.webp" 
       ],
 },
     {
@@ -1143,10 +1145,10 @@ const PRODUCTS = {
       faceShape: ["round", "oval"],
       budget: "mid-high",
       description: "O clássico reinventado. O modelo Havana Azure equilibra a intemporalidade do padrão tartaruga com a ousadia contemporânea das lentes em degradé azul. Uma peça que evoca sofisticação costeira e atitude urbana, desenhada para quem aprecia detalhes que marcam a diferença.\n\n✨ Design de Impacto: A clássica armação em tom tartaruga ganha uma nova vida com lentes degradé em azul, criando um contraste visual único. Detalhes metálicos discretos nas hastes conferem o toque final de luxo.\n\n☁️ Conforto & Ergonometria: Estrutura robusta em acetato premium que garante durabilidade e um ajuste equilibrado, proporcionando conforto total para longas horas de utilização.\n\n📐 Visagismo & Estilo: O formato flat-top e retangular é a escolha ideal para adicionar estrutura e definição a rostos redondos ou ovais.\n\n🔥 Dica de Estilo: O Havana Azure brilha quando combinado com tons neutros como bege ou branco, deixando que o azul das lentes seja o ponto de cor do seu visual.",
-      image: "https://i.postimg.cc/6pScFXb3/16.png", 
+      image: "/fotos/produtos/6pScFXb3.webp", 
       gallery: [
-        "https://i.postimg.cc/P5NK6xyw/16-1.png",
-        "https://i.postimg.cc/3xW9LR1d/16-2.png"
+        "/fotos/produtos/P5NK6xyw.webp",
+        "/fotos/produtos/3xW9LR1d.webp"
       ],
 },
  /*
@@ -1165,11 +1167,11 @@ const PRODUCTS = {
       faceShape: ["round", "oval", "heart"],
       budget: "mid-high",
       description: "Onde a tradição encontra o oceano. Os óculos Tortuga Horizon foram desenhados para quem valoriza a estética clássica do padrão Havana, mas não abdica de um apontamento de cor moderno e inconfundível. As lentes em degradé azul criam um contraste magnético.\n\n✨ Design de Impacto: A armação em acetato no clássico padrão tartaruga é elevada pela modernidade das lentes azuis em degradé, criando um contraste perfeito entre o vintage e o contemporâneo.\n\n☁️ Conforto & Ergonometria: Construídos com acetato de alta qualidade, garantem uma durabilidade excecional e um ajuste anatómico que abraça o rosto para conforto total.\n\n📐 Visagismo & Estilo: Com uma silhueta equilibrada, este modelo adapta-se com facilidade a diferentes traços faciais, proporcionando harmonia e definição extra.\n\n🔥 Dica de Estilo: Combine-os com tons neutros como branco ou bege. Deixe que o azul das lentes seja o destaque do seu visual.",
-      image: "https://i.postimg.cc/v8km12jR/17.png", 
+      image: "/fotos/produtos/v8km12jR.webp", 
       gallery: [
-        "https://i.postimg.cc/gcQ0wt7T/17-2.png",
-        "https://i.postimg.cc/c12JKkzp/17-1.png",
-        "https://i.postimg.cc/44q3K20r/17-3.png"
+        "/fotos/produtos/gcQ0wt7T.webp",
+        "/fotos/produtos/c12JKkzp.webp",
+        "/fotos/produtos/44q3K20r.webp"
       ],
 },
 */
@@ -1188,11 +1190,11 @@ const PRODUCTS = {
       faceShape: ["square", "rectangular", "diamond"],
       budget: "mid-high",
       description: "A elegância encontra a inovação. O modelo Signature Curve é a definição de sofisticação intelectual. Com uma silhueta arredondada intemporal e o exclusivo padrão tartaruga, este modelo apresenta a tecnologia Plus Curve patenteada, garantindo uma ergonomia superior.\n\n✨ Design de Impacto: Uma armação de acetato com um padrão tartaruga profundo. O formato arredondado oferece um look vintage e erudito, elevando qualquer outfit.\n\n☁️ Conforto & Tecnologia: A engenharia Plus Curve garante um ajuste ideal, proporcionando leveza e estabilidade durante todo o dia.\n\n📐 Visagismo & Suavidade: O formato arredondado é o melhor aliado para rostos quadrados ou angulares, ajudando a suavizar os traços faciais.\n\n🔥 Dica de Estilo: Perfeitos para um look office-chic. Combina-os com peças estruturadas para um visual de autoridade e bom gosto.",
-      image: "https://i.postimg.cc/QtS04W2s/18.png", 
+      image: "/fotos/produtos/QtS04W2s.webp", 
       gallery: [
-        "https://i.postimg.cc/fLM8fvrn/18-2.png",
-        "https://i.postimg.cc/PxK238gs/18-1.png",
-        "https://i.postimg.cc/PxK238gH/18-3.png"
+        "/fotos/produtos/fLM8fvrn.webp",
+        "/fotos/produtos/PxK238gs.webp",
+        "/fotos/produtos/PxK238gH.webp"
       ],
 }, 
 {
@@ -1210,11 +1212,11 @@ const PRODUCTS = {
       faceShape: ["oval", "heart", "diamond"],
       budget: "mid-high",
       description: "Eleve a sua presença com o modelo Burgundy Muse, uma verdadeira declaração de estilo em tons profundos de vinho. Com uma silhueta cat-eye subtil e sofisticada, estes óculos foram desenhados para realçar a feminilidade e conferir um ar de autoridade e confiança ao seu olhar.\n\n✨ Design de Impacto: Armação num tom burgundy rico e profundo, com um formato cat-eye que equilibra elegância intemporal com traços modernos.\n\n☁️ Precisão Técnica: O acabamento Cold Mounting garante uma precisão de montagem superior, conferindo durabilidade e um acabamento impecável.\n\n📐 Efeito Lifting: O design da armação segue uma linha ascendente que ilumina o rosto, sendo o aliado perfeito para definir as maçãs do rosto e criar um efeito de lifting natural.\n\n🔥 Dica de Estilo: O acessório perfeito para transitar do escritório para um jantar especial. Combine com tons neutros para um visual de alto impacto.",
-      image: "https://i.postimg.cc/L8MLP87F/19.png", 
+      image: "/fotos/produtos/L8MLP87F.webp", 
       gallery: [
-        "https://i.postimg.cc/sgR7WgLt/19-3.png",
-        "https://i.postimg.cc/VkcntkTQ/19-1.png",
-        "https://i.postimg.cc/rwLx4wH7/19-2.png"
+        "/fotos/produtos/sgR7WgLt.webp",
+        "/fotos/produtos/VkcntkTQ.webp",
+        "/fotos/produtos/rwLx4wH7.webp"
       ],
 },    
  {
@@ -1232,11 +1234,11 @@ const PRODUCTS = {
       faceShape: ["oval", "heart", "square"],
       budget: "mid-high",
       description: "A definição de luxo minimalista. O Noir Essence é o básico essencial, elevado ao patamar da sofisticação. Com uma silhueta clássica e equilibrada, este modelo foi desenhado para quem valoriza a simplicidade poderosa.\n\n✨ Design de Impacto: Armação em acetato preto de alto brilho com um design soft-round. Minimalista na forma, mas impactante na presença.\n\n☁️ Conforto & Ergonometria: Design ergonómico que garante um ajuste natural e leve para conforto durante todo o dia.\n\n📐 Visagismo & Versatilidade: O formato redondo suave cria harmonia e equilíbrio em vários tipos de rosto, incluindo ovais e quadrados.\n\n🔥 Dica de Estilo: A peça camaleão que combina com tudo. Do formal ao casual, é a escolha certa para quem não quer falhar.",
-      image: "https://i.postimg.cc/wxmVZvSP/20.png", 
+      image: "/fotos/produtos/wxmVZvSP.webp", 
       gallery: [
-        "https://i.postimg.cc/J7kqvn92/20-2.png",
-        "https://i.postimg.cc/mZHwJD06/20-1.png",
-        "https://i.postimg.cc/sfhcqXtn/20-3.png"
+        "/fotos/produtos/J7kqvn92.webp",
+        "/fotos/produtos/mZHwJD06.webp",
+        "/fotos/produtos/sfhcqXtn.webp"
       ],
 },   
     
@@ -1268,10 +1270,10 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Um verdadeiro ícone que nunca sai de moda. Esta armação estilo aviador em metal dourado combina leveza e durabilidade, garantindo um visual polido e versátil. Perfeitos para qualquer ocasião, elevam instantaneamente desde um look mais casual até um visual sofisticado.",
-    image: "https://i.postimg.cc/TPbNczhW/1.png",
+    image: "/fotos/produtos/TPbNczhW.webp",
     gallery: [
-      "https://i.postimg.cc/0NSXCTrw/1-1.png",
-      "https://i.postimg.cc/zfh2ks3H/1-2.png"
+      "/fotos/produtos/0NSXCTrw.webp",
+      "/fotos/produtos/zfh2ks3H.webp"
     ],
   },
   {
@@ -1289,8 +1291,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "A fusão perfeita entre a performance desportiva e a estética urbana de streetwear. Com uma armação leve em cinza translúcido e lentes espelhadas vibrantes, estes óculos garantem um visual arrojado e moderno. Ideais para quem procura um conforto extremo sem abdicar de um estilo de alto impacto.",
-    image: "https://i.postimg.cc/j5rg3MJ1/2.png",
-    gallery: ["https://i.postimg.cc/mr9pSvhz/2-1.png", "https://i.postimg.cc/bvnVR7dV/2-2.png"],
+    image: "/fotos/produtos/j5rg3MJ1.webp",
+    gallery: ["/fotos/produtos/mr9pSvhz.webp", "/fotos/produtos/bvnVR7dV.webp"],
   },
   {
     id: 42,
@@ -1307,8 +1309,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Uma reinvenção moderna do clássico modelo aviador, destacando-se pelas suas linhas mais retas e angulares. A estrutura fina em metal prateado contrasta na perfeição com o tom vibrante das lentes azuis. Uma peça extremamente leve e cheia de personalidade para quem gosta de marcar a diferença nos dias de sol.",
-    image: "https://i.postimg.cc/XJ0H1sym/3.png",
-    gallery: ["https://i.postimg.cc/wBN4kC7K/3-1.png"],
+    image: "/fotos/produtos/XJ0H1sym.webp",
+    gallery: ["/fotos/produtos/wBN4kC7K.webp"],
   },
   {
     id: 43,
@@ -1325,8 +1327,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "O modelo Nike EVO funde a performance desportiva com o estilo do dia a dia. A sua armação leve em metal com formato aviador destaca-se pela barra superior contrastante e hastes ergonómicas, garantindo um ajuste seguro e confortável. É o acessório perfeito para quem tem um estilo de vida ativo mas não abdica de um visual urbano e moderno.",
-    image: "https://i.postimg.cc/hjbCkVLP/4.png",
-    gallery: ["https://i.postimg.cc/ZRh7swdC/4-1.png", "https://i.postimg.cc/ydXfM0m6/4-2.png"],
+    image: "/fotos/produtos/hjbCkVLP.webp",
+    gallery: ["/fotos/produtos/ZRh7swdC.webp", "/fotos/produtos/ydXfM0m6.webp"],
   },
   {
     id: 44,
@@ -1343,8 +1345,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "A sofisticação intemporal da Gant encontra o design vintage neste modelo estilo navegador. A elegante armação em metal dourado é realçada por uma barra superior marcante e lentes escuras, conferindo um ar refinado e estruturado ao rosto. Uma peça versátil e cheia de classe que complementa perfeitamente qualquer guarda-roupa, do casual ao formal.",
-    image: "https://i.postimg.cc/fLjHGYcX/5.png",
-    gallery: ["https://i.postimg.cc/V6B7xXqd/5-1.png", "https://i.postimg.cc/V6B7xXqr/5-2.png"],
+    image: "/fotos/produtos/fLjHGYcX.webp",
+    gallery: ["/fotos/produtos/V6B7xXqd.webp", "/fotos/produtos/V6B7xXqr.webp"],
   },
   {
     id: 46,
@@ -1361,8 +1363,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Um modelo essencial para o uso diário, combinando a versatilidade intemporal do preto brilhante com um formato retangular suave que favorece e equilibra a maioria dos rostos. Leves, ergonómicos e discretos, são a escolha perfeita para quem procura um estilo clássico e prático sem abdicar do conforto.",
-    image: "https://i.postimg.cc/xj5xgyjR/7.png",
-    gallery: ["https://i.postimg.cc/wMqWg32n/7-1.png", "https://i.postimg.cc/sxjns1Kd/7-2.png"],
+    image: "/fotos/produtos/xj5xgyjR.webp",
+    gallery: ["/fotos/produtos/wMqWg32n.webp", "/fotos/produtos/sxjns1Kd.webp"],
   },
   {
     id: 47,
@@ -1379,8 +1381,8 @@ PRODUCTS.outlet = [
     faceShape: ["square", "oval"],
     budget: "mid",
     description: "Inspirados na forte tendência retro, estes óculos redondos destacam-se pela sua ousada ponte dupla em metal. A estrutura fina que mistura os tons prateado e preto cria um visual alternativo e cheio de personalidade. Ideais para quem quer marcar a diferença com um acessório leve e de forte atitude urbana.",
-    image: "https://i.postimg.cc/jqcgvQqG/8.png",
-    gallery: ["https://i.postimg.cc/h4syMb42/8-1.png", "https://i.postimg.cc/tRkSDtRw/8-2.png"],
+    image: "/fotos/produtos/jqcgvQqG.webp",
+    gallery: ["/fotos/produtos/h4syMb42.webp", "/fotos/produtos/tRkSDtRw.webp"],
   },
   {
     id: 48,
@@ -1397,8 +1399,8 @@ PRODUCTS.outlet = [
     faceShape: ["square", "oval"],
     budget: "mid",
     description: "O modelo Carrera redefine a elegância contemporânea com este formato redondo e uma sofisticada ponte dupla em metal. A combinação premium da frente em preto matte com as hastes em tons dourado e bege, finalizada por lentes em azul degradé, confere um look luxuoso e inconfundível. Perfeitos para quem valoriza um design requintado com um toque marcadamente moderno.",
-    image: "https://i.postimg.cc/HsPS1YyB/9.png",
-    gallery: ["https://i.postimg.cc/8PCyYJjL/9-1.png", "https://i.postimg.cc/qMZmHJ3w/9-2.png"],
+    image: "/fotos/produtos/HsPS1YyB.webp",
+    gallery: ["/fotos/produtos/8PCyYJjL.webp", "/fotos/produtos/qMZmHJ3w.webp"],
   },
   {
     id: 49,
@@ -1415,10 +1417,10 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Este modelo clássico de formato navegador combina uma elegante estrutura fina em metal dourado com ponteiras contrastantes em preto para máximo conforto. As lentes em tom castanho suave oferecem um look polido e intemporal, sendo o acessório perfeito e versátil para elevar qualquer visual do dia a dia.",
-    image: "https://i.postimg.cc/sgQTVkYN/10.png",
+    image: "/fotos/produtos/sgQTVkYN.webp",
     gallery: [
-      "https://i.postimg.cc/YqyXBrWd/10-1.png",
-      "https://i.postimg.cc/X7D26jCR/10-2.png"
+      "/fotos/produtos/YqyXBrWd.webp",
+      "/fotos/produtos/X7D26jCR.webp"
     ],
   },
   {
@@ -1436,10 +1438,10 @@ PRODUCTS.outlet = [
     faceShape: ["square", "oval"],
     budget: "mid",
     description: "Uma verdadeira obra de arte com estética vintage. Este modelo redondo de ponte dupla destaca-se pelos seus detalhes minuciosamente gravados no metal e pelas icónicas ponteiras circulares, uma assinatura da marca. Perfeitos para os amantes de design premium que procuram uma peça de luxo com pormenores únicos e refinados.",
-    image: "https://i.postimg.cc/DwJx29QF/11.png",
+    image: "/fotos/produtos/DwJx29QF.webp",
     gallery: [
-      "https://i.postimg.cc/htz2SkLw/11-1.png",
-      "https://i.postimg.cc/6p2M9kVx/11-2.png"
+      "/fotos/produtos/htz2SkLw.webp",
+      "/fotos/produtos/6p2M9kVx.webp"
     ],
   },
   {
@@ -1457,10 +1459,10 @@ PRODUCTS.outlet = [
     faceShape: ["square", "oval"],
     budget: "mid",
     description: "O equilíbrio ideal entre o estilo desportivo e a elegância urbana. Este modelo destaca-se pela sua armação contemporânea em azul marinho com acabamento matte, perfeitamente contrastada por uma moderna ponte dupla metálica. As lentes em azul degradé completam este design arrojado, garantindo um look marcante e cheio de atitude.",
-    image: "https://i.postimg.cc/8z2tsZwF/12.png",
+    image: "/fotos/produtos/8z2tsZwF.webp",
     gallery: [
-      "https://i.postimg.cc/L8YxHckn/12-1.png",
-      "https://i.postimg.cc/Dw9Bmx50/12-2.png"
+      "/fotos/produtos/L8YxHckn.webp",
+      "/fotos/produtos/Dw9Bmx50.webp"
     ],
   },
   {
@@ -1478,8 +1480,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Um clássico descontraído e reinventado para o dia a dia. Com uma armação leve em acabamento azul matte, este modelo garante um visual moderno e fácil de combinar. O seu design ergonómico proporciona um ajuste confortável, sendo a escolha ideal para quem procura praticidade com um toque subtil de cor.",
-    image: "https://i.postimg.cc/bv1Ln1FH/13.png",
-    gallery: ["https://i.postimg.cc/SxBDjgV7/13-1.png", "https://i.postimg.cc/sgkw1TK4/13-2.png"],
+    image: "/fotos/produtos/bv1Ln1FH.webp",
+    gallery: ["/fotos/produtos/SxBDjgV7.webp", "/fotos/produtos/sgkw1TK4.webp"],
   },
   {
     id: 53,
@@ -1496,8 +1498,8 @@ PRODUCTS.outlet = [
     faceShape: ["square", "oval"],
     budget: "mid",
     description: "A fusão perfeita entre a estética vintage e o design contemporâneo. Este modelo redondo destaca-se pelo seu padrão tartaruga clássico, contrastado por uma arrojada barra superior reta que confere forte personalidade ao rosto. Uma peça de luxo cheia de atitude, desenhada para elevar qualquer look urbano e sofisticado.",
-    image: "https://i.postimg.cc/26mG73Pt/14.png",
-    gallery: ["https://i.postimg.cc/R0wGtwbD/14-1.png", "https://i.postimg.cc/wBDFNDbr/14-2.png"],
+    image: "/fotos/produtos/26mG73Pt.webp",
+    gallery: ["/fotos/produtos/R0wGtwbD.webp", "/fotos/produtos/wBDFNDbr.webp"],
   },
   {
     id: 54,
@@ -1514,8 +1516,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "mid",
     description: "Para quem não tem medo de assumir o protagonismo, este modelo cat-eye em vermelho vibrante é a derradeira declaração de estilo. A sua silhueta feminina, espessa e arrojada, tem o poder de elevar qualquer visual básico a um nível de puro glamour. Uma peça statement irresistível que combina atitude inconfundível com a máxima proteção.",
-    image: "https://i.postimg.cc/wvVVfgz1/15.png",
-    gallery: ["https://i.postimg.cc/26mG73PM/15-1.png", "https://i.postimg.cc/NMYDkL3Q/15-2.png"],
+    image: "/fotos/produtos/wvVVfgz1.webp",
+    gallery: ["/fotos/produtos/26mG73PM.webp", "/fotos/produtos/NMYDkL3Q.webp"],
   },
   {
     id: 55,
@@ -1532,8 +1534,8 @@ PRODUCTS.outlet = [
     faceShape: ["square", "oval"],
     budget: "mid",
     description: "Uma peça de puro statement que capta a essência irreverente dos anos 60. Com uma armação preta de design ondulado único e lentes rosa translúcidas, o modelo \"The Janis\" não passa despercebido. É perfeito para festivais, looks criativos ou para quem adora expressar a sua individualidade através de um acessório extravagante e icónico.",
-    image: "https://i.postimg.cc/1tHHCsSC/16.png",
-    gallery: ["https://i.postimg.cc/wvVVfgzN/16-1.png", "https://i.postimg.cc/bJTTCpP0/16-2.png"],
+    image: "/fotos/produtos/1tHHCsSC.webp",
+    gallery: ["/fotos/produtos/wvVVfgzN.webp", "/fotos/produtos/bJTTCpP0.webp"],
   },
   {
     id: 56,
@@ -1550,8 +1552,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "mid",
     description: "A quintessência do charme feminino num formato inconfundível. Esta armação cat-eye robusta em preto brilhante oferece um look misterioso e sofisticado, ideal para estruturar o rosto e proporcionar um efeito lifting ao olhar. Um verdadeiro clássico de elegância, extremamente versátil e essencial em qualquer coleção.",
-    image: "https://i.postimg.cc/qqvGWSMd/17.png",
-    gallery: ["https://i.postimg.cc/PJ5M09fM/17-1.png", "https://i.postimg.cc/Zn5LX2Yg/17-2.png"],
+    image: "/fotos/produtos/qqvGWSMd.webp",
+    gallery: ["/fotos/produtos/PJ5M09fM.webp", "/fotos/produtos/Zn5LX2Yg.webp"],
   },
   {
     id: 57,
@@ -1568,8 +1570,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "high",
     description: "A definição de luxo contemporâneo com a assinatura inconfundível de Victoria Beckham. Este modelo em formato borboleta destaca-se pelo seu acetato maciço em padrão tartaruga rico e acabamentos de altíssima qualidade. Uma silhueta elegante e poderosa que adiciona um toque imediato de glamour e sofisticação a qualquer look.",
-    image: "https://i.postimg.cc/d3N9F6LM/18.png",
-    gallery: ["https://i.postimg.cc/nrh1Ngcn/18-1.png", "https://i.postimg.cc/d3V9gpts/18-2.png"],
+    image: "/fotos/produtos/d3N9F6LM.webp",
+    gallery: ["/fotos/produtos/nrh1Ngcn.webp", "/fotos/produtos/d3V9gpts.webp"],
   },
   {
     id: 59,
@@ -1586,8 +1588,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "high",
     description: "Um design refinado que combina formas femininas com um toque contemporâneo. A armação em acetato translúcido com subtis padrões raiados, complementada por detalhes luxuosos nas hastes, oferece uma elegância leve e moderna. É a peça premium ideal para iluminar e estruturar o rosto com máxima classe.",
-    image: "https://i.postimg.cc/VsKgXfDw/20.png",
-    gallery: ["https://i.postimg.cc/8cXbG4jd/20-1.png", "https://i.postimg.cc/L4xDj9Nd/20-2.png"],
+    image: "/fotos/produtos/VsKgXfDw.webp",
+    gallery: ["/fotos/produtos/8cXbG4jd.webp", "/fotos/produtos/L4xDj9Nd.webp"],
   },
   {
     id: 60,
@@ -1604,8 +1606,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "high",
     description: "O verdadeiro estilo retro encontra-se neste modelo oval da Ray-Ban. Com a sua armação fina em metal dourado e as icónicas lentes verdes, este é um clássico absoluto dos anos 70 que regressou para dominar o street style. Uma peça unissexo, extremamente leve e cheia de personalidade para quem respira cultura pop.",
-    image: "https://i.postimg.cc/HW6zbYBY/21.png",
-    gallery: ["https://i.postimg.cc/MZ9516dW/21-1.png"],
+    image: "/fotos/produtos/HW6zbYBY.webp",
+    gallery: ["/fotos/produtos/MZ9516dW.webp"],
   },
   {
     id: 61,
@@ -1622,8 +1624,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Puro glamour num formato oversized. Esta armação preta brilhante de curvas femininas, acentuada por um subtil detalhe dourado na haste, garante uma presença marcante e sofisticada. Oferecendo a máxima cobertura e um estilo \"estrela de cinema\", é o acessório perfeito para elevar qualquer visual de forma acessível.",
-    image: "https://i.postimg.cc/Hsj22qhJ/22.png",
-    gallery: ["https://i.postimg.cc/2j0Gnk26/22-1.png", "https://i.postimg.cc/Gh9QQW5h/22-2.png"],
+    image: "/fotos/produtos/Hsj22qhJ.webp",
+    gallery: ["/fotos/produtos/2j0Gnk26.webp", "/fotos/produtos/Gh9QQW5h.webp"],
   },
   {
     id: 62,
@@ -1640,8 +1642,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "mid",
     description: "Este modelo cat-eye feminino da Havaianas traz a energia e a leveza do verão para qualquer estação. Com uma armação preta marcante e hastes texturizadas inspiradas no famoso padrão das solas da marca, oferece um look descontraído mas cheio de atitude. As lentes em degradé completam esta peça versátil e essencial para os dias de sol.",
-    image: "https://i.postimg.cc/sD1cckN4/23.png",
-    gallery: ["https://i.postimg.cc/xTqRRw4N/23-1.png", "https://i.postimg.cc/65T00kmG/23-2.png"],
+    image: "/fotos/produtos/sD1cckN4.webp",
+    gallery: ["/fotos/produtos/xTqRRw4N.webp", "/fotos/produtos/65T00kmG.webp"],
   },
   {
     id: 65,
@@ -1658,8 +1660,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Uma verdadeira afirmação de estilo. Este modelo Polaroid destaca-se pela sua armação chunky (grossa) num elegante tom creme, perfeitamente realçada por luxuosos detalhes dourados nas charneiras. Com o seu formato quadrado oversized, é a peça ideal para quem procura um look fashionista, moderno e cheio de atitude.",
-    image: "https://i.postimg.cc/dVy9M8vL/27.png",
-    gallery: ["https://i.postimg.cc/dVy9M8vK/27-1.png", "https://i.postimg.cc/qv3Gf80v/27-2.png"],
+    image: "/fotos/produtos/dVy9M8vL.webp",
+    gallery: ["/fotos/produtos/dVy9M8vK.webp", "/fotos/produtos/qv3Gf80v.webp"],
   },
   {
     id: 66,
@@ -1676,8 +1678,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "mid",
     description: "A personificação da elegância feminina num design contemporâneo. Com uma belíssima armação em acetato translúcido cor-de-rosa blush e hastes elegantemente trabalhadas, este modelo ilumina o rosto e confere um toque de romance moderno. O formato borboleta suave garante um ajuste lisonjeiro, tornando-o num acessório de luxo perfeito para qualquer ocasião.",
-    image: "https://i.postimg.cc/2SZxp4mW/28.png",
-    gallery: ["https://i.postimg.cc/JzkQwbmy/28-1.png", "https://i.postimg.cc/T3Dc8rGL/28-2.png"],
+    image: "/fotos/produtos/2SZxp4mW.webp",
+    gallery: ["/fotos/produtos/JzkQwbmy.webp", "/fotos/produtos/T3Dc8rGL.webp"],
   },
   {
     id: 67,
@@ -1694,8 +1696,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval"],
     budget: "mid",
     description: "Uma abordagem moderna e estruturada ao formato quadrado clássico. Este modelo em preto brilhante apresenta uma armação espessa de linhas arrojadas, acentuada por um detalhe metálico discreto nas hastes. É um acessório indispensável, extremamente versátil e de forte atitude urbana, que complementa com facilidade qualquer guarda-roupa.",
-    image: "https://i.postimg.cc/W4cwshbq/29.png",
-    gallery: ["https://i.postimg.cc/wBYQ97Tt/29-1.png"],
+    image: "/fotos/produtos/W4cwshbq.webp",
+    gallery: ["/fotos/produtos/wBYQ97Tt.webp"],
   },
   {
     id: 68,
@@ -1712,8 +1714,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "high",
     description: "A personificação do luxo contemporâneo com o inconfundível detalhe metálico em \"T\" nas charneiras. Esta elegante armação em formato borboleta funde a frente em preto clássico com hastes ricas em padrão tartaruga, criando um contraste perfeito. Uma peça de alta-costura que confere um olhar poderoso, feminino e extremamente glamoroso.",
-    image: "https://i.postimg.cc/25N7CV8n/30.png",
-    gallery: ["https://i.postimg.cc/JhC5RG4J/30-1.png"],
+    image: "/fotos/produtos/25N7CV8n.webp",
+    gallery: ["/fotos/produtos/JhC5RG4J.webp"],
   },
   {
     id: 69,
@@ -1730,8 +1732,8 @@ PRODUCTS.outlet = [
     faceShape: ["round", "oval", "heart"],
     budget: "high",
     description: "Uma verdadeira afirmação de estilo avant-garde e exclusividade. Este arrojado modelo Prada destaca-se pela imponente frente preta em formato cat-eye e pelas icónicas hastes em color block com o logotipo clássico da marca em destaque. O acessório perfeito para mulheres que procuram uma peça arrojada, luxuosa e que definitivamente não passa despercebida.",
-    image: "https://i.postimg.cc/QMgkChHR/31.png",
-    gallery: ["https://i.postimg.cc/mrWyTt2q/31-1.png", "https://i.postimg.cc/FKbgzN78/31-2.png"],
+    image: "/fotos/produtos/QMgkChHR.webp",
+    gallery: ["/fotos/produtos/mrWyTt2q.webp", "/fotos/produtos/FKbgzN78.webp"],
   },
 ];
 
@@ -1987,7 +1989,7 @@ function WhatsAppBtn({ product }) {
     <a
       href={`https://wa.me/${LOJA.whatsappLink}?text=${encodedMessage}`}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       className="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl pulse-gold transition-transform hover:scale-110"
       style={{ background: "#25D366" }}
     >
@@ -2211,7 +2213,7 @@ function ExitPopup({ onClose }) {
 
         <div className="hidden md:block md:w-5/12 relative">
           <Img
-            src="https://i.postimg.cc/hPPJYq5r/carta-Conduc-1-1024x540.jpg"
+            src="/fotos/popup-20.webp"
             alt="Óculos Premium"
             className="w-full h-full object-cover"
           />
@@ -2299,7 +2301,7 @@ function ExitPopup({ onClose }) {
   );
 }
 /* ── COOKIE BANNER (LEGALIZADO RGPD) ──────────────────────────── */
-function CookieBanner() {
+function CookieBanner({ onEscolha }) {
   const { t } = useTranslation();
   // Estado inicial calculado já na primeira renderização (não num efeito
   // depois de montar) — assim a pré-renderização em build-time e a
@@ -2313,6 +2315,7 @@ function CookieBanner() {
   const handleCookies = (type) => {
     localStorage.setItem("cookies_optica13", type); // Guarda se foi "all" ou "essential"
     setShow(false);
+    onEscolha(type);
   };
 
   if (!show) return null;
@@ -2681,7 +2684,7 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
                 <a
                   href={whatsAppLoja(t("product.pedirFotoMsg", { nome: product.name, ref: product.codigo, interpolation: { escapeValue: false } }))}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-outline-forest hover:bg-gray-50 w-full py-4 rounded-xl font-semibold text-sm tracking-wide flex items-center justify-center text-center transition-colors"
                 >
                   {t("product.pedirFoto")}
@@ -2697,20 +2700,6 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
 
 /* ── BOOKING MODAL (COM SÁBADOS) ────────────────────────────── */
 /* ── BOOKING MODAL (COM NOTIFICAÇÃO REAL) ────────────────────────────── */
-const HORAS_SEMANA = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00"];
-const HORAS_SABADO = ["10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30"];
-
-/** Horas que se podem pedir num dia: nenhuma ao domingo nem as que já passaram. */
-function horasDoDia(dia) {
-  if (!dia || dia.getDay() === 0) return [];
-  const agora = new Date();
-  return (dia.getDay() === 6 ? HORAS_SABADO : HORAS_SEMANA).filter((h) => {
-    const [hh, mm] = h.split(":").map(Number);
-    return new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), hh, mm) > agora;
-  });
-}
-const diaIndisponivel = (dia) => horasDoDia(dia).length === 0;
-
 function BookingModal({ isOpen, onClose, service, tipo, produto }) {
   const { t, i18n } = useTranslation();
   const [step, setStep] = useState(1);
@@ -3261,7 +3250,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             <a
               href="https://www.livroreclamacoes.pt/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mt-4 text-sm transition-colors hover:text-white"
               style={{ color: "rgba(250,247,242,0.5)" }}
             >
@@ -3970,7 +3959,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             </div>
           </>
         ),
-       img: "https://i.postimg.cc/KjLFzDfn/newarta-eye-care-5016078-1920.jpg",
+       img: "/fotos/serv-exame.webp",
         actionLabel: t("services.aAgendar"),
         actionFn: () => openBook("Consulta de Optometria"),
         saberMais: ["/exame-de-vista-gratuito", "sobre o exame de vista"],
@@ -4033,7 +4022,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             </p>
           </>
         ),
-        img: "https://i.postimg.cc/xd7WzbXY/maximilianovich-doctor-5710159-1920.jpg",
+        img: "/fotos/serv-carta.webp",
         actionLabel: t("services.aExame"),
        actionFn: () => openBook("Exame Carta de Condução"),
         saberMais: ["/exame-visao-carta-de-conducao", "sobre o exame para a carta de condução"],
@@ -4092,7 +4081,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             </ul>
           </>
         ),
-        img: "https://i.postimg.cc/MZySsB2x/Contactologia-1-300x300.png",
+        img: "/fotos/serv-lentes-contacto.webp",
         actionLabel: t("services.aAgendar"),
         actionFn: () => openBook("Consulta de Contactologia"),
         saberMais: ["/lentes-de-contacto", "sobre lentes de contacto"],
@@ -4234,7 +4223,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             </div>
           </>
         ),
-        img: "https://i.postimg.cc/RZh2z687/Medicao-de-tensao-ocular-300x300.png",
+        img: "/fotos/serv-tensao-ocular.webp",
         actionLabel: t("services.aVisit"),
         actionFn: () => setPage("contact"),
       },
@@ -4800,7 +4789,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
       const items = filtered.slice(0, 24).map((p) => ({
         "@type": "Product",
         name: p.name,
-        image: p.image,
+        image: SITE_URL + p.image,
         brand: { "@type": "Brand", name: p.brand },
         // Descrição simples e honesta, construída só a partir de dados já
         // confirmados (nome, marca) — sem inventar especificações técnicas.
@@ -5756,7 +5745,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                 title: "Cofidis Pay",
                 desc: "Uma solução de pagamentos 100% digital e segura. Controle as suas despesas com total flexibilidade e sem burocracias.",
                 highlight: "Até 12x Sem Juros",
-                img: "https://i.postimg.cc/nrLGQ7q0/Cofidis-Pay-600x341.png",
+                img: "/fotos/serv-cofidis.webp",
               },
               {
                 icon: MapPin,
@@ -5770,7 +5759,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                 title: "Acordos e Protocolos",
                 desc: "Trabalhamos em parceria com as principais seguradoras. Comparticipação direta na loja ou condições exclusivas de desconto.",
                 highlight: "Mais de 15 Entidades Parceiras",
-                img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=400&fit=crop",
+                img: "/fotos/serv-seguros.webp",
                 isAction: true, // Identifica que este cartão tem um botão especial
                 // Nomes sempre no HTML (não só dentro de um modal), para
                 // quem pesquisar "ótica Multicare Parede" encontrar a
@@ -5853,7 +5842,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                       <a
                         href={v.playStore}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="flex-1 py-3 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-transform shadow-lg flex items-center justify-center hover:-translate-y-1"
                         style={{ background: "black", color: "white" }}
                       >
@@ -5862,7 +5851,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                       <a
                         href={v.appStore}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="flex-1 py-3 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-transform shadow-lg flex items-center justify-center hover:-translate-y-1"
                         style={{ background: "black", color: "white" }}
                       >
@@ -6130,6 +6119,8 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
 
   /* CONTACT */
   const ContactPage = ({ openBook }) => {
+    // O mapa do Google só carrega quando o cliente o pede.
+    const [mapa, setMapa] = useState(false);
     const [form, setForm] = useState({
       name: "",
       email: "",
@@ -6334,7 +6325,13 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
               className="relative rounded-2xl overflow-hidden"
               style={{ height: "400px", background: "var(--forest)" }}
             >
-              <iframe
+              {!mapa ? (
+                <div className="h-full flex items-center justify-center">
+                  <button onClick={() => setMapa(true)} className="px-8 py-4 bg-white font-semibold text-sm flex items-center gap-2" style={{ color: "var(--forest)" }}>
+                    <MapPin size={16} /> Ver mapa
+                  </button>
+                </div>
+              ) : <iframe
                 title="Mapa Optica 13 Parede"
                 src="https://maps.google.com/maps?q=R.%2031%20de%20Janeiro%208%20B%202775-295%20Parede&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
@@ -6347,13 +6344,13 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                 allowFullScreen={true}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-              />
+              />}
             </div>
             <div className="grid sm:grid-cols-2 gap-4 mt-6">
               <a
                 href={LOJA.mapa}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn-forest px-6 py-4 rounded-xl font-semibold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg"
               >
                 <MapPin size={16} /> Abrir no Google Maps
@@ -6361,12 +6358,30 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
               <a
                 href="https://waze.com/ul?q=Rua+31+de+Janeiro+8+B+Parede"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn-gold px-6 py-4 rounded-xl font-semibold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg"
               >
                 <MapPin size={16} /> Abrir no Waze
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+ /* 404 */
+  const PaginaNaoEncontrada = ({ prefix }) => {
+    const { t } = useTranslation();
+    return (
+      <div className="pt-28 pb-24 min-h-screen flex items-center" style={{ background: "var(--cream)" }}>
+        <div className="max-w-2xl mx-auto px-6 text-center fade-up">
+          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "var(--gold)" }}>404</p>
+          <h1 className="font-display mb-6" style={{ fontSize: "clamp(2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>{t("notFound.title")}</h1>
+          <p className="text-base leading-relaxed mb-10" style={{ color: "var(--forest-light)" }}>{t("notFound.text")}</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link to={prefix || "/"} className="btn-forest px-8 py-4 font-semibold text-sm">{t("notFound.home")}</Link>
+            <Link to={`${prefix}/services`} className="btn-outline-forest px-8 py-4 font-semibold text-sm">{t("nav.services")}</Link>
+            <Link to={`${prefix}/contact`} className="btn-outline-forest px-8 py-4 font-semibold text-sm">{t("nav.contact")}</Link>
           </div>
         </div>
       </div>
@@ -6646,6 +6661,10 @@ function MainLayout({ lng = "pt" }) {
   const rel = (lng === "pt" ? location.pathname : location.pathname.slice(prefix.length)) || "/";
   const page = rel.replace(/^\/+/, "").replace(/\/+$/, "") || "home";
 
+  // Endereços que o site tem. O Vercel responde 404 aos outros, com a página
+  // que scripts/prerender.mjs grava em build/404.html.
+  const existe = !rel.replace(/\/+$/, "") || (page !== "home" && Object.keys(PAGE_META).includes(page)) || /^(men|women)$/.test(page) || SALDOS.some((p) => page === `saldos/${p.slug}`);
+
   // Sincroniza o idioma do i18n com o do URL.
   useEffect(() => { i18n.changeLanguage(lng); }, [lng, i18n]);
 
@@ -6656,10 +6675,11 @@ function MainLayout({ lng = "pt" }) {
   const changeLang = (newLng) => {
     const np = newLng === "pt" ? "" : "/" + newLng;
     // As páginas locais só existem em português: noutra língua, vai-se à inicial.
-    const rest = page === "home" || PAGINAS_LOCAIS[page] ? "" : "/" + page;
+    const rest = page === "home" || !existe || PAGINAS_LOCAIS[page] ? "" : "/" + page;
     navigate((np + rest || "/") + (location.search || ""));
   };
 
+  const [cookies, setCookies] = useState(() => { try { return localStorage.getItem("cookies_optica13"); } catch (e) { return null; } });
   const [booking, setBooking] = useState(false);
   const [bookingService, setBookingService] = useState("Consulta Geral");
   const [bookingProduct, setBookingProduct] = useState(null);
@@ -6682,8 +6702,6 @@ function MainLayout({ lng = "pt" }) {
   const toggleFavorite = (id) =>
     setFavorites((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
-  // Pré-carrega o carrinho Shopify para o ícone do header funcionar sempre
-  useEffect(() => { ensureShopify(); }, []);
   useEffect(() => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }, [cart]);
 
   // NOVO CÓDIGO AQUI: Faz o scroll para o topo quando a página muda (Atualizado para o Router)
@@ -6700,7 +6718,7 @@ function MainLayout({ lng = "pt" }) {
   useEffect(() => {
     const baseKey = page.split("/")[0];
     const metaIntl = META_INTL[page]?.[lng];
-    const meta = { ...(PAGE_META[page] || PAGE_META[baseKey] || PAGE_META.home), ...metaIntl };
+    const meta = !existe ? { title: `${t("notFound.title", { lng })} | Óptica 13`, description: t("notFound.text", { lng }) } : { ...(PAGE_META[page] || PAGE_META[baseKey] || PAGE_META.home), ...metaIntl };
     document.documentElement.lang = lng === "pt" ? "pt-PT" : lng;
     document.title = meta.title;
     const descTag = document.querySelector('meta[name="description"]');
@@ -6711,7 +6729,13 @@ function MainLayout({ lng = "pt" }) {
       : page === "home" ? prefix : prefix + rel;
     const canonicalUrl = SITE_URL + (canonicalPath || "/");
 
-    upsertHeadTag('link[rel="canonical"]', "link", { rel: "canonical", href: canonicalUrl });
+    if (existe) {
+      upsertHeadTag('link[rel="canonical"]', "link", { rel: "canonical", href: canonicalUrl });
+      document.querySelector('meta[name="robots"]')?.remove();
+    } else {
+      document.querySelector('link[rel="canonical"]')?.remove();
+      upsertHeadTag('meta[name="robots"]', "meta", { name: "robots", content: "noindex" });
+    }
     upsertHeadTag('meta[property="og:title"]', "meta", { property: "og:title", content: meta.title });
     upsertHeadTag('meta[property="og:description"]', "meta", { property: "og:description", content: meta.description });
     upsertHeadTag('meta[property="og:image"]', "meta", { property: "og:image", content: meta.image || SITE_URL + "/fotos/logo-optica13.png" });
@@ -6891,7 +6915,7 @@ const openBook = (service = "Consulta Geral", produto = null) => {
               }
             />
             <Route path="saldos" element={<SaldosPage openBook={openBook} />} />
-            <Route path="saldos/:slug" element={<SaldosPage openBook={openBook} />} />
+            <Route path="saldos/:slug" element={existe ? <SaldosPage openBook={openBook} /> : <PaginaNaoEncontrada prefix={prefix} />} />
             <Route path="men" element={<Navigate to={`${prefix}/mindthelook?genero=homem`} replace />} />
             <Route path="women" element={<Navigate to={`${prefix}/mindthelook?genero=mulher`} replace />} />
             <Route path="quiz" element={<QuizPage onSelectProduct={setSelectedProduct} />} />
@@ -6906,6 +6930,7 @@ const openBook = (service = "Consulta Geral", produto = null) => {
             <Route path="about" element={<AboutPage setPage={setPage} />} />
             <Route path="contact" element={<ContactPage openBook={openBook} />} />
             <Route path="terms" element={<TermsPage />} />
+            <Route path="*" element={<PaginaNaoEncontrada prefix={prefix} />} />
           </Routes>
         </div>
         <BookingModal 
@@ -6978,8 +7003,9 @@ const openBook = (service = "Consulta Geral", produto = null) => {
         />
         {/* Mesma galeria da homepage, aberta pelo chat em qualquer página */}
         <RayBanMetaGallery open={rbGalleryOpen} onClose={() => setRbGalleryOpen(false)} openBook={openBook} />
-        <CookieBanner />
-        <Analytics />
+        <CookieBanner onEscolha={setCookies} />
+        {/* Estatísticas de visitas: só com "Aceitar todos". */}
+        {cookies === "all" && <Analytics />}
       </div>
     </>
   );

@@ -55,7 +55,7 @@ export function ErroEnvio({ pedido }) {
       <p className="text-sm mb-4" style={{ color: "#555" }}>{t("pedido.erroTexto")}</p>
       <div className="grid sm:grid-cols-2 gap-3">
         <a href={`tel:${LOJA.telefoneLink}`} className={`btn-outline-forest ${BOTAO}`}><Phone size={15} /> {LOJA.telefone}</a>
-        <a href={whatsAppLoja(pedido.resumo)} target="_blank" rel="noreferrer" className={`btn-forest ${BOTAO}`}>WhatsApp</a>
+        <a href={whatsAppLoja(pedido.resumo)} target="_blank" rel="noopener noreferrer" className={`btn-forest ${BOTAO}`}>WhatsApp</a>
       </div>
     </div>
   );
@@ -92,7 +92,7 @@ export function PartilharLista({ titulo, itens }) {
     <>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={copiar} className="btn-outline-forest px-3 py-3 text-xs font-semibold">{copiado ? t("pedido.copiada") : t("pedido.copiar")}</button>
-        <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noreferrer" className="btn-forest px-3 py-3 text-xs font-semibold text-center flex items-center justify-center">{t("pedido.porWhatsApp")}</a>
+        <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer" className="btn-forest px-3 py-3 text-xs font-semibold text-center flex items-center justify-center">{t("pedido.porWhatsApp")}</a>
       </div>
       <p role="status" className="text-xs mt-2" style={{ color: "#c0392b" }}>{copiado === false ? t("pedido.copiarErro") : ""}</p>
     </>
