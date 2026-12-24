@@ -561,7 +561,7 @@
   "notFound": {"title": "Página no encontrada", "text": "Es posible que la dirección haya cambiado o ya no exista.", "home": "Página de inicio"},
   "cookie": {
     "title": "Su privacidad",
-    "text": "Este sitio guarda en su navegador solo lo necesario: los favoritos, el carrito y esta elección. Si acepta, también contamos las visitas, sin cookies.",
+    "text": "Este sitio guarda en su navegador solo lo necesario: los favoritos, el carrito, si ya ha visto nuestra oferta y esta elección. Si acepta, también contamos las visitas, sin cookies.",
     "essential": "Solo lo necesario",
     "acceptAll": "Aceptar estadísticas"
   },
@@ -701,6 +701,7 @@
     "recolha": "Solo recogemos los datos necesarios para gestionar su pedido o responder a su solicitud. No vendemos sus datos. Solo los compartimos con los proveedores que necesitamos para ello, como el transportista y el servicio de envío de correos.",
     "pedidosT": "Solicitudes hechas en la web:",
     "pedidos": "Cuando solicita una cita, una reserva, una visita o un presupuesto, o nos envía un mensaje, usamos su nombre, teléfono, correo y las respuestas del formulario únicamente para responder a la solicitud. Estos datos nos llegan por correo a través de EmailJS, un servicio externo con servidores en Estados Unidos, que los trata por cuenta nuestra. No escriba información de salud en los formularios: puede mostrar la receta en la tienda o enviárnosla usted por WhatsApp. Guardamos estos datos durante el tiempo necesario para gestionar la solicitud y, como máximo, 12 meses, salvo que se convierta en nuestro cliente.",
+    "navegadorT": "En su navegador:",
     "direitosT": "Sus derechos:",
     "direitos": "Tiene derecho a solicitar el acceso, la rectificación o la supresión de sus datos personales en cualquier momento, escribiendo a info@optica13.com. También puede presentar una reclamación ante la autoridad portuguesa de protección de datos, la Comissão Nacional de Proteção de Dados (CNPD)."
   }

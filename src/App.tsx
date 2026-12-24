@@ -6412,7 +6412,8 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
           </h1>
         </div>
 
-        <div className="bg-white rounded-3xl p-8 md:p-12 border shadow-sm fade-up-1" style={{ borderColor: "var(--mist)" }}>
+        {/* "in-view" logo à partida: em ecrãs pequenos, um cartão tão comprido nunca ligava a animação. */}
+        <div className="bg-white rounded-3xl p-8 md:p-12 border shadow-sm fade-up-1 in-view" style={{ borderColor: "var(--mist)" }}>
           <div className="prose prose-sm md:prose-base max-w-none text-gray-600">
             
             {/* 1. TERMOS E CONDIÇÕES */}
@@ -6428,8 +6429,9 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             <h3 id="privacidade" className="text-black font-bold mb-4 text-xl" style={{ scrollMarginTop: 100 }}>2. {t("privacidade.titulo")}</h3>
             <p className="mb-4 text-sm">{t("privacidade.intro")}</p>
             <ul className="list-disc pl-5 mb-8 text-sm space-y-2">
-              {["recolha", "pedidos", "direitos"].map((k) => (
-                <li key={k}><strong>{t(`privacidade.${k}T`)}</strong> {t(`privacidade.${k}`)}</li>
+              {/* "navegador" usa o texto do aviso de cookies, para dizerem o mesmo. */}
+              {["recolha", "pedidos", "navegador", "direitos"].map((k) => (
+                <li key={k}><strong>{t(`privacidade.${k}T`)}</strong> {t(k === "navegador" ? "cookie.text" : `privacidade.${k}`)}</li>
               ))}
             </ul>
 
