@@ -148,7 +148,7 @@ export default function OrcamentoPage({ catalogo, openBook }) {
             ) : (
               <div className="p-6 rounded-2xl border bg-white" style={{ borderColor: "var(--mist)" }}>
                 <p className="text-sm mb-4" style={{ color: "#555" }}>{t("orcamento.receitaTexto")}</p>
-                <a href={whatsAppLoja(t("orcamento.receitaMensagem", { referencia: pedido.referencia }))} target="_blank" rel="noreferrer" className="btn-forest px-6 py-3.5 rounded-xl font-semibold text-sm inline-block">{t("orcamento.receitaBotao")}</a>
+                <a href={whatsAppLoja(t("orcamento.receitaMensagem", { referencia: pedido.referencia }))} target="_blank" rel="noopener noreferrer" className="btn-forest px-6 py-3.5 rounded-xl font-semibold text-sm inline-block">{t("orcamento.receitaBotao")}</a>
               </div>
             )}
           </div>
@@ -219,7 +219,7 @@ export default function OrcamentoPage({ catalogo, openBook }) {
                     <input type="checkbox" checked={r.autorizo} onChange={(e) => mudar({ autorizo: e.target.checked })} className="mt-1 w-5 h-5 flex-shrink-0" />
                     <span>
                       {t("orcamento.autorizo")}{" "}
-                      <a href={`${lng === "pt" ? "" : "/" + lng}/terms#privacidade`} target="_blank" rel="noreferrer" className="underline font-semibold">{t("orcamento.politica")}</a>
+                      <a href={`${lng === "pt" ? "" : "/" + lng}/terms#privacidade`} target="_blank" rel="noopener noreferrer" className="underline font-semibold">{t("orcamento.politica")}</a>
                     </span>
                   </label>
                   <ErroCampo>{erro("autorizo")}</ErroCampo>

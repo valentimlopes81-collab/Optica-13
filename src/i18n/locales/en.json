@@ -558,6 +558,7 @@
     "listaTitulo": "My favourites at Óptica 13",
     "removeAria": "Remove from favourites"
   },
+  "notFound": {"title": "Page not found", "text": "The address may have changed or no longer exist.", "home": "Home page"},
   "cookie": {
     "title": "We use cookies 🍪",
     "text": "We use cookies to improve your experience, personalise content and analyse traffic. You can accept all or only the strictly necessary ones.",

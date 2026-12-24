@@ -155,7 +155,7 @@ export default function Assistente({ lng = "pt", catalogo, setPage, openBook, op
       : { borderColor: "var(--forest)", color: "var(--forest)", background: "#fff" };
     const href = ligacao(botao, estado, msg.lng ? { ...ctx, lng: msg.lng } : ctx);
     if (href) {
-      const fora = href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {};
+      const fora = href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
       return <a key={botao} href={href} {...fora} className={PILL} style={style}>{texto}</a>;
     }
     return <button key={botao} type="button" onClick={() => handleBotao(botao, msg)} className={PILL} style={style}>{texto}</button>;
@@ -349,7 +349,7 @@ export default function Assistente({ lng = "pt", catalogo, setPage, openBook, op
 
           {/* Passar para uma pessoa: sempre visível */}
           <div className="px-3 pt-2 pb-2 flex-shrink-0 border-t text-center" style={{ borderColor: "var(--mist)", background: "#fff" }}>
-            <a href={ligacaoWhatsApp(estado, ctx)} target="_blank" rel="noreferrer" className="inline-block text-xs font-semibold underline py-1" style={{ color: "var(--wine)", textTransform: "none" }}>
+            <a href={ligacaoWhatsApp(estado, ctx)} target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-semibold underline py-1" style={{ color: "var(--wine)", textTransform: "none" }}>
               {ui(ctx, "botoes.equipa")}
             </a>
             {!lojaAberta() && <p className="text-[11px] leading-tight normal-case" style={{ color: "#666" }}>{ui(ctx, "foraDeHoras")}</p>}

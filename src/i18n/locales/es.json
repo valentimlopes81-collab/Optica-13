@@ -558,6 +558,7 @@
     "listaTitulo": "Mis favoritos en Óptica 13",
     "removeAria": "Quitar de favoritos"
   },
+  "notFound": {"title": "Página no encontrada", "text": "Es posible que la dirección haya cambiado o ya no exista.", "home": "Página de inicio"},
   "cookie": {
     "title": "Usamos cookies 🍪",
     "text": "Utilizamos cookies para mejorar su experiencia, personalizar contenidos y analizar el tráfico. Puede aceptar todas o solo las estrictamente necesarias.",
