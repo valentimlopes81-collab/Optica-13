@@ -560,10 +560,10 @@
   },
   "notFound": {"title": "Page not found", "text": "The address may have changed or no longer exist.", "home": "Home page"},
   "cookie": {
-    "title": "We use cookies 🍪",
-    "text": "We use cookies to improve your experience, personalise content and analyse traffic. You can accept all or only the strictly necessary ones.",
-    "essential": "Essential Only",
-    "acceptAll": "Accept All"
+    "title": "Your privacy",
+    "text": "This site stores only what is needed in your browser: your favourites, your cart and this choice. If you accept, we also count visits, without cookies.",
+    "essential": "Only what is needed",
+    "acceptAll": "Accept statistics"
   },
   "booking": {
     "title": "Book appointment",

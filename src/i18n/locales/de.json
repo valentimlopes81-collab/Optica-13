@@ -560,10 +560,10 @@
   },
   "notFound": {"title": "Seite nicht gefunden", "text": "Die Adresse hat sich möglicherweise geändert oder existiert nicht mehr.", "home": "Startseite"},
   "cookie": {
-    "title": "Wir verwenden Cookies 🍪",
-    "text": "Wir verwenden Cookies, um Ihr Erlebnis zu verbessern, Inhalte zu personalisieren und den Verkehr zu analysieren. Sie können alle oder nur die unbedingt notwendigen akzeptieren.",
-    "essential": "Nur notwendige",
-    "acceptAll": "Alle akzeptieren"
+    "title": "Ihre Privatsphäre",
+    "text": "Diese Website speichert in Ihrem Browser nur das Nötige: Favoriten, Warenkorb und diese Auswahl. Wenn Sie zustimmen, zählen wir auch die Besuche, ohne Cookies.",
+    "essential": "Nur das Nötige",
+    "acceptAll": "Statistik zulassen"
   },
   "booking": {
     "title": "Termin buchen",
