@@ -12,6 +12,9 @@ import Assistente from "./assistente/Assistente";
 import { SERVICOS } from "./data/assistente";
 import OrcamentoPage from "./pedidos/OrcamentoPage";
 import { Armadilha, ErroCampo, ErroEnvio, PartilharLista, PedirOrcamento, Referencia, usePedido } from "./pedidos/Pedido";
+import PaginaLocal from "./paginas/PaginaLocal";
+import { PAGINAS_LOCAIS } from "./paginas/paginasLocais";
+import { SITE_URL, removeJsonLd, setJsonLd } from "./seo";
 import { SERVICO, TIPOS, dadosDoModelo, emailValido, linhas, telefoneValido, whatsAppLoja } from "./pedidos/enviarPedido";
 import './global.css';
 import {
@@ -3142,7 +3145,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
   };
   /* FOOTER */
   const Footer = ({ setPage }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     return (
     <footer className="py-16" style={{ background: "var(--slate)" }}>
       <div className="max-w-7xl mx-auto px-6">
@@ -3150,7 +3153,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
           
           {/* 1. Logotipo e ERS */}
-<div className="lg:col-span-2">
+<div>
   <div className="flex items-center gap-3 mb-5">
     <img 
       src="/fotos/logo-optica13.png" 
@@ -3171,30 +3174,32 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
           </div>
 
           {/* 2. Navegação */}
-          <div>
+          <div className="lg:col-span-2">
             <p
               className="text-xs font-semibold tracking-widest uppercase mb-5"
               style={{ color: "var(--gold)" }}
             >
               {t("footer.navTitle")}
             </p>
-            <ul className="space-y-3">
-              {["services", "vantagens", "mindthelook", "outlet", "saldos", "quiz", "contact"].map((p) => (
-                <li key={p}>
-                  <button
-                    onClick={() => setPage(p)}
-                    className="text-sm transition-all"
-                    style={{ color: "rgba(250,247,242,0.5)" }}
-                    onMouseEnter={(e) => (e.target.style.color = "var(--gold)")}
-                    onMouseLeave={(e) =>
-                      (e.target.style.color = "rgba(250,247,242,0.5)")
-                    }
-                  >
-                    {t("nav." + p)}
-                  </button>
-                </li>
+            {/* Os itens com nome só existem em português (ver paginas/paginasLocais.js). */}
+            <div className="flex gap-x-10">
+              {[["services", "vantagens", "mindthelook", "outlet", "saldos"],
+                ["quiz", "contact", ...(i18n.language === "pt" ? [["exame-de-vista-gratuito", "Exame de vista"], ["lentes-de-contacto", "Lentes de contacto"], ["ray-ban-meta", "Ray-Ban Meta"]] : [])],
+              ].map((coluna, i) => (
+                <ul key={i} className="space-y-3">
+                  {coluna.map((item) => {
+                    const [p, nome] = [].concat(item);
+                    const estilo = {
+                      className: "text-sm transition-all",
+                      style: { color: "rgba(250,247,242,0.5)" },
+                      onMouseEnter: (e) => (e.target.style.color = "var(--gold)"),
+                      onMouseLeave: (e) => (e.target.style.color = "rgba(250,247,242,0.5)"),
+                    };
+                    return <li key={p}>{nome ? <Link to={"/" + p} {...estilo}>{nome}</Link> : <button onClick={() => setPage(p)} {...estilo}>{t("nav." + p)}</button>}</li>;
+                  })}
+                </ul>
               ))}
-            </ul>
+            </div>
           </div>
 
           {/* 3. Contactos e Horário */}
@@ -3713,23 +3718,27 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
               {[
                 {
                   Icon: OptometryIcon,
+                  para: "exame-de-vista-gratuito",
                   title: t("home.svc1Title"),
                   desc: t("home.svc1Desc"),
                 },
                 {
                   Icon: LensIcon,
+                  para: "lentes-de-contacto",
                   title: t("home.svc2Title"),
                   desc: t("home.svc2Desc"),
                 },
                 {
                   Icon: CardIcon,
+                  para: "exame-visao-carta-de-conducao",
                   title: t("home.svc3Title"),
                   desc: t("home.svc3Desc"),
                 },
-              ].map(({ Icon, title, desc }, i) => (
-                <div
+              ].map(({ Icon, para, title, desc }, i) => (
+                <Link
                   key={i}
-                  className={`card-hover p-8 rounded-2xl bg-white border fade-up-${
+                  to={i18n.language === "pt" ? "/" + para : `/${i18n.language}/services`}
+                  className={`block card-hover p-8 rounded-2xl bg-white border fade-up-${
                     i + 1
                   }`}
                   style={{ borderColor: "var(--mist)" }}
@@ -3752,7 +3761,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                   >
                     {desc}
                   </p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -3892,7 +3901,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
   };
   /* SERVICES PAGE */
   const ServicesPage = ({ openBook, setPage }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const servicesData = [
       {
         title: t("services.t1"),
@@ -3964,6 +3973,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
        img: "https://i.postimg.cc/KjLFzDfn/newarta-eye-care-5016078-1920.jpg",
         actionLabel: t("services.aAgendar"),
         actionFn: () => openBook("Consulta de Optometria"),
+        saberMais: ["/exame-de-vista-gratuito", "sobre o exame de vista"],
       },
       {
         title: t("services.t2"),
@@ -4026,6 +4036,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
         img: "https://i.postimg.cc/xd7WzbXY/maximilianovich-doctor-5710159-1920.jpg",
         actionLabel: t("services.aExame"),
        actionFn: () => openBook("Exame Carta de Condução"),
+        saberMais: ["/exame-visao-carta-de-conducao", "sobre o exame para a carta de condução"],
       },
       {
         title: t("services.t3"),
@@ -4084,6 +4095,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
         img: "https://i.postimg.cc/MZySsB2x/Contactologia-1-300x300.png",
         actionLabel: t("services.aAgendar"),
         actionFn: () => openBook("Consulta de Contactologia"),
+        saberMais: ["/lentes-de-contacto", "sobre lentes de contacto"],
       },
       {
         title: t("services.t4"),
@@ -4201,9 +4213,9 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
               minutos de duração para ambos os olhos.
             </p>
             <p className="mb-6">
-              Se sentir algum desconforto na vista tal como picadas, vermelhidão
-              ou dor, visite-nos que os nossos técnicos especializados medirão
-              de imediato a sua tensão ocular.
+              A medição pode fazer parte do seu acompanhamento regular. Se tiver
+              o olho vermelho, dor ou alterações na visão, fale primeiro com um
+              médico ou ligue para o SNS 24: 808 24 24 24.
             </p>
             <div
               className="p-5 rounded-xl border-l-4"
@@ -4301,6 +4313,13 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                   >
                     {srv.actionLabel} <ArrowRight size={16} />
                   </button>
+                  {i18n.language === "pt" && srv.saberMais && (
+                    <p className="mt-5">
+                      <Link to={srv.saberMais[0]} className="text-sm font-semibold underline" style={{ color: "var(--forest)" }}>
+                        Saber mais<span className="sr-only"> {srv.saberMais[1]}</span>
+                      </Link>
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
@@ -4362,6 +4381,8 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
         q: "E se eu não avançar para a compra de óculos?",
         a: "O exame gratuito está associado à compra dos óculos novos na loja. Sem compra, o exame tem o custo de 50€.",
       },
+      { q: "Fazem exames a crianças?", a: "Em geral, a partir dos 8 anos. Se a criança for mais nova, fale connosco." },
+      { q: "O que devo levar?", a: "Os óculos que usa, a última receita e o cartão do seguro, se tiver." },
     ];
 
     return (
@@ -4372,7 +4393,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
               O Nosso Cuidado
             </p>
             <h1 className="font-display mb-6" style={{ fontSize: "clamp(2.2rem,4.4vw,3.4rem)", color: "var(--forest)", lineHeight: 1.1 }}>
-              Exame de vista gratuito em Parede
+              Exame de vista na Parede
             </h1>
             <p className="text-base leading-relaxed mx-auto" style={{ maxWidth: 620, color: "var(--forest-light)" }}>
               Uma avaliação completa à sua visão, com os mesmos especialistas que
@@ -4588,6 +4609,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
      que só abria com JavaScript). Substitui o antigo modal de /vantagens;
      "Ver Seguros e Acordos" passou a ligar aqui. */
   const SegurosEAcordosPage = ({ openBook }) => {
+    const { i18n } = useTranslation();
     // Listas em src/data/loja.js, partilhadas com os assistentes do chat.
     const acordosDiretos = SEGUROS.diretos;
     const outrosProtocolos = SEGUROS.outros;
@@ -4624,7 +4646,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                   className="px-4 py-2 rounded-lg text-sm font-bold border shadow-sm flex items-center gap-2"
                   style={{ borderColor: novo ? "var(--gold)" : "var(--mist)", color: "var(--forest)", background: "white" }}
                 >
-                  {nome}
+                  {nome === "Multicare" && i18n.language === "pt" ? <Link to="/otica-multicare" className="underline">{nome}</Link> : nome}
                   {novo && (
                     <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold text-white" style={{ background: "var(--gold)" }}>
                       NOVO
@@ -6211,7 +6233,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                 onClick={() => openBook("Consulta de Optometria")}
                 className="btn-forest w-full py-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2"
               >
-                <Calendar size={15} /> Agendar Consulta Gratuita
+                <Calendar size={15} /> Agendar consulta
               </button>
             </div>
             <div
@@ -6329,7 +6351,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             </div>
             <div className="grid sm:grid-cols-2 gap-4 mt-6">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=R.+31+de+Janeiro+8+B,+2775-295+Parede"
+                href={LOJA.mapa}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-forest px-6 py-4 rounded-xl font-semibold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg"
@@ -6420,10 +6442,8 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
 /* ── SEO: título, meta description, imagem OG e canonical por página ──
    SITE_URL é o domínio de produção — usado para construir URLs absolutos
    (canonical, og:url, og:image) exigidos pelo Open Graph e pelos crawlers.
-   upsertHeadTag/setJsonLd escrevem diretamente no <head>, tal como já se
+   upsertHeadTag e setJsonLd (./seo) escrevem diretamente no <head>, tal como já se
    fazia aqui para o <title>/meta description — sem bibliotecas novas. */
-const SITE_URL = "https://optica13.shop";
-
 function upsertHeadTag(selector, tagName, attrs) {
   let el = document.querySelector(selector);
   if (!el) {
@@ -6436,21 +6456,6 @@ function upsertHeadTag(selector, tagName, attrs) {
   if (attrs.content !== undefined) el.setAttribute("content", attrs.content);
   if (attrs.href !== undefined) el.setAttribute("href", attrs.href);
   return el;
-}
-
-function setJsonLd(id, data) {
-  let el = document.getElementById(id);
-  if (!el) {
-    el = document.createElement("script");
-    el.type = "application/ld+json";
-    el.id = id;
-    document.head.appendChild(el);
-  }
-  el.textContent = JSON.stringify(data);
-}
-
-function removeJsonLd(id) {
-  document.getElementById(id)?.remove();
 }
 
 /* ── Devolução e envio, para o JSON-LD "Offer" dos produtos ──────────────
@@ -6532,13 +6537,14 @@ const META_INTL = {
 };
 
 const PAGE_META = {
+  ...PAGINAS_LOCAIS,
   home: {
-    title: "Óptica 13 | Especialistas na sua Visão",
-    description: "Na Óptica 13 na Parede cuidamos da sua visão. Marque a sua consulta gratuita, descubra a nossa coleção premium e aproveite os nossos descontos exclusivos.",
+    title: "Ótica na Parede, Cascais | Óptica 13, desde 1986",
+    description: "Ótica na Parede, em Cascais, desde 1986. Exame de vista gratuito na compra dos óculos e acordo direto com Multicare, Médis, AdvanceCare e outros seguros.",
     image: SITE_URL + "/fotos/front-cuidado.webp",
   },
   services: {
-    title: "Serviços | Óptica 13",
+    title: "Serviços de Ótica na Parede, Cascais | Óptica 13",
     description: "Optometria, contactologia, certificados de condução e mais. Conheça os serviços especializados da Óptica 13 na Parede.",
     image: SITE_URL + "/fotos/serv-acompanhamento.webp",
   },
@@ -6582,8 +6588,8 @@ const PAGE_META = {
     image: SITE_URL + "/fotos/serv-acompanhamento.webp",
   },
   "exame-de-vista-gratuito": {
-    title: "Exame de Vista Gratuito em Parede | Óptica 13",
-    description: "Marque o seu exame de vista gratuito na Óptica 13, em Parede. Avaliação completa com os nossos especialistas, sem custo na compra dos seus óculos.",
+    title: "Exame de Vista na Parede, Cascais | Óptica 13",
+    description: "Exame de vista na Parede, em Cascais. Gratuito na compra dos óculos na Óptica 13. Só o exame: 50 €. Marque online.",
     image: SITE_URL + "/fotos/scroll-exame.webp",
   },
   "seguros-e-acordos": {
@@ -6602,7 +6608,7 @@ const PAGE_META = {
     image: SITE_URL + "/fotos/sobre-1.webp",
   },
   contact: {
-    title: "Contactos | Óptica 13",
+    title: "Contactos e Horário | Óptica 13, Parede, Cascais",
     description: "Contacte a Óptica 13 na Parede. Telefone, morada, horário e formulário de contacto.",
     image: SITE_URL + "/fotos/logo-optica13.png",
   },
@@ -6649,7 +6655,8 @@ function MainLayout({ lng = "pt" }) {
   // Troca de idioma mantendo a página atual (e os filtros/query).
   const changeLang = (newLng) => {
     const np = newLng === "pt" ? "" : "/" + newLng;
-    const rest = page === "home" ? "" : "/" + page;
+    // As páginas locais só existem em português: noutra língua, vai-se à inicial.
+    const rest = page === "home" || PAGINAS_LOCAIS[page] ? "" : "/" + page;
     navigate((np + rest || "/") + (location.search || ""));
   };
 
@@ -6892,6 +6899,9 @@ const openBook = (service = "Consulta Geral", produto = null) => {
             <Route path="consultoria-de-imagem" element={<ConsultoriaImagemPage openBook={openBook} />} />
             <Route path="exame-de-vista-gratuito" element={<ExameVistaGratuitoPage openBook={openBook} />} />
             <Route path="seguros-e-acordos" element={<SegurosEAcordosPage openBook={openBook} />} />
+            {Object.keys(PAGINAS_LOCAIS).map((id) => (
+              <Route key={id} path={id} element={lng === "pt" ? <PaginaLocal id={id} openBook={openBook} openGallery={() => setRbGalleryOpen(true)} /> : <Navigate to={`/${id}`} replace />} />
+            ))}
             <Route path="orcamento" element={<OrcamentoPage catalogo={CATALOGO} openBook={openBook} />} />
             <Route path="about" element={<AboutPage setPage={setPage} />} />
             <Route path="contact" element={<ContactPage openBook={openBook} />} />

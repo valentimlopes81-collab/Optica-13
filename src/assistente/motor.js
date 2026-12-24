@@ -13,7 +13,7 @@
      agora,         Date (opcional, para testes)
    }
    ════════════════════════════════════════════════════════════════ */
-import { TEMAS, INICIO, MARCAS_FORA, PALAVRAS, SERVICOS, SERVICOS_A_PERGUNTAR } from "../data/assistente";
+import { TEMAS, INICIO, MARCAS_FORA, PALAVRAS, SERVICOS, SERVICOS_A_PERGUNTAR, SO_EM_PORTUGUES } from "../data/assistente";
 import { LOJA, SEGUROS } from "../data/loja";
 import { detetarAlarme } from "./alarmes";
 import { avisosProximos, dataEspecial, detetarDatas, eFeriado, horaDeLisboa, porExtenso, soSobreDatas } from "./datas";
@@ -290,7 +290,7 @@ function comecarEscolha(estado, ctx, criterios = {}) {
 }
 
 /* ── Respostas ───────────────────────────────────────────────────── */
-const botoesValidos = (ids, ctx) => (ids || []).filter((b) => !b.startsWith("tema:") || lerTema(b.slice(5), ctx));
+const botoesValidos = (ids, ctx) => (ids || []).map((b) => (ctx.lng !== "pt" && SO_EM_PORTUGUES[b]) || b).filter((b) => !b.startsWith("tema:") || lerTema(b.slice(5), ctx));
 
 const perguntarServico = (ctx) => ({ agente: "rodrigo", texto: ui(ctx, "marcacao.pergunta"), botoes: SERVICOS_A_PERGUNTAR.map((s) => `marcar:${s}`) });
 
@@ -438,6 +438,7 @@ function responderEm(mensagem, estadoAnterior, ctx) {
   if (seguro) {
     const base = seguro.tipo === "direto" || seguro.tipo === "desconhecido" ? "seguros" : "protocolos";
     const r = responderTema(base, estado, ctx, { texto: ui(ctx, `seguros.${seguro.tipo}`, { seguro: seguro.nome }) });
+    if (seguro.nome === "Multicare") r.mensagens[0].botoes = botoesValidos(["pagina:otica-multicare", "pagina:orcamento", "marcar"], ctx);
     if (seguro.tipo === "desconhecido") r.mensagens[0].botoes = ["whatsapp", "telefone", "pagina:seguros-e-acordos"];
     return r;
   }
