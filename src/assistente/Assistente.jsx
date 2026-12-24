@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Send, X } from "lucide-react";
 import { ESTADO_INICIAL, carregar, ligacao, ligacaoWhatsApp, lojaAberta, responder, rotulo, saudar, servico, ui } from "./motor";
-import { SALDOS_PLACEHOLDER } from "../saldosData";
+import { temFoto } from "../data/produtos";
 import pt from "../i18n/locales/pt.json";
 import en from "../i18n/locales/en.json";
 import es from "../i18n/locales/es.json";
@@ -133,12 +133,12 @@ export default function Assistente({ lng = "pt", catalogo, setPage, openBook, op
     juntar([{ de: "user", texto }], responder(texto, estado, ctx));
   };
 
-  const handleBotao = (botao) => {
+  const handleBotao = (botao, msg) => {
     const [tipo, valor] = botao.split(":");
     if (tipo === "pagina") { minimizar(false); setPage(valor); return; }
     if (tipo === "galeria") { minimizar(false); openGallery(); return; }
     if (tipo === "marcar" && valor) { minimizar(false); openBook(servico(botao)); return; }
-    juntar([{ de: "user", texto: rotulo(botao, ctx) }], carregar(botao, estado, ctx));
+    juntar([{ de: "user", texto: rotulo(botao, ctx, msg.lng) }], carregar(botao, estado, ctx, msg.lng));
   };
 
   const verModelo = (p) => {
@@ -153,12 +153,12 @@ export default function Assistente({ lng = "pt", catalogo, setPage, openBook, op
     const style = urgente
       ? { borderColor: "var(--wine)", color: "#fff", background: "var(--wine)" }
       : { borderColor: "var(--forest)", color: "var(--forest)", background: "#fff" };
-    const href = ligacao(botao, estado, ctx);
+    const href = ligacao(botao, estado, msg.lng ? { ...ctx, lng: msg.lng } : ctx);
     if (href) {
       const fora = href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {};
       return <a key={botao} href={href} {...fora} className={PILL} style={style}>{texto}</a>;
     }
-    return <button key={botao} type="button" onClick={() => handleBotao(botao)} className={PILL} style={style}>{texto}</button>;
+    return <button key={botao} type="button" onClick={() => handleBotao(botao, msg)} className={PILL} style={style}>{texto}</button>;
   };
 
   const renderProduto = (id) => {
@@ -166,16 +166,17 @@ export default function Assistente({ lng = "pt", catalogo, setPage, openBook, op
     if (!p) return null;
     return (
       <li key={id} className="flex items-center gap-3 p-2 border" style={{ background: "#fff", borderColor: "var(--mist)" }}>
-        <img
+        {temFoto(p) && <img
           src={p.image}
           alt={p.name}
           className="w-20 h-16 object-contain flex-shrink-0"
           style={{ background: "#f5f4f0" }}
-          onError={(e) => { if (!e.currentTarget.src.endsWith(SALDOS_PLACEHOLDER)) e.currentTarget.src = SALDOS_PLACEHOLDER; }}
-        />
+          onError={(e) => { e.currentTarget.style.display = "none"; }}
+        />}
         <div className="min-w-0 flex-1 normal-case">
           <p className="text-[11px] truncate" style={{ color: "#777" }}>{p.brand}</p>
           <p className="text-sm font-semibold leading-tight" style={{ color: "var(--forest)" }}>{p.name}</p>
+          {p.isSaldo && <p className="text-[11px] mt-0.5" style={{ color: "var(--wine)" }}>{ui(ctx, "saldosEtiqueta")}</p>}
           <div className="flex items-center justify-between gap-2 mt-1">
             <span className="text-sm">€{p.price}</span>
             <button type="button" onClick={() => verModelo(p)} aria-label={`${ui(ctx, "botoes.verModelo")}: ${p.name}`} className="text-xs font-semibold underline py-1.5" style={{ color: "var(--wine)", textTransform: "none" }}>

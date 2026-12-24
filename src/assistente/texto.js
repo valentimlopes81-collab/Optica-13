@@ -7,6 +7,7 @@ export const normalizar = (s) =>
     .replace(/œ/g, "oe")
     .replace(/ß/g, "ss")
     .replace(/ª|º/g, "")
+    .replace(/%/g, " por cento ")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9€]+/g, " ")

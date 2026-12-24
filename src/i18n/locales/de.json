@@ -106,6 +106,8 @@
       "greeting": "Hallo! Ich bin Rodrigo, der virtuelle Assistent von Óptica 13. Wie kann ich Ihnen helfen?"
     },
     "virtual": "Virtueller Assistent",
+    "crianca": "Geht es Ihnen um eine Brille oder um den Sehtest?",
+    "saldosEtiqueta": "Sale · im Geschäft ansehen",
     "e": "und",
     "enviar": "Senden",
     "conversaRotulo": "Unterhaltung mit dem Assistenten",
@@ -151,6 +153,8 @@
       "semMarca": "Ich habe im Katalog der Website keine Modelle von {{marca}} gefunden. Unser Team bestätigt Ihnen, ob es sie im Geschäft gibt.",
       "encontreiMarca": "Diese Modelle von {{marca}} habe ich in unserem Katalog gefunden:",
       "aproximados": "Ich habe kein Modell gefunden, das alles erfüllt. Diese kommen am nächsten, unterscheiden sich aber bei: {{faltas}}.",
+      "soSaldos": "Ich habe keine Modelle mit Foto, die Ihrem Wunsch entsprechen. Diese habe ich im Sale gefunden, zum Ansehen im Geschäft:",
+      "encontreiSaldos": "Diese Modelle habe ich im Sale gefunden, zum Ansehen im Geschäft:",
       "saldosSemDados": "Einige sind Sale-Artikel: Zu diesen habe ich keine Angaben zu Geschlecht oder Form.",
       "modelo": "Dieses Modell habe ich in unserem Katalog gefunden:"
     },
@@ -232,7 +236,7 @@
       "robo": ["sind sie ein mensch", "bist du ein mensch", "sind sie eine person", "bist du eine person", "sind sie ein roboter", "bist du ein roboter", "roboter", "bot", "chatbot", "künstliche intelligenz", "sind sie echt", "spreche ich mit einem menschen", "wer sind sie", "wer bist du"],
       "pessoa": ["mit einem menschen sprechen", "mit einer person sprechen", "mit jemandem sprechen", "mit jemandem reden", "mit einem mitarbeiter sprechen", "mit dem team sprechen", "echte person", "echter mensch", "kundenservice", "kundendienst"],
       "obrigado": ["danke", "vielen dank", "dankeschön", "danke schön"],
-      "ola": ["hallo", "guten tag", "guten morgen", "guten abend", "servus", "moin"],
+      "ola": ["hallo", "guten tag", "guten morgen", "guten abend", "servus", "moin", "frohe weihnachten", "schöne feiertage"],
       "sim": ["ja", "klar", "ok", "okay", "gern", "gerne", "natürlich"],
       "nao": ["nein", "nichts", "nein danke"],
       "tantoFaz": ["egal", "ist mir egal", "beliebig", "weiß nicht", "weiß ich nicht", "keine ahnung", "kein limit"]
@@ -254,6 +258,26 @@
       }
     },
     "temas": {
+      "prazo_oculos": {
+        "nome": "Dauer bis zur fertigen Brille",
+        "resposta": "In der Regel dauert eine Brille mit Korrektionsgläsern etwa 4 Werktage: Wir bestellen die Gläser beim Lieferanten und setzen sie im Geschäft ein. Je nach Glastyp kann es abweichen.",
+        "palavras": ["wie lange dauert brille", "wie lange dauert die brille", "wie lange dauert es bis brille fertig", "wie lange brille fertig", "wie viele tage brille", "wann ist brille fertig", "wie lange dauern gläser", "lieferzeit brille"]
+      },
+      "oculos_crianca": {
+        "nome": "Kinderbrillen",
+        "resposta": "Ja, wir haben Kinderbrillen, ungefähr ab 6 Jahren. Sie können sie im Geschäft ansehen.",
+        "palavras": ["brille für kinder", "brillen für kinder", "brille für kind", "kinderbrille", "kinderbrillen", "brille für sohn", "brille für tochter", "fassungen für kinder"]
+      },
+      "desconto20": {
+        "nome": "20 % Rabatt",
+        "resposta": "Der Rabatt von 20 % gilt nur für die Kollektionen. Er ist nicht mit dem Sale oder dem Outlet kombinierbar.",
+        "palavras": ["20%", "20 prozent", "20% rabatt", "zwanzig prozent", "rabattcode", "gutscheincode", "gutschein", "coupon", "voucher", "kombinierbar", "rabatte kombinieren", "rabatt im sale", "rabatt auf sale"]
+      },
+      "envios_ilhas": {
+        "nome": "Versand auf die Inseln",
+        "resposta": "Ja, wir liefern auf die Azoren und nach Madeira. Kosten und Lieferzeit sind etwas höher als für das portugiesische Festland. Die Beträge bestätigen wir Ihnen per WhatsApp.",
+        "palavras": ["azoren", "madeira", "versand azoren", "versand madeira", "lieferung azoren", "lieferung madeira", "liefern azoren", "liefern madeira", "liefern auf die azoren", "liefern nach madeira", "inseln", "versand inseln", "funchal"]
+      },
       "exame_preco": {
         "nome": "Preis des Sehtests",
         "resposta": "Der Sehtest ist beim Kauf Ihrer Brille bei Óptica 13 kostenlos. Nur der Sehtest, ohne Kauf, kostet 50 €.",
@@ -361,8 +385,8 @@
       },
       "feriados": {
         "nome": "Feiertage",
-        "resposta": "Ich habe keine Informationen zu Feiertagen oder besonderen Öffnungszeiten. Fragen Sie uns per WhatsApp oder unter {{telefone}}.",
-        "palavras": ["feiertag", "feiertage", "feiertagen", "weihnachten", "heiligabend", "silvester", "neujahr", "ostern", "karneval", "sonderöffnungszeiten", "an weihnachten geöffnet", "weihnachten geöffnet", "geöffnet weihnachten", "feiertag geöffnet", "geöffnet feiertag", "weihnachten offen"]
+        "resposta": "An Feiertagen haben wir meist geschlossen, an manchen aber geöffnet. Fragen Sie uns bitte, bevor Sie kommen.",
+        "palavras": ["feiertag", "feiertage", "feiertagen", "ostern", "karneval", "sonderöffnungszeiten", "feiertag geöffnet", "geöffnet feiertag"]
       },
       "saude": {
         "nome": "Augengesundheit",
@@ -429,7 +453,11 @@
     "cor": "Farbe",
     "formato": "Form",
     "estilo": "Stil",
-    "aRever": "[ZU PRÜFEN]",
+    "saldoDesc": "Ein Stück aus einer früheren Kollektion, im Geschäft verfügbar. Reservieren Sie es, um es unverbindlich anzusehen und anzuprobieren.",
+    "medida": "Größe",
+    "medidaNota": "Glasbreite und Stegbreite in mm",
+    "pedirFoto": "Foto per WhatsApp anfragen",
+    "pedirFotoMsg": "Hallo! Können Sie mir ein Foto dieses Modells schicken? {{nome}}, Ref. {{ref}}",
     "faces": "Empfohlene Gesichtsformen",
     "warranty": "2 Jahre Garantie",
     "returns": "14 Tage Rückgabe",
@@ -492,6 +520,7 @@
     "eyebrow": "Exklusives Angebot",
     "title": "Gehen Sie nicht mit leeren Händen.",
     "subPara": "E-Mail eintragen und sofort 20% Rabatt erhalten.",
+    "cond": "Gültig für die Kollektionen. Nicht mit Sale oder Outlet kombinierbar.",
     "emailPlaceholder": "Geben Sie Ihre beste E-Mail ein",
     "submitBtn": "Ich will meine 20%",
     "submitProcessing": "Wird verarbeitet...",

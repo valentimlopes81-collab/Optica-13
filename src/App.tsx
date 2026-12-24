@@ -5,13 +5,14 @@ import { Analytics } from '@vercel/analytics/react';
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGS } from "./i18n";
 import { translateAttr } from "./i18n/productTerms";
-import { SALDOS, SALDOS_PLACEHOLDER } from "./saldosData";
+import { SALDOS } from "./saldosData";
+import { medidaDe, temFoto } from "./data/produtos";
 import { LOJA, SEGUROS } from "./data/loja";
 import Assistente from "./assistente/Assistente";
 import { SERVICOS } from "./data/assistente";
 import OrcamentoPage from "./pedidos/OrcamentoPage";
 import { Armadilha, ErroCampo, ErroEnvio, PartilharLista, PedirOrcamento, Referencia, usePedido } from "./pedidos/Pedido";
-import { SERVICO, TIPOS, dadosDoModelo, emailValido, linhas, telefoneValido } from "./pedidos/enviarPedido";
+import { SERVICO, TIPOS, dadosDoModelo, emailValido, linhas, telefoneValido, whatsAppLoja } from "./pedidos/enviarPedido";
 import './global.css';
 import {
   Glasses,
@@ -322,7 +323,7 @@ function loadCart() {
   }
 }
 function findProductById(id) {
-  return QUIZ_PRODUCTS.find((p) => p.id === id) || null;
+  return CATALOGO.find((p) => p.id === id) || null;
 }
 
 /* ── DRAWER DE FAVORITOS ──────────────────────────────────────── */
@@ -355,9 +356,11 @@ function FavoritesDrawer({ open, onClose, favorites, onOpenProduct, onToggleFavo
             <ul>
               {items.map((p) => (
                 <li key={p.id} className="flex items-center gap-4 px-6 py-4 border-b" style={{ borderColor: "var(--mist)" }}>
+                  {temFoto(p) && (
                   <div className="w-16 h-16 flex-shrink-0 overflow-hidden" style={{ background: "#f2f1ee" }}>
                     <Img src={p.image} alt={p.name} className={`w-full h-full object-cover ${p.originalPrice ? "" : "mix-blend-multiply"}`} />
                   </div>
+                  )}
                   <button onClick={() => { onOpenProduct(p); onClose(); }} className="flex-1 text-left">
                     <p className="text-[11px] uppercase tracking-wide" style={{ color: "var(--forest-light)" }}>{p.brand}</p>
                     <p className="font-semibold text-sm" style={{ color: "var(--forest)" }}>{p.name}</p>
@@ -2274,6 +2277,10 @@ function ExitPopup({ onClose }) {
                 )}
               </form>
 
+              <p className="mt-4 text-xs text-center leading-relaxed" style={{ color: "#666" }}>
+                {t("newsletter.cond")}
+              </p>
+
               <button
                 onClick={onClose}
                 className="mt-6 text-xs w-full text-center block underline"
@@ -2346,9 +2353,6 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
   // enevoado nelas — desativa-se para produtos com originalPrice.
   const plainPhoto = !!product?.originalPrice;
 
-  // Artigos de saldos ainda sem foto: usa o placeholder "Foto em breve".
-  const imgFallback = product?.isSaldo ? SALDOS_PLACEHOLDER : undefined;
-
   // Junta a foto de capa com as fotos extra
   const allImages = product?.gallery ? [product.image, ...product.gallery] : [product?.image];
 
@@ -2374,6 +2378,17 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
 
   if (!product) return null;
 
+  // Um campo vazio nunca se mostra: nem caixa, nem título, nem texto provisório.
+  const comFoto = temFoto(product);
+  const medida = product.isSaldo ? medidaDe(product) : null;
+  const descricao = product.description || (product.isSaldo ? t("product.saldoDesc") : "");
+  const atributos = [
+    [t("product.material"), product.material],
+    [t("product.cor"), product.color],
+    [t("product.formato"), product.shape],
+    [t("product.estilo"), product.style],
+  ].filter(([, v]) => v);
+
   return (
     <div
       className="modal-backdrop fixed inset-0 z-[350] flex items-end sm:items-center justify-center p-0 sm:p-6"
@@ -2395,8 +2410,8 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
         </button>
 
         <div className="flex flex-col md:flex-row h-full overflow-y-auto scrollbar-hide">
-          {/* Lado da Imagem com Galeria — oculto nos artigos de saldos (sem foto) */}
-          {!product.isSaldo && (
+          {/* Lado da Imagem com Galeria — só se houver fotografia */}
+          {comFoto && (
           <div className="w-full md:w-1/2 flex flex-col" style={{ background: "#fafafa" }}>
             {/* Foto Grande Ativa, com o nome do modelo em marca de água por trás */}
             <div className="relative img-zoom flex-1 h-[350px] md:h-auto min-h-[300px] overflow-hidden flex items-center justify-center p-8">
@@ -2410,7 +2425,6 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
               <Img
                 src={activeImage}
                 alt={product.name}
-                fallbackSrc={imgFallback}
                 className={`w-full h-full object-contain transition-all duration-500 ease-in-out ${plainPhoto ? "" : "mix-blend-multiply"}`}
               />
             </div>
@@ -2430,7 +2444,7 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
                     }`}
                     style={{ background: "var(--mist)" }}
                   >
-                    <Img src={img} alt={`Galeria ${idx + 1}`} fallbackSrc={imgFallback} className={`w-full h-full object-cover ${plainPhoto ? "" : "mix-blend-multiply"}`} />
+                    <Img src={img} alt={`Galeria ${idx + 1}`} className={`w-full h-full object-cover ${plainPhoto ? "" : "mix-blend-multiply"}`} />
                   </button>
                 ))}
               </div>
@@ -2439,7 +2453,7 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
           )}
 
           {/* Lado da Informação */}
-          <div className={`w-full ${product.isSaldo ? "" : "md:w-1/2"} p-8 md:p-12 flex flex-col bg-white`}>
+          <div className={`w-full ${comFoto ? "md:w-1/2" : ""} p-8 md:p-12 flex flex-col bg-white`}>
             <div className="flex items-start justify-between mb-4">
               <div>
                 <p
@@ -2454,7 +2468,20 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
                 >
                   {product.name}
                 </h2>
-                {product.originalPrice && product.originalPrice > product.price && (
+                {product.isSaldo && (
+                  <div className="flex items-center gap-2 flex-wrap mt-3">
+                    <span
+                      className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5"
+                      style={{ background: "var(--cream-dark)", color: "#666", border: "1px solid var(--mist)" }}
+                    >
+                      {product.category === "Óculos de Sol" ? t("category.sol") : t("category.aros")}
+                    </span>
+                    <span className="text-xs uppercase tracking-wide" style={{ color: "#666" }}>
+                      {t("saldos.ref")} {product.codigo}
+                    </span>
+                  </div>
+                )}
+                {!product.isSaldo && product.originalPrice > product.price && (
                   <p
                     className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide mt-3 px-3 py-1.5"
                     style={{ background: "var(--wine-soft)", color: "var(--wine)" }}
@@ -2463,7 +2490,7 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
                   </p>
                 )}
               </div>
-              <div className="flex items-center gap-2 flex-shrink-0 ml-4">
+              <div className={`flex items-center gap-2 flex-shrink-0 ml-4 ${comFoto ? "" : "mr-8 md:mr-0"}`}>
                 {/* Favorito */}
                 <button
                   onClick={onToggleFavorite}
@@ -2488,8 +2515,8 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
               className="font-display text-4xl md:text-5xl font-light mb-6 flex items-baseline gap-3 flex-wrap"
               style={{ color: "var(--forest)" }}
             >
-              <span>€{product.price}</span>
-              {product.originalPrice && product.originalPrice > product.price && (
+              <span>{product.price > 0 ? `€${product.price}` : t("saldos.sobConsulta")}</span>
+              {product.originalPrice > product.price && (
                 <>
                   <span className="text-xl font-normal line-through" style={{ color: "#aaa" }}>
                     €{product.originalPrice}
@@ -2503,26 +2530,31 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
                 </>
               )}
             </p>
-            {product.originalPrice && product.originalPrice > product.price && (
+            {product.originalPrice > product.price && (
               <p className="text-sm font-semibold mb-6 -mt-4" style={{ color: "var(--wine)" }}>
                 {t("product.save")} €{product.originalPrice - product.price} {t("product.saveStore")}
               </p>
             )}
 
+            {medida && (
+              <p className="text-sm mb-6" style={{ color: "var(--forest)" }}>
+                <strong>{t("product.medida")}: {medida}</strong>{" "}
+                <span style={{ color: "#666" }}>({t("product.medidaNota")})</span>
+              </p>
+            )}
+
+            {descricao && (
             <p
               className="text-base leading-relaxed mb-8"
               style={{ color: "#555" }}
             >
-              {product.description}
+              {descricao}
             </p>
+            )}
 
+            {atributos.length > 0 && (
             <div className="grid grid-cols-2 gap-4 mb-8">
-              {[
-                [t("product.material"), product.material],
-                [t("product.cor"), product.color],
-                [t("product.formato"), product.shape],
-                [t("product.estilo"), product.style],
-              ].map(([k, v]) => (
+              {atributos.map(([k, v]) => (
                 <div
                   key={k}
                   className="p-4 rounded-2xl border"
@@ -2539,13 +2571,14 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
                   </p>
                   <p
                     className="text-sm font-semibold"
-                    style={{ color: v ? "var(--forest)" : "#b0531f" }}
+                    style={{ color: "var(--forest)" }}
                   >
-                    {v ? translateAttr(v, i18n.language) : t("product.aRever")}
+                    {translateAttr(v, i18n.language)}
                   </p>
                 </div>
               ))}
             </div>
+            )}
 
             {product.faceShape?.length > 0 && (
             <div className="mb-8">
@@ -2573,6 +2606,8 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
             </div>
             )}
 
+            {!product.isSaldo && (
+            <>
             {/* Trust Section */}
             <div className="mb-4 grid grid-cols-2 gap-4">
               <div className="flex items-center gap-3 p-4 rounded-xl border bg-gray-50 border-gray-100">
@@ -2618,6 +2653,8 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
             <button onClick={onOrcamento} className="btn-outline-forest hover:bg-gray-50 w-full py-4 mb-8 rounded-xl font-semibold text-sm tracking-wide transition-colors">
               {t("pedido.pedirOrcamento")}
             </button>
+            </>
+            )}
 
             <div className="mt-auto sticky bottom-0 bg-white pt-3 pb-1 space-y-3">
               {/* Saldos: sem compra direta — só reserva para ver em loja */}
@@ -2636,6 +2673,17 @@ function ProductModal({ product, onClose, onAdd, onBook, onBookConsulta, onOrcam
               >
                 <Calendar size={18} /> {product.isSaldo ? t("product.reserveSaldos") : t("product.reserveStore")}
               </button>
+
+              {product.isSaldo && !comFoto && (
+                <a
+                  href={whatsAppLoja(t("product.pedirFotoMsg", { nome: product.name, ref: product.codigo, interpolation: { escapeValue: false } }))}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline-forest hover:bg-gray-50 w-full py-4 rounded-xl font-semibold text-sm tracking-wide flex items-center justify-center text-center transition-colors"
+                >
+                  {t("product.pedirFoto")}
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -5046,7 +5094,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                           {p.badge}
                         </div>
                       )}
-                      {showDiscount && p.originalPrice && p.originalPrice > p.price && (
+                      {showDiscount && p.originalPrice > p.price && (
                         <div
                           className="absolute top-3 right-3 z-10 px-2.5 py-1 text-xs font-semibold text-white"
                           style={{ background: "var(--wine)" }}
@@ -5071,7 +5119,6 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
                         <Img
                           src={p.image}
                           alt={p.name}
-                          fallbackSrc={p.isSaldo ? SALDOS_PLACEHOLDER : undefined}
                           className={`w-full h-full object-cover ${showDiscount ? "" : "mix-blend-multiply"} ${p.isSaldo ? "p-6 opacity-90" : ""}`}
                         />
                       </div>

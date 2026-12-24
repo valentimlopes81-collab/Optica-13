@@ -106,6 +106,8 @@
       "greeting": "¡Hola! Soy Rodrigo, el asistente virtual de Óptica 13. ¿En qué puedo ayudarle?"
     },
     "virtual": "Asistente virtual",
+    "crianca": "¿Quería saber sobre gafas o sobre el examen de la vista?",
+    "saldosEtiqueta": "Rebajas · ver en tienda",
     "e": "y",
     "enviar": "Enviar",
     "conversaRotulo": "Conversación con el asistente",
@@ -151,6 +153,8 @@
       "semMarca": "No he encontrado modelos {{marca}} en el catálogo de la web. Nuestro equipo le confirma si hay en la tienda.",
       "encontreiMarca": "He encontrado estos modelos {{marca}} en nuestro catálogo:",
       "aproximados": "No he encontrado ningún modelo que cumpla todo. Estos son los más parecidos, pero difieren en: {{faltas}}.",
+      "soSaldos": "No tengo modelos con fotografía que cumplan lo que pide. He encontrado estos en las rebajas, para ver en la tienda:",
+      "encontreiSaldos": "He encontrado estos modelos en las rebajas, para ver en la tienda:",
       "saldosSemDados": "Algunos son de rebajas: de esos no tengo información sobre género ni forma.",
       "modelo": "He encontrado este modelo en nuestro catálogo:"
     },
@@ -232,7 +236,7 @@
       "robo": ["eres una persona", "es una persona", "es usted una persona", "eres humano", "es humano", "eres un robot", "es un robot", "eres un bot", "robot", "bot", "chatbot", "inteligencia artificial", "eres real", "estoy hablando con una persona", "quién eres", "quién es usted"],
       "pessoa": ["hablar con una persona", "hablar con alguien", "hablar con un humano", "hablar con el equipo", "hablar con vosotros", "hablar con ustedes", "quiero hablar", "persona real", "atención al cliente", "operador"],
       "obrigado": ["gracias", "muchas gracias", "agradecido", "agradecida"],
-      "ola": ["hola", "buenos días", "buenas tardes", "buenas noches", "buenas"],
+      "ola": ["hola", "buenos días", "buenas tardes", "buenas noches", "buenas", "feliz navidad", "felices fiestas"],
       "sim": ["sí", "si", "claro", "vale", "ok", "de acuerdo", "por supuesto"],
       "nao": ["no", "nada", "no gracias"],
       "tantoFaz": ["me da igual", "da igual", "cualquiera", "indiferente", "no lo sé", "no sé", "sin límite", "no importa"]
@@ -254,6 +258,26 @@
       }
     },
     "temas": {
+      "prazo_oculos": {
+        "nome": "Plazo de las gafas graduadas",
+        "resposta": "En general, las gafas graduadas tardan unos 4 días laborables: pedimos las lentes al proveedor y hacemos el montaje en la tienda. El plazo puede variar según el tipo de lente.",
+        "palavras": ["cuánto tardan gafas", "cuánto tardan las gafas", "cuánto tarda hacer gafas", "cuánto tiempo tardan gafas", "cuánto tardan gafas estar listas", "cuántos días tardan gafas", "plazo de las gafas", "cuándo estarán listas gafas", "cuánto tardan lentes"]
+      },
+      "oculos_crianca": {
+        "nome": "Gafas de niño",
+        "resposta": "Sí, tenemos gafas de niño, a partir de los 6 años, más o menos. Puede verlas en la tienda.",
+        "palavras": ["gafas para niño", "gafas para niña", "gafas para niños", "gafas de niño", "gafas de niños", "gafas infantiles", "gafas para hijo", "gafas para hija", "monturas para niños"]
+      },
+      "desconto20": {
+        "nome": "Descuento del 20%",
+        "resposta": "El descuento del 20% es solo para las colecciones. No se acumula con las rebajas ni con el Outlet.",
+        "palavras": ["20%", "20 por ciento", "descuento del 20%", "veinte por ciento", "código de descuento", "código promocional", "cupón", "cupón de descuento", "vale descuento", "acumula", "acumular", "acumulable", "acumular descuentos", "usar descuento rebajas"]
+      },
+      "envios_ilhas": {
+        "nome": "Envíos a las islas",
+        "resposta": "Sí, enviamos a las Azores y a Madeira. El coste y el plazo son ligeramente superiores a los de Portugal continental. Le confirmamos los valores por WhatsApp.",
+        "palavras": ["azores", "madeira", "envían azores", "envían madeira", "envío azores", "envío madeira", "envíos azores", "envíos madeira", "entregan azores", "entregan madeira", "entregas azores", "entregas madeira", "islas", "envíos islas", "funchal"]
+      },
       "exame_preco": {
         "nome": "Precio del examen",
         "resposta": "El examen de la vista es gratuito con la compra de las gafas en Óptica 13. Solo el examen, sin compra, cuesta 50 €.",
@@ -361,8 +385,8 @@
       },
       "feriados": {
         "nome": "Festivos",
-        "resposta": "No tengo información sobre festivos ni horarios especiales. Consúltenos por WhatsApp o en el {{telefone}}.",
-        "palavras": ["festivo", "festivos", "navidad", "nochebuena", "nochevieja", "año nuevo", "semana santa", "pascua", "carnaval", "horario especial", "abiertos en navidad", "abren navidad", "abren festivo", "abierto navidad", "abierto festivo"]
+        "resposta": "Los festivos solemos cerrar, pero abrimos algunos. Consúltenos antes de venir.",
+        "palavras": ["festivo", "festivos", "semana santa", "pascua", "carnaval", "horario especial", "abren festivo", "abierto festivo"]
       },
       "saude": {
         "nome": "Salud visual",
@@ -429,7 +453,11 @@
     "cor": "Color",
     "formato": "Forma",
     "estilo": "Estilo",
-    "aRever": "[REVISAR]",
+    "saldoDesc": "Pieza de una colección anterior, disponible en la tienda. Resérvela para verla y probársela, sin compromiso.",
+    "medida": "Medida",
+    "medidaNota": "ancho de la lente y del puente, en mm",
+    "pedirFoto": "Pedir una foto por WhatsApp",
+    "pedirFotoMsg": "¡Hola! ¿Pueden enviarme una foto de este modelo? {{nome}}, ref. {{ref}}",
     "faces": "Rostros recomendados",
     "warranty": "Garantía de 2 años",
     "returns": "Devolución en 14 días",
@@ -492,6 +520,7 @@
     "eyebrow": "Oferta Exclusiva",
     "title": "No se vaya con las manos vacías.",
     "subPara": "Registre su correo y reciba al instante un 20% de descuento.",
+    "cond": "Válido en las colecciones. No se acumula con Rebajas ni Outlet.",
     "emailPlaceholder": "Introduzca su mejor correo",
     "submitBtn": "Quiero mi 20%",
     "submitProcessing": "Procesando...",

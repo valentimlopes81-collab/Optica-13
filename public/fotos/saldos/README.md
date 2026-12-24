@@ -14,18 +14,17 @@ loja"** (reaproveita a marcação já existente), nunca uma compra direta.
   lista; podem ser preenchidos campo a campo no futuro se se quiser.
 - **Listagem** — componente `SaldosPage` em `src/App.tsx` (lista por marca +
   separador de categoria Aros/Óculos de Sol + pesquisa por marca/modelo).
-- **Página de produto** — `/saldos/<slug>` continua a funcionar (abre o template
-  de produto, também **sem área de foto** para artigos de saldos), apenas com
-  botão "Reservar para ver em loja".
+- **Página de produto** — `/saldos/<slug>` abre a ficha só com os dados que
+  existem (marca, modelo, referência, categoria, preço e, se vier no nome, a
+  medida). Campos vazios nunca se mostram.
 
 ## Estado: VISÍVEL e indexável
 
 A secção está no menu (desktop/mobile) e no rodapé, e é indexável pelos motores
 de busca (sem `noindex`; `robots.txt` permite tudo).
 
-## Fotos (opcional, não necessário)
+## Fotos (opcional)
 
-Esta pasta e o placeholder `_placeholder.svg` deixaram de ser usados na listagem.
-Se algum dia se quiser mostrar foto de um artigo específico, pode colocar-se
-`public/fotos/saldos/<CODIGO>.jpg` e voltar a ativar a área de imagem — mas, por
-decisão de negócio, a lista funciona assumidamente sem fotos.
+Para mostrar a foto de um artigo, basta pôr aqui o ficheiro `<CODIGO>.jpg`. No
+build seguinte aparece sozinha na ficha, nos favoritos e no chat, e o botão
+"Pedir fotografia" desse artigo desaparece. A lista `/saldos` continua sem fotos.

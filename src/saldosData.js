@@ -6,19 +6,18 @@
    geração sobre o JSON. Edições pontuais (descrição, atributos) são
    permitidas campo a campo.
 
-   IMAGENS: cada artigo aponta para /fotos/saldos/<CODIGO>.jpg.
-   Enquanto esse ficheiro não existir, aparece o placeholder
-   (SALDOS_PLACEHOLDER). Para pôr a foto real de um artigo, basta
-   colocar o ficheiro <CODIGO>.jpg em public/fotos/saldos/ — SEM tocar
-   neste ficheiro. Ver public/fotos/saldos/README.md.
+   CAMPOS VAZIOS: nunca se mostram. Se um dia forem preenchidos (color,
+   material, shape, style, description…), aparecem sozinhos na ficha.
+
+   IMAGENS: para mostrar a foto de um artigo, basta pôr o ficheiro
+   <CODIGO>.jpg em public/fotos/saldos/. A lista das que existem é feita no
+   build (scripts/fotos-saldos.mjs). Ver public/fotos/saldos/README.md.
 
    Marcas PREMIUM (Chopard, Tom Ford, Prada, Fendi, D&G, Swarovski,
    Tag Heuer, Jil Sander, Victoria Beckham, Carolina Herrera, Missoni,
    Moschino, Maxmara, Gianfranco Ferré, John Richmond, Escada) NÃO
    fazem parte desta secção pública e não devem ser adicionadas aqui.
    ════════════════════════════════════════════════════════════════ */
-
-export const SALDOS_PLACEHOLDER = "/fotos/saldos/_placeholder.svg";
 
 export const SALDOS = [
   {
@@ -40,8 +39,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20001,
@@ -62,8 +60,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20002,
@@ -84,8 +81,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20003,
@@ -106,8 +102,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20004,
@@ -128,8 +123,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20005,
@@ -150,8 +144,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20006,
@@ -172,8 +165,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20007,
@@ -194,8 +186,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20008,
@@ -216,8 +207,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20009,
@@ -238,8 +228,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20010,
@@ -260,8 +249,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20011,
@@ -282,8 +270,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20012,
@@ -304,8 +291,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20013,
@@ -326,8 +312,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20014,
@@ -348,8 +333,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20015,
@@ -370,8 +354,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20016,
@@ -392,8 +375,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20017,
@@ -414,8 +396,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20018,
@@ -436,8 +417,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20019,
@@ -458,8 +438,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20020,
@@ -480,8 +459,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20021,
@@ -502,8 +480,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20022,
@@ -524,8 +501,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20023,
@@ -546,8 +522,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20024,
@@ -568,8 +543,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20025,
@@ -590,8 +564,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20026,
@@ -612,8 +585,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20027,
@@ -634,8 +606,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20028,
@@ -656,8 +627,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20029,
@@ -678,8 +648,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20030,
@@ -700,8 +669,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20031,
@@ -722,8 +690,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20032,
@@ -744,8 +711,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20033,
@@ -766,8 +732,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20034,
@@ -788,8 +753,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20035,
@@ -810,8 +774,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20036,
@@ -832,8 +795,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20037,
@@ -854,8 +816,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20038,
@@ -876,8 +837,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20039,
@@ -898,8 +858,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20040,
@@ -920,8 +879,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20041,
@@ -942,8 +900,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20042,
@@ -964,8 +921,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20043,
@@ -986,8 +942,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20044,
@@ -1008,8 +963,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20045,
@@ -1030,8 +984,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20046,
@@ -1052,8 +1005,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20047,
@@ -1074,8 +1026,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20048,
@@ -1096,8 +1047,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20049,
@@ -1118,8 +1068,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20050,
@@ -1140,8 +1089,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20051,
@@ -1162,8 +1110,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20052,
@@ -1184,8 +1131,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20053,
@@ -1206,8 +1152,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20054,
@@ -1228,8 +1173,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20055,
@@ -1250,8 +1194,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20056,
@@ -1272,8 +1215,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20057,
@@ -1294,8 +1236,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20058,
@@ -1316,8 +1257,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20059,
@@ -1338,8 +1278,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20060,
@@ -1360,8 +1299,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20061,
@@ -1382,8 +1320,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20062,
@@ -1404,8 +1341,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20063,
@@ -1426,8 +1362,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20064,
@@ -1448,8 +1383,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20065,
@@ -1470,8 +1404,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20066,
@@ -1492,8 +1425,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20067,
@@ -1514,8 +1446,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20068,
@@ -1536,8 +1467,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20069,
@@ -1558,8 +1488,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20070,
@@ -1580,8 +1509,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20071,
@@ -1602,8 +1530,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20072,
@@ -1624,8 +1551,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20073,
@@ -1646,8 +1572,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20074,
@@ -1668,8 +1593,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20075,
@@ -1690,8 +1614,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20076,
@@ -1712,8 +1635,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20077,
@@ -1734,8 +1656,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20078,
@@ -1756,8 +1677,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20079,
@@ -1778,8 +1698,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20080,
@@ -1800,8 +1719,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20081,
@@ -1822,8 +1740,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20082,
@@ -1844,8 +1761,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20083,
@@ -1866,8 +1782,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20084,
@@ -1888,8 +1803,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20085,
@@ -1910,8 +1824,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20086,
@@ -1932,8 +1845,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20087,
@@ -1954,8 +1866,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20088,
@@ -1976,8 +1887,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20089,
@@ -1998,8 +1908,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20090,
@@ -2020,8 +1929,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20091,
@@ -2042,8 +1950,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20092,
@@ -2064,8 +1971,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20093,
@@ -2086,8 +1992,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20094,
@@ -2108,8 +2013,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20095,
@@ -2130,8 +2034,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20096,
@@ -2152,8 +2055,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20097,
@@ -2174,8 +2076,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20098,
@@ -2196,8 +2097,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20099,
@@ -2218,8 +2118,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20100,
@@ -2240,8 +2139,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20101,
@@ -2262,8 +2160,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20102,
@@ -2284,8 +2181,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20103,
@@ -2306,8 +2202,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20104,
@@ -2328,8 +2223,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20105,
@@ -2350,8 +2244,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20106,
@@ -2372,8 +2265,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20107,
@@ -2394,8 +2286,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20108,
@@ -2416,8 +2307,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20109,
@@ -2438,8 +2328,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20110,
@@ -2460,8 +2349,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20111,
@@ -2482,8 +2370,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20112,
@@ -2504,8 +2391,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20113,
@@ -2526,8 +2412,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20114,
@@ -2548,8 +2433,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20115,
@@ -2570,8 +2454,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20116,
@@ -2592,8 +2475,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20117,
@@ -2614,8 +2496,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20118,
@@ -2636,8 +2517,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20119,
@@ -2658,8 +2538,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20120,
@@ -2680,8 +2559,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20121,
@@ -2702,8 +2580,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20122,
@@ -2724,8 +2601,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20123,
@@ -2746,8 +2622,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20124,
@@ -2768,8 +2643,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20125,
@@ -2790,8 +2664,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20126,
@@ -2812,8 +2685,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20127,
@@ -2834,8 +2706,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20128,
@@ -2856,8 +2727,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20129,
@@ -2878,8 +2748,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20130,
@@ -2900,8 +2769,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20131,
@@ -2922,8 +2790,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20132,
@@ -2944,8 +2811,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20133,
@@ -2966,8 +2832,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20134,
@@ -2988,8 +2853,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20135,
@@ -3010,8 +2874,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20136,
@@ -3032,8 +2895,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20137,
@@ -3054,8 +2916,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20138,
@@ -3076,8 +2937,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20139,
@@ -3098,8 +2958,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20140,
@@ -3120,8 +2979,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20141,
@@ -3142,8 +3000,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20142,
@@ -3164,8 +3021,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20143,
@@ -3186,8 +3042,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20144,
@@ -3208,8 +3063,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20145,
@@ -3230,8 +3084,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20146,
@@ -3252,8 +3105,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20147,
@@ -3274,8 +3126,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20148,
@@ -3296,8 +3147,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20149,
@@ -3318,8 +3168,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20150,
@@ -3340,8 +3189,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20151,
@@ -3362,8 +3210,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20152,
@@ -3384,8 +3231,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20153,
@@ -3406,8 +3252,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20154,
@@ -3428,8 +3273,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20155,
@@ -3450,8 +3294,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20156,
@@ -3472,8 +3315,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20157,
@@ -3494,8 +3336,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20158,
@@ -3516,8 +3357,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20159,
@@ -3538,8 +3378,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20160,
@@ -3560,8 +3399,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20161,
@@ -3582,8 +3420,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20162,
@@ -3604,8 +3441,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20163,
@@ -3626,8 +3462,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20164,
@@ -3648,8 +3483,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20165,
@@ -3670,8 +3504,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20166,
@@ -3692,8 +3525,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20167,
@@ -3714,8 +3546,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20168,
@@ -3736,8 +3567,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20169,
@@ -3758,8 +3588,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20170,
@@ -3780,8 +3609,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20171,
@@ -3802,8 +3630,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20172,
@@ -3824,8 +3651,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20173,
@@ -3846,8 +3672,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20174,
@@ -3868,8 +3693,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20175,
@@ -3890,8 +3714,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20176,
@@ -3912,8 +3735,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20177,
@@ -3934,8 +3756,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20178,
@@ -3956,8 +3777,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20179,
@@ -3978,8 +3798,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20180,
@@ -4000,8 +3819,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20181,
@@ -4022,8 +3840,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20182,
@@ -4044,8 +3861,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20183,
@@ -4066,8 +3882,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20184,
@@ -4088,8 +3903,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20185,
@@ -4110,8 +3924,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20186,
@@ -4132,8 +3945,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20187,
@@ -4154,8 +3966,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20188,
@@ -4176,8 +3987,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20189,
@@ -4198,8 +4008,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20190,
@@ -4220,8 +4029,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20191,
@@ -4242,8 +4050,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20192,
@@ -4264,8 +4071,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20193,
@@ -4286,8 +4092,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20194,
@@ -4308,8 +4113,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20195,
@@ -4330,8 +4134,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20196,
@@ -4352,8 +4155,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20197,
@@ -4374,8 +4176,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20198,
@@ -4396,8 +4197,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20199,
@@ -4418,8 +4218,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20200,
@@ -4440,8 +4239,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20201,
@@ -4462,8 +4260,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20202,
@@ -4484,8 +4281,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20203,
@@ -4506,8 +4302,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20204,
@@ -4528,8 +4323,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20205,
@@ -4550,8 +4344,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20206,
@@ -4572,8 +4365,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20207,
@@ -4594,8 +4386,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20208,
@@ -4616,8 +4407,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20209,
@@ -4638,8 +4428,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20210,
@@ -4660,8 +4449,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20211,
@@ -4682,8 +4470,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20212,
@@ -4704,8 +4491,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20213,
@@ -4726,8 +4512,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20214,
@@ -4748,8 +4533,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20215,
@@ -4770,8 +4554,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20216,
@@ -4792,8 +4575,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20217,
@@ -4814,8 +4596,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20218,
@@ -4836,8 +4617,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20219,
@@ -4858,8 +4638,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20220,
@@ -4880,8 +4659,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20221,
@@ -4902,8 +4680,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20222,
@@ -4924,8 +4701,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20223,
@@ -4946,8 +4722,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20224,
@@ -4968,8 +4743,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20225,
@@ -4990,8 +4764,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20226,
@@ -5012,8 +4785,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20227,
@@ -5034,8 +4806,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20228,
@@ -5056,8 +4827,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20229,
@@ -5078,8 +4848,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
   {
     id: 20230,
@@ -5100,8 +4869,7 @@ export const SALDOS = [
     shape: "",
     style: "",
     faceShape: [],
-    description:
-      "[TEXTO A REVER] Artigo de saldos da Óptica 13. Descrição detalhada em preparação — contacte-nos ou visite a loja para mais informações sobre este modelo.",
+    description: "",
   },
 ];
 
