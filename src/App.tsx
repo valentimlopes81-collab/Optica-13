@@ -2320,9 +2320,11 @@ function CookieBanner({ onEscolha }) {
 
   if (!show) return null;
 
+  // "in-view" logo à partida: encostada ao fundo do ecrã, a faixa nunca chegava
+  // à zona que liga a animação e no computador ficava invisível.
   return (
     <div 
-      className="fixed bottom-0 left-0 right-0 z-[300] p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 fade-up shadow-[0_-10px_40px_rgba(0,0,0,0.1)]"
+      className="fixed bottom-0 left-0 right-0 z-[300] p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 fade-up in-view shadow-[0_-10px_40px_rgba(0,0,0,0.1)]"
       style={{ background: "white", borderTop: "1px solid var(--mist)" }}
     >
       <div className="text-sm" style={{ color: "#555" }}>
@@ -7004,7 +7006,7 @@ const openBook = (service = "Consulta Geral", produto = null) => {
         {/* Mesma galeria da homepage, aberta pelo chat em qualquer página */}
         <RayBanMetaGallery open={rbGalleryOpen} onClose={() => setRbGalleryOpen(false)} openBook={openBook} />
         <CookieBanner onEscolha={setCookies} />
-        {/* Estatísticas de visitas: só com "Aceitar todos". */}
+        {/* Estatísticas de visitas: só com "Aceitar estatísticas". */}
         {cookies === "all" && <Analytics />}
       </div>
     </>

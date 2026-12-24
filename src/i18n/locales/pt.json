@@ -373,10 +373,10 @@
   },
   "notFound": {"title": "Página não encontrada", "text": "O endereço pode ter mudado ou já não existir.", "home": "Página inicial"},
   "cookie": {
-    "title": "Usamos cookies 🍪",
-    "text": "Utilizamos cookies para melhorar a sua experiência, personalizar conteúdos e analisar tráfego. Pode aceitar todos ou apenas os estritamente necessários.",
-    "essential": "Apenas Essenciais",
-    "acceptAll": "Aceitar Todos"
+    "title": "A sua privacidade",
+    "text": "Este site guarda no seu navegador apenas o necessário: os favoritos, o carrinho e esta escolha. Se aceitar, contamos também as visitas, sem cookies.",
+    "essential": "Só o necessário",
+    "acceptAll": "Aceitar estatísticas"
   },
   "booking": {
     "title": "Agendar marcação",
