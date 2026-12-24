@@ -14,6 +14,10 @@ test("02/01/2027: sábado normal", () => {
   expect(horas(2027, 1, 2)).toHaveLength(12);
   expect(horas(2027, 1, 2)).toContain("17:30");
 });
+test("26/03/2027 e 27/05/2027: abertos, com o horário normal", () => {
+  expect(horas(2027, 3, 26)).toHaveLength(15);
+  expect(horas(2027, 5, 27)).toHaveLength(15);
+});
 test("feriados sem data especial: fechados; vésperas dos outros anos: só de manhã", () => {
   expect(horas(2027, 6, 10)).toEqual([]);
   expect(horas(2027, 12, 8)).toEqual([]);
