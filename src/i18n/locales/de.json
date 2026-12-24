@@ -561,7 +561,7 @@
   "notFound": {"title": "Seite nicht gefunden", "text": "Die Adresse hat sich möglicherweise geändert oder existiert nicht mehr.", "home": "Startseite"},
   "cookie": {
     "title": "Ihre Privatsphäre",
-    "text": "Diese Website speichert in Ihrem Browser nur das Nötige: Favoriten, Warenkorb und diese Auswahl. Wenn Sie zustimmen, zählen wir auch die Besuche, ohne Cookies.",
+    "text": "Diese Website speichert in Ihrem Browser nur das Nötige: Favoriten, Warenkorb, ob Sie unser Angebot schon gesehen haben, und diese Auswahl. Wenn Sie zustimmen, zählen wir auch die Besuche, ohne Cookies.",
     "essential": "Nur das Nötige",
     "acceptAll": "Statistik zulassen"
   },
@@ -701,6 +701,7 @@
     "recolha": "Wir erheben nur die Daten, die wir brauchen, um Ihre Bestellung zu bearbeiten oder Ihre Anfrage zu beantworten. Wir verkaufen Ihre Daten nicht. Wir geben sie nur an die Dienstleister weiter, die wir dafür benötigen, etwa das Transportunternehmen und den E-Mail-Versanddienst.",
     "pedidosT": "Anfragen über die Website:",
     "pedidos": "Wenn Sie einen Termin, eine Reservierung, einen Besuch oder einen Kostenvoranschlag anfragen oder uns eine Nachricht senden, verwenden wir Ihren Namen, Ihre Telefonnummer, Ihre E-Mail-Adresse und Ihre Formularantworten nur, um die Anfrage zu beantworten. Diese Daten erreichen uns per E-Mail über EmailJS, einen externen Dienst mit Servern in den USA, der sie in unserem Auftrag verarbeitet. Bitte schreiben Sie keine Gesundheitsdaten in die Formulare: Das Rezept können Sie im Geschäft vorzeigen oder uns selbst per WhatsApp senden. Wir speichern diese Daten so lange, wie es für die Bearbeitung der Anfrage nötig ist, höchstens jedoch 12 Monate, es sei denn, Sie werden unser Kunde.",
+    "navegadorT": "In Ihrem Browser:",
     "direitosT": "Ihre Rechte:",
     "direitos": "Sie haben das Recht, jederzeit per E-Mail an info@optica13.com Auskunft über Ihre personenbezogenen Daten sowie deren Berichtigung oder Löschung zu verlangen. Sie können auch eine Beschwerde bei der portugiesischen Datenschutzbehörde Comissão Nacional de Proteção de Dados (CNPD) einreichen."
   }

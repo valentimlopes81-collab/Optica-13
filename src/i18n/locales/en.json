@@ -561,7 +561,7 @@
   "notFound": {"title": "Page not found", "text": "The address may have changed or no longer exist.", "home": "Home page"},
   "cookie": {
     "title": "Your privacy",
-    "text": "This site stores only what is needed in your browser: your favourites, your cart and this choice. If you accept, we also count visits, without cookies.",
+    "text": "This site stores only what is needed in your browser: your favourites, your cart, whether you have already seen our offer and this choice. If you accept, we also count visits, without cookies.",
     "essential": "Only what is needed",
     "acceptAll": "Accept statistics"
   },
@@ -701,6 +701,7 @@
     "recolha": "We only collect the data needed to process your order or respond to your request. We do not sell your data. We only share it with the providers we need for this, such as the carrier and the email delivery service.",
     "pedidosT": "Requests made through the website:",
     "pedidos": "When you request an appointment, a reservation, a visit or a quote, or send us a message, we use your name, phone number, email and form answers only to respond to your request. This data reaches us by email through EmailJS, an external service with servers in the United States, which processes it on our behalf. Please do not write health information in the forms: you can show your prescription in store or send it to us yourself on WhatsApp. We keep this data for as long as needed to deal with the request and for a maximum of 12 months, unless you become our customer.",
+    "navegadorT": "In your browser:",
     "direitosT": "Your Rights:",
     "direitos": "You have the right to request access to, correction of or deletion of your personal data at any time, by emailing info@optica13.com. You can also lodge a complaint with the Portuguese data protection authority, Comissão Nacional de Proteção de Dados (CNPD)."
   }

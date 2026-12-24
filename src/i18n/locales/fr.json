@@ -561,7 +561,7 @@
   "notFound": {"title": "Page introuvable", "text": "L'adresse a peut-être changé ou n'existe plus.", "home": "Page d'accueil"},
   "cookie": {
     "title": "Votre vie privée",
-    "text": "Ce site n'enregistre dans votre navigateur que le nécessaire : les favoris, le panier et ce choix. Si vous acceptez, nous comptons aussi les visites, sans cookies.",
+    "text": "Ce site n'enregistre dans votre navigateur que le nécessaire : les favoris, le panier, si vous avez déjà vu notre offre et ce choix. Si vous acceptez, nous comptons aussi les visites, sans cookies.",
     "essential": "Seulement le nécessaire",
     "acceptAll": "Accepter les statistiques"
   },
@@ -701,6 +701,7 @@
     "recolha": "Nous recueillons uniquement les données nécessaires pour traiter votre commande ou répondre à votre demande. Nous ne vendons pas vos données. Nous les partageons seulement avec les prestataires dont nous avons besoin pour cela, comme le transporteur et le service d'envoi d'e-mails.",
     "pedidosT": "Demandes faites sur le site :",
     "pedidos": "Lorsque vous demandez un rendez-vous, une réservation, une visite ou un devis, ou que vous nous envoyez un message, nous utilisons votre nom, votre téléphone, votre e-mail et les réponses du formulaire uniquement pour répondre à la demande. Ces données nous parviennent par e-mail via EmailJS, un service externe dont les serveurs sont aux États-Unis et qui les traite pour notre compte. N'écrivez pas d'informations de santé dans les formulaires : vous pouvez montrer l'ordonnance en magasin ou nous l'envoyer vous-même par WhatsApp. Nous conservons ces données le temps nécessaire pour traiter la demande et 12 mois au maximum, sauf si vous devenez notre client.",
+    "navegadorT": "Dans votre navigateur :",
     "direitosT": "Vos droits :",
     "direitos": "Vous avez le droit de demander l'accès à vos données personnelles, leur rectification ou leur effacement à tout moment, en écrivant à info@optica13.com. Vous pouvez aussi introduire une réclamation auprès de l'autorité portugaise de protection des données, la Comissão Nacional de Proteção de Dados (CNPD)."
   }
