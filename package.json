@@ -32,7 +32,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build && node scripts/generate-sitemap.mjs && node scripts/prerender.mjs",
+    "build": "node scripts/fotos-saldos.mjs && react-scripts build && node scripts/generate-sitemap.mjs && node scripts/prerender.mjs && node scripts/verificar-build.mjs",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject"
   },

@@ -17,6 +17,8 @@
    Campanhas têm também  inicio: "2027-01-02", fim: "2027-01-31"  e só
    existem entre essas datas, inclusive (hora de Lisboa).
 
+   Feriados e horários especiais: ver DATAS_ESPECIAIS, a seguir aos temas.
+
    Opções menos comuns:
      soSePerguntarem: true   nunca aparece em botões nem em sugestões
      privado: true           nunca é referido na mensagem do WhatsApp
@@ -229,7 +231,7 @@ export const TEMAS = [
     id: "encomenda",
     agente: "rodrigo",
     nome: "Os meus óculos estão prontos?",
-    palavras: ["óculos prontos", "óculos estão prontos", "já estão prontos", "estão prontos", "prontos", "estado da encomenda", "encomenda", "a minha encomenda", "levantar óculos", "ir buscar óculos", "quando chegam óculos", "onde está encomenda", "seguir encomenda", "quanto tempo demora óculos", "quanto tempo demoram óculos", "quando ficam prontos"],
+    palavras: ["óculos prontos", "óculos estão prontos", "já estão prontos", "estão prontos", "prontos", "estado da encomenda", "encomenda", "a minha encomenda", "levantar óculos", "ir buscar óculos", "quando chegam óculos", "onde está encomenda", "seguir encomenda", "quando ficam prontos"],
     resposta: "Não tenho acesso às encomendas. A nossa equipa confirma-lhe isso pelo WhatsApp ou pelo {{telefone}}.",
     botoes: ["whatsapp", "telefone"],
     ativo: true,
@@ -238,8 +240,9 @@ export const TEMAS = [
     id: "feriados",
     agente: "rodrigo",
     nome: "Feriados",
-    palavras: ["feriado", "feriados", "abertos no feriado", "natal", "véspera de natal", "ano novo", "passagem de ano", "páscoa", "carnaval", "férias da loja", "horário especial", "horário de natal", "abertos no natal", "abrem natal", "abrem feriado", "abre natal", "abre feriado", "fecham natal", "fecham feriado"],
-    resposta: "Não tenho informação sobre feriados nem horários especiais. Confirme connosco pelo WhatsApp ou pelo {{telefone}}.",
+    // Natal e Ano Novo estão em PALAVRAS, para "prenda de Natal" não vir aqui parar.
+    palavras: ["feriado", "feriados", "abertos no feriado", "páscoa", "carnaval", "férias da loja", "horário especial", "abrem feriado", "abre feriado", "fecham feriado"],
+    resposta: "Nos feriados costumamos estar fechados, mas abrimos em alguns. Confirme connosco antes de vir.",
     botoes: ["whatsapp", "telefone", "tema:horario"],
     ativo: true,
   },
@@ -322,7 +325,7 @@ export const TEMAS = [
     id: "envios",
     agente: "vera",
     nome: "Envios",
-    palavras: ["envio", "envios", "enviam", "entrega", "entregas", "prazo de entrega", "prazo de envio", "quanto tempo demora entrega", "quanto tempo demora envio", "quanto tempo demora a chegar", "quanto tempo demora encomenda", "expedição", "transportadora", "correio", "comprar online", "compra online"],
+    palavras: ["entregam", "envio", "envios", "enviam", "entrega", "entregas", "prazo de entrega", "prazo de envio", "quanto tempo demora entrega", "quanto tempo demora envio", "quanto tempo demora a chegar", "quanto tempo demora encomenda", "expedição", "transportadora", "correio", "comprar online", "compra online"],
     resposta: "A expedição demora 3 a 5 dias úteis, mais 3 a 5 dias úteis de entrega.",
     botoes: ["tema:devolucoes", "escolher", "whatsapp"],
     ativo: true,
@@ -346,6 +349,44 @@ export const TEMAS = [
     ativo: true,
   },
 
+  {
+    id: "prazo_oculos",
+    agente: "rodrigo",
+    nome: "Prazo dos óculos graduados",
+    palavras: ["quanto tempo demora óculos", "quanto tempo demoram óculos", "quanto tempo demoram óculos ficar prontos", "quanto tempo demora fazer óculos", "quanto tempo levam óculos", "quanto tempo para óculos", "quantos dias demoram óculos", "quantos dias para óculos", "demoram óculos ficar prontos", "prazo dos óculos", "prazo óculos graduados", "quanto tempo demoram lentes", "em quanto tempo ficam prontos", "quanto tempo ficam prontos", "demora fazer óculos", "demoram óculos", "demora óculos"],
+    resposta: "Em geral, os óculos graduados demoram cerca de 4 dias úteis: pedimos as lentes ao fornecedor e fazemos a montagem na loja. O prazo pode variar com o tipo de lente.",
+    botoes: ["marcar:exame", "pagina:orcamento", "whatsapp"],
+    ativo: true,
+  },
+  {
+    id: "oculos_crianca",
+    agente: "vera",
+    nome: "Óculos de criança",
+    palavras: ["óculos para criança", "óculos de criança", "óculos crianças", "óculos infantis", "armações para criança", "armações de criança", "óculos para filho", "óculos para filha", "óculos para bebé"],
+    resposta: "Sim, temos óculos de criança, a partir dos 6 anos, mais ou menos. Pode vê-los na loja.",
+    botoes: ["tema:morada", "tema:criancas", "whatsapp"],
+    ativo: true,
+  },
+  {
+    id: "desconto20",
+    agente: "vera",
+    nome: "Desconto de 20%",
+    palavras: ["20%", "desconto de 20%", "vinte por cento", "desconto de vinte por cento", "código de desconto", "código promocional", "cupão", "cupão de desconto", "voucher", "acumula", "acumular", "acumulável", "acumula com saldos", "desconto acumula", "acumular descontos", "usar desconto nos saldos", "usar desconto no outlet", "cupão outlet", "cupão saldos", "voucher outlet", "voucher saldos", "código outlet", "código saldos"],
+    resposta: "O desconto de 20% é só para as coleções. Não acumula com os saldos nem com o Outlet.",
+    botoes: ["escolher", "tema:saldos", "whatsapp"],
+    ativo: true,
+  },
+  {
+    id: "envios_ilhas",
+    agente: "vera",
+    nome: "Envios para as ilhas",
+    // "madeira" sozinha também é o material: por isso só em expressões.
+    palavras: ["açores", "enviam açores", "envio açores", "entregam açores", "entrega açores", "entregas açores", "quanto custa açores", "ilhas", "envio ilhas", "envios ilhas", "enviam ilhas", "entregas ilhas", "para a madeira", "ilha da madeira", "açores e madeira", "madeira e açores", "enviam madeira", "envio madeira", "envios madeira", "entregam madeira", "entregas madeira", "entregas na madeira", "funchal", "ponta delgada", "porto santo"],
+    resposta: "Sim, enviamos para os Açores e a Madeira. O custo e o prazo são ligeiramente superiores aos de Portugal continental. Confirmamos-lhe os valores pelo WhatsApp.",
+    botoes: ["whatsapp", "tema:envios", "tema:devolucoes"],
+    ativo: true,
+  },
+
   /* ── EXEMPLO DE CAMPANHA (desligado) ───────────────────────────
      Copiar, mudar o id e os textos, pôr as datas e ativo: true.
      Sem tradução, a campanha só aparece no site em português. */
@@ -361,6 +402,115 @@ export const TEMAS = [
     ativo: false,
   },
 ];
+
+/* ════════════════════════════════════════════════════════════════
+   DATAS ESPECIAIS (hora de Lisboa)
+     data   "AAAA-MM-DD"
+     loja   "fechada", "manha" (o chat dá a loja como fechada a partir das
+            13h) ou "normal" (o horário desse dia da semana)
+     texto  aparece depois do dia, ex.: "24 de dezembro: abertos só …".
+            Começa com minúscula. Sem uma das línguas, usa-se o português.
+     ativo  true ou false
+
+   As datas passadas deixam de aparecer sozinhas. Os avisos "fechada" e
+   "manha" juntam-se à resposta sobre o horário nos 7 dias anteriores.
+   ════════════════════════════════════════════════════════════════ */
+const FECHADOS = { pt: "fechados.", en: "closed.", es: "cerrado.", fr: "fermé.", de: "geschlossen." };
+const SABADO_NORMAL = {
+  pt: "horário normal de sábado, das 9h30 às 13h30 e das 15h às 18h.",
+  en: "normal Saturday hours, from 9:30 to 13:30 and from 15:00 to 18:00.",
+  es: "horario normal de sábado, de 9:30 a 13:30 y de 15:00 a 18:00.",
+  fr: "horaires habituels du samedi, de 9h30 à 13h30 et de 15h à 18h.",
+  de: "normale Samstagszeiten, von 9:30 bis 13:30 und von 15 bis 18 Uhr.",
+};
+export const DATAS_ESPECIAIS = [
+  {
+    data: "2026-12-24",
+    loja: "manha",
+    texto: {
+      pt: "abertos só de manhã. Confirme a hora de fecho pelo {{telefone}}.",
+      en: "open in the morning only. Please confirm the closing time on {{telefone}}.",
+      es: "abierto solo por la mañana. Confirme la hora de cierre en el {{telefone}}.",
+      fr: "ouvert le matin seulement. Confirmez l'heure de fermeture au {{telefone}}.",
+      de: "nur vormittags geöffnet. Bitte fragen Sie unter {{telefone}} nach der Schließzeit.",
+    },
+    ativo: true,
+  },
+  { data: "2026-12-25", loja: "fechada", texto: FECHADOS, ativo: true },
+  { data: "2026-12-26", loja: "normal", texto: SABADO_NORMAL, ativo: true },
+  {
+    data: "2026-12-31",
+    loja: "manha",
+    texto: {
+      pt: "em princípio, abertos só de manhã. Confirme pelo {{telefone}}.",
+      en: "most likely open in the morning only. Please confirm on {{telefone}}.",
+      es: "en principio, abierto solo por la mañana. Confírmelo en el {{telefone}}.",
+      fr: "en principe, ouvert le matin seulement. Confirmez au {{telefone}}.",
+      de: "voraussichtlich nur vormittags geöffnet. Bitte fragen Sie unter {{telefone}} nach.",
+    },
+    ativo: true,
+  },
+  { data: "2027-01-01", loja: "fechada", texto: FECHADOS, ativo: true },
+  { data: "2027-01-02", loja: "normal", texto: SABADO_NORMAL, ativo: true },
+];
+
+/* Feriados nacionais de data fixa e vésperas ("MM-DD"). Sem uma data especial
+   acima, a resposta é a do tema "feriados". */
+export const FERIADOS = ["01-01", "04-25", "05-01", "06-10", "08-15", "10-05", "11-01", "12-01", "12-08", "12-24", "12-25", "12-31"];
+
+/* Palavras que o motor procura, por língua (os temas têm as suas). */
+export const PALAVRAS = {
+  pt: {
+    hoje: ["hoje"], amanha: ["amanhã"],
+    "12-24": ["véspera de natal", "vésperas de natal", "noite de natal", "consoada"], "12-31": ["passagem de ano", "véspera de ano novo", "fim de ano", "fim do ano", "réveillon"], "12-25": ["natal", "dia de natal"], "01-01": ["ano novo", "dia de ano novo"],
+    // perguntar se a loja abre, ou dizer que lá vai
+    abrir: ["aberto", "abertos", "aberta", "abertas", "abre", "abrem", "abrir", "fecha", "fecham", "fechado", "fechados", "fechada", "horário", "horários", "horas", "ir", "vou", "posso", "passar", "visitar", "aí", "manhã", "tarde", "loja", "vocês", "trabalham", "funcionam"],
+    epoca: ["horário de natal", "horário natal", "horário das festas", "horário especial", "horários especiais", "horário de fim de ano"],
+    crianca: ["criança", "crianças", "filho", "filha", "filhos", "neto", "neta", "bebé", "menino", "menina", "miúdo", "miúda", "infantil", "infantis"],
+    oculos: ["óculos", "armação", "armações", "aros"], exame: ["exame", "exames", "consulta", "consultas", "optometria", "idade mínima", "idade", "marcar", "observar"],
+    saldos: ["saldo", "saldos", "liquidação"],
+  },
+  en: {
+    hoje: ["today"], amanha: ["tomorrow"],
+    "12-24": ["christmas eve"], "12-31": ["new year's eve", "new years eve"], "12-25": ["christmas", "christmas day", "xmas"], "01-01": ["new year", "new year's day", "new years day"],
+    // perguntar se a loja abre, ou dizer que lá vai
+    abrir: ["open", "opens", "opening", "close", "closed", "closes", "morning", "afternoon", "hours", "come", "visit", "store", "shop", "go"],
+    epoca: ["christmas hours", "christmas opening hours", "holiday hours", "special hours", "festive hours"],
+    crianca: ["child", "children", "children's", "kid", "kids", "son", "daughter", "grandson", "granddaughter", "baby", "toddler"],
+    oculos: ["glasses", "sunglasses", "eyeglasses", "frame", "frames"], exame: ["test", "tests", "exam", "exams", "appointment", "book", "age", "tested"],
+    saldos: ["on sale", "sale", "sales", "clearance"],
+  },
+  es: {
+    hoje: ["hoy"], amanha: ["mañana"],
+    "12-24": ["nochebuena", "víspera de navidad"], "12-31": ["nochevieja", "fin de año"], "12-25": ["navidad", "día de navidad"], "01-01": ["año nuevo"],
+    // perguntar se a loja abre, ou dizer que lá vai
+    abrir: ["abierto", "abiertos", "abierta", "abre", "abren", "mañana", "tarde", "cierra", "cierran", "cerrado", "horario", "ir", "puedo", "pasar", "visitar", "tienda"],
+    epoca: ["horario de navidad", "horario navidad", "horario especial", "horarios especiales"],
+    crianca: ["niño", "niña", "niños", "niñas", "hijo", "hija", "hijos", "nieto", "nieta", "bebé", "infantil", "infantiles"],
+    oculos: ["gafas", "montura", "monturas"], exame: ["examen", "exámenes", "consulta", "cita", "edad", "revisión"],
+    saldos: ["rebaja", "rebajas", "liquidación"],
+  },
+  fr: {
+    hoje: ["aujourd'hui"], amanha: ["demain"],
+    "12-24": ["réveillon de noël", "veille de noël"], "12-31": ["réveillon", "saint sylvestre", "fin d'année"], "12-25": ["noël", "jour de noël"], "01-01": ["nouvel an", "jour de l'an"],
+    // perguntar se a loja abre, ou dizer que lá vai
+    abrir: ["matin", "après-midi", "ouvert", "ouverts", "ouverte", "ouvrez", "fermé", "fermés", "fermez", "horaire", "horaires", "venir", "passer", "puis-je", "magasin"],
+    epoca: ["horaires de noël", "horaire de noël", "horaires spéciaux", "horaire spécial", "horaires des fêtes"],
+    crianca: ["enfant", "enfants", "fils", "fille", "petit-fils", "petite-fille", "bébé", "garçon"],
+    oculos: ["lunettes", "monture", "montures"], exame: ["examen", "examens", "consultation", "rendez-vous", "âge", "contrôle"],
+    saldos: ["solde", "soldes", "déstockage"],
+  },
+  de: {
+    hoje: ["heute"], amanha: ["morgen"],
+    "12-24": ["heiligabend", "heilig abend"], "12-31": ["silvester"], "12-25": ["weihnachten", "weihnachtstag"], "01-01": ["neujahr", "neujahrstag"],
+    // perguntar se a loja abre, ou dizer que lá vai
+    abrir: ["morgen", "vormittag", "nachmittag", "geöffnet", "offen", "öffnen", "geschlossen", "schließen", "öffnungszeiten", "kommen", "kann", "geschäft", "laden", "auf"],
+    epoca: ["öffnungszeiten an weihnachten", "öffnungszeiten weihnachten", "sonderöffnungszeiten", "feiertagsöffnungszeiten"],
+    crianca: ["kind", "kinder", "sohn", "tochter", "enkel", "enkelin", "baby", "kleinkind"],
+    oculos: ["brille", "brillen", "kinderbrille", "kinderbrillen", "sonnenbrille", "sonnenbrillen", "fassung", "fassungen"], exame: ["sehtest", "sehtests", "untersuchung", "termin", "alter", "mindestalter"],
+    saldos: ["im sale", "sale", "schlussverkauf", "ausverkauf"],
+  },
+};
 
 /* Botões que aparecem com a primeira mensagem de cada um. */
 export const INICIO = {

@@ -1,6 +1,7 @@
 /* Sugestão de modelos reais, a partir dos dados que o site já tem.
    Nada aqui inventa modelos, preços ou stock. */
 import { normalizar, palavras, encontrar } from "./texto";
+import { temFoto } from "../data/produtos";
 import { MARCAS_ALTERNATIVAS, MARCAS_IGNORADAS } from "../data/assistente";
 
 export const ORCAMENTOS = {
@@ -97,6 +98,9 @@ const PESO = { marca: 8, tipo: 6, genero: 4, orcamento: 2, formato: 1 };
 /**
  * Até `max` modelos. { exatos: true, produtos } quando cumprem tudo; senão os
  * mais próximos, com { exatos: false, produtos, faltas } a dizer o que muda.
+ *
+ * Os modelos com fotografia vêm primeiro. Os artigos dos Saldos só entram se o
+ * cliente pedir saldos ou uma marca, ou se mais nada servir (soSaldos: true).
  */
 export function sugerirModelos(catalogo, criterios, max = 3) {
   const c = { ...criterios };
@@ -104,15 +108,19 @@ export function sugerirModelos(catalogo, criterios, max = 3) {
   if (!c.genero || c.genero === "tanto") delete c.genero;
   if (!c.formato || c.formato === "naosei") delete c.formato;
   const longe = (p) => (!c.orcamento ? 0 : p.price < c.orcamento[0] ? c.orcamento[0] - p.price : p.price > c.orcamento[1] ? p.price - c.orcamento[1] : 0);
-  const lista = vendaveis(catalogo).map((p, i) => {
+  const comSaldos = c.saldos || c.marca;
+  const lista = vendaveis(catalogo).filter((p) => !c.saldos || p.isSaldo).map((p, i) => {
     const faltas = diferencas(p, c);
     return { p, i, faltas, custo: faltas.reduce((t, f) => t + PESO[f], 0), semDados: p.isSaldo && (c.genero || c.formato) ? 1 : 0 };
   });
   // Primeiro os modelos desse género, depois os unissexo.
   const unissexo = (x) => Number(!!c.genero && x.p.gender === "Unisexo");
-  const exatos = lista.filter((x) => !x.faltas.length).sort((a, b) => a.semDados - b.semDados || unissexo(a) - unissexo(b) || Number(!!a.p.isSaldo) - Number(!!b.p.isSaldo) || a.i - b.i);
-  if (exatos.length) return { exatos: true, produtos: exatos.slice(0, max).map((x) => x.p), faltas: [], semDados: exatos.slice(0, max).some((x) => x.semDados) };
-  const perto = lista.sort((a, b) => a.custo - b.custo || longe(a.p) - longe(b.p) || a.i - b.i);
+  const semFoto = (x) => Number(!temFoto(x.p));
+  const todos = lista.filter((x) => !x.faltas.length).sort((a, b) => semFoto(a) - semFoto(b) || a.semDados - b.semDados || unissexo(a) - unissexo(b) || Number(!!a.p.isSaldo) - Number(!!b.p.isSaldo) || a.i - b.i);
+  const fora = todos.filter((x) => !x.p.isSaldo);
+  const exatos = comSaldos || !fora.length ? todos : fora;
+  if (exatos.length) return { exatos: true, soSaldos: !comSaldos && !fora.length, produtos: exatos.slice(0, max).map((x) => x.p), faltas: [], semDados: exatos.slice(0, max).some((x) => x.semDados) };
+  const perto = lista.filter((x) => comSaldos || !x.p.isSaldo).sort((a, b) => a.custo - b.custo || semFoto(a) - semFoto(b) || longe(a.p) - longe(b.p) || a.i - b.i);
   const minimo = perto.length ? perto[0].custo : 0;
   const escolhidos = perto.filter((x) => x.custo === minimo).slice(0, max);
   return {

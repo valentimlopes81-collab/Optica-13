@@ -106,6 +106,8 @@
       "greeting": "Bonjour ! Je suis Rodrigo, l'assistant virtuel d'Óptica 13. Comment puis-je vous aider ?"
     },
     "virtual": "Assistant virtuel",
+    "crianca": "Souhaitez-vous des informations sur les lunettes ou sur l'examen de la vue ?",
+    "saldosEtiqueta": "Soldes · à voir en magasin",
     "e": "et",
     "enviar": "Envoyer",
     "conversaRotulo": "Conversation avec l'assistant",
@@ -151,6 +153,8 @@
       "semMarca": "Je n'ai pas trouvé de modèles {{marca}} dans le catalogue du site. Notre équipe vous confirme s'il y en a en magasin.",
       "encontreiMarca": "J'ai trouvé ces modèles {{marca}} dans notre catalogue :",
       "aproximados": "Je n'ai trouvé aucun modèle qui réponde à tout. Voici les plus proches, mais ils diffèrent sur : {{faltas}}.",
+      "soSaldos": "Je n'ai pas de modèle avec photo qui corresponde à votre demande. J'ai trouvé ceux-ci dans les soldes, à voir en magasin :",
+      "encontreiSaldos": "J'ai trouvé ces modèles dans les soldes, à voir en magasin :",
       "saldosSemDados": "Certains sont en soldes : pour ceux-là, je n'ai pas d'information sur le genre ni la forme.",
       "modelo": "J'ai trouvé ce modèle dans notre catalogue :"
     },
@@ -232,7 +236,7 @@
       "robo": ["êtes-vous une personne", "vous êtes une personne", "es-tu une personne", "tu es une personne", "êtes-vous humain", "es-tu humain", "êtes-vous un robot", "es-tu un robot", "robot", "bot", "chatbot", "intelligence artificielle", "êtes-vous réel", "je parle à une personne", "qui êtes-vous", "qui es-tu"],
       "pessoa": ["parler à une personne", "parler avec une personne", "parler à quelqu'un", "parler avec quelqu'un", "parler à un humain", "parler à l'équipe", "parler à un conseiller", "vraie personne", "service client", "opérateur"],
       "obrigado": ["merci", "merci beaucoup", "je vous remercie"],
-      "ola": ["bonjour", "bonsoir", "salut", "coucou"],
+      "ola": ["bonjour", "bonsoir", "salut", "coucou", "joyeux noël", "bonnes fêtes"],
       "sim": ["oui", "bien sûr", "d'accord", "ok", "volontiers"],
       "nao": ["non", "rien", "non merci"],
       "tantoFaz": ["peu importe", "n'importe", "n'importe lequel", "indifférent", "je ne sais pas", "sais pas", "sans limite", "égal"]
@@ -254,6 +258,26 @@
       }
     },
     "temas": {
+      "prazo_oculos": {
+        "nome": "Délai des lunettes de vue",
+        "resposta": "En général, les lunettes de vue demandent environ 4 jours ouvrés : nous commandons les verres au fournisseur et faisons le montage en magasin. Le délai peut varier selon le type de verre.",
+        "palavras": ["combien de temps lunettes", "combien de temps pour les lunettes", "combien de temps pour faire lunettes", "combien de temps lunettes prêtes", "combien de jours lunettes", "délai lunettes", "délai des lunettes", "quand lunettes seront prêtes", "combien de temps verres"]
+      },
+      "oculos_crianca": {
+        "nome": "Lunettes pour enfants",
+        "resposta": "Oui, nous avons des lunettes pour enfants, à partir de 6 ans environ. Vous pouvez les voir en magasin.",
+        "palavras": ["lunettes pour enfant", "lunettes pour enfants", "lunettes enfant", "lunettes d'enfant", "lunettes pour fils", "lunettes pour fille", "montures pour enfants", "montures enfant"]
+      },
+      "desconto20": {
+        "nome": "Remise de 20 %",
+        "resposta": "La remise de 20 % concerne uniquement les collections. Elle n'est pas cumulable avec les soldes ni avec l'Outlet.",
+        "palavras": ["20%", "20 pour cent", "remise de 20%", "réduction de 20%", "vingt pour cent", "code promo", "code de réduction", "code promotionnel", "coupon", "bon de réduction", "cumulable", "cumuler", "cumuler remises", "utiliser remise soldes"]
+      },
+      "envios_ilhas": {
+        "nome": "Livraison vers les îles",
+        "resposta": "Oui, nous livrons aux Açores et à Madère. Le coût et le délai sont légèrement supérieurs à ceux du Portugal continental. Nous vous confirmons les montants sur WhatsApp.",
+        "palavras": ["açores", "madère", "livrez açores", "livrez madère", "livraison açores", "livraison madère", "livraison aux açores", "livraison à madère", "îles", "livraison îles", "livrez îles", "funchal"]
+      },
       "exame_preco": {
         "nome": "Prix de l'examen",
         "resposta": "L'examen de la vue est gratuit pour l'achat de vos lunettes chez Óptica 13. L'examen seul, sans achat, coûte 50 €.",
@@ -361,8 +385,8 @@
       },
       "feriados": {
         "nome": "Jours fériés",
-        "resposta": "Je n'ai pas d'information sur les jours fériés ni les horaires spéciaux. Confirmez avec nous sur WhatsApp ou au {{telefone}}.",
-        "palavras": ["jour férié", "jours fériés", "férié", "fériés", "noël", "réveillon", "nouvel an", "pâques", "carnaval", "horaires spéciaux", "horaire spécial", "ouvert à noël", "ouvert noël", "ouverts noël", "ouvert férié", "ouverts jours fériés"]
+        "resposta": "Les jours fériés, nous sommes généralement fermés, mais nous ouvrons parfois. Confirmez avec nous avant de venir.",
+        "palavras": ["jour férié", "jours fériés", "férié", "fériés", "pâques", "carnaval", "horaires spéciaux", "horaire spécial", "ouvert férié", "ouverts jours fériés"]
       },
       "saude": {
         "nome": "Santé visuelle",
@@ -429,7 +453,11 @@
     "cor": "Couleur",
     "formato": "Forme",
     "estilo": "Style",
-    "aRever": "[À REVOIR]",
+    "saldoDesc": "Pièce d'une collection précédente, disponible en magasin. Réservez-la pour la voir et l'essayer, sans engagement.",
+    "medida": "Taille",
+    "medidaNota": "largeur du verre et du pont, en mm",
+    "pedirFoto": "Demander une photo sur WhatsApp",
+    "pedirFotoMsg": "Bonjour ! Pouvez-vous m'envoyer une photo de ce modèle ? {{nome}}, réf. {{ref}}",
     "faces": "Formes de visage recommandées",
     "warranty": "Garantie de 2 ans",
     "returns": "Retour sous 14 jours",
@@ -492,6 +520,7 @@
     "eyebrow": "Offre Exclusive",
     "title": "Ne partez pas les mains vides.",
     "subPara": "Saisissez votre e-mail et recevez instantanément -20%.",
+    "cond": "Valable sur les collections. Non cumulable avec les Soldes ni l'Outlet.",
     "emailPlaceholder": "Saisissez votre meilleur e-mail",
     "submitBtn": "Je veux mes -20%",
     "submitProcessing": "Traitement...",

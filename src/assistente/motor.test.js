@@ -3,7 +3,8 @@ import { TEMAS, INICIO, SERVICOS } from "../data/assistente";
 import { SEGUROS } from "../data/loja";
 import { TEXTOS } from "./Assistente";
 import { ESTADO_INICIAL, carregar, ligacao, lojaAberta, pontuar, resumoWhatsApp, responder, rotulo, saudar, temaAtivo, temasProximos } from "./motor";
-import { detetarOrcamento } from "./catalogo";
+import { detetarOrcamento, sugerirModelos } from "./catalogo";
+import { medidaDe, temFoto } from "../data/produtos";
 import { detetarAlarme } from "./alarmes";
 
 // O catálogo está em App.tsx; este pacote só tem versão ESM, que o Jest do CRA não abre.
@@ -155,7 +156,7 @@ describe("perceber as perguntas", () => {
     ["quanto custa a consultoria de imagem?", "consultoria_imagem"], ["têm seguro para os óculos?", "seguro_oculos"], ["quanto tempo demora a entrega?", "envios"],
     ["óculos inteligentes com câmara", "rayban_meta"], ["quanto custa o exame", "exame_preco"], ["vendem óculos graduados?", "graduados"],
     ["queria saber o preço de uma consulta", "exame_preco"], ["renovar carta aos 50 anos", "carta"], ["noutra loja fizeram-me 300 euros, conseguem melhor?", "segunda_opiniao"],
-    ["tenho comichão no olho", "saude"], ["quanto tempo demora a fazer os óculos", "encomenda"], ["quero saber se preciso de óculos", "marcacao"],
+    ["tenho comichão no olho", "saude"], ["quanto tempo demora a fazer os óculos", "prazo_oculos"], ["quero saber se preciso de óculos", "marcacao"],
     // erros de escrita e acentos
     ["prestaçoes", "prestacoes"], ["estacionamneto", "estacionamento"], ["devoluçao", "devolucoes"], ["marcaçoes", "marcacao"], ["horarrio", "horario"],
   ])("%s → %s", (f, id) => expect(msg(f).tema).toBe(id));
@@ -269,7 +270,7 @@ describe("sugestão de modelos", () => {
   });
 
   test("não usa descrições por rever", () => {
-    CATALOGO.filter((p) => p.isSaldo).slice(0, 5).forEach((p) => expect(JSON.stringify(msg(p.brand))).not.toMatch(/TEXTO A REVER/));
+    CATALOGO.filter((p) => p.isSaldo).slice(0, 5).forEach((p) => expect(JSON.stringify(msg(p.brand))).not.toMatch(/REVER/));
   });
 
   test.each([
@@ -360,4 +361,166 @@ describe("correções no site", () => {
     expect(require(`../i18n/locales/${l}.json`).product.returns).toMatch(/14/);
     expect(j).not.toMatch(/30[ -](dias|days?|días|jours|Tage)/i);
   }));
+});
+
+describe("datas especiais (com data simulada)", () => {
+  const em = (iso, texto, lng = "pt") => responder(texto, { ...ESTADO_INICIAL, agente: "rodrigo" }, ctx(lng, new Date(iso))).mensagens[0];
+  const DIA22 = "2026-12-22T11:00:00Z";
+
+  test.each([
+    ["Estão abertos no dia 24?", /^24 de dezembro: abertos só de manhã\. Confirme a hora de fecho pelo 214 578 119\.$/],
+    ["Abrem a 24 de dezembro?", /abertos só de manhã/], ["Estão abertos 24/12?", /abertos só de manhã/], ["Estão abertos na véspera de Natal?", /^24 de dezembro: abertos só de manhã/],
+    ["Estão abertos no Natal?", /^25 de dezembro: fechados\.$/], ["e no dia 25?", /^25 de dezembro: fechados\.$/],
+    ["Estão abertos no dia 26?", /horário normal de sábado, das 9h30 às 13h30 e das 15h às 18h/],
+    ["Abrem na passagem de ano?", /^31 de dezembro: em princípio, abertos só de manhã\. Confirme pelo 214 578 119\.$/],
+    ["Estão abertos no Ano Novo?", /^1 de janeiro: fechados\.$/], ["Abrem dia 2 de janeiro?", /^2 de janeiro: horário normal de sábado/],
+    ["Estão abertos nos dias 24 e 25?", /24 de dezembro: .*25 de dezembro: fechados/],
+    ["Qual é o horário de Natal?", /24 de dezembro: .*25 de dezembro: .*31 de dezembro: .*1 de janeiro: /],
+    ["Abrem nos feriados?", /^Nos feriados costumamos estar fechados, mas abrimos em alguns\. Confirme connosco antes de vir\.$/],
+    ["Estão abertos a 25 de abril?", /^Nos feriados costumamos/],
+    ["Posso marcar consulta para dia 25?", /É preciso marcar.*25 de dezembro: fechados/],
+  ])("%s", (f, r) => expect(em(DIA22, f).texto).toMatch(r));
+
+  test("hoje e amanhã", () => {
+    expect(em("2026-12-24T09:00:00Z", "Estão abertos hoje?").texto).toMatch(/^24 de dezembro: abertos só de manhã/);
+    expect(em("2026-12-24T09:00:00Z", "E amanhã, estão abertos?").texto).toMatch(/^25 de dezembro: fechados/);
+    expect(em("2027-01-13T09:00:00Z", "Estão abertos amanhã?").tema).toBe("horario");
+  });
+
+  test("o aviso junta-se ao horário nos 7 dias anteriores e desaparece sozinho", () => {
+    expect(em("2026-12-16T11:00:00Z", "Qual é o horário?").texto).not.toMatch(/dezembro/);
+    expect(em("2026-12-17T11:00:00Z", "Qual é o horário?").texto).toMatch(/dias úteis.*24 de dezembro: abertos só de manhã/);
+    expect(em("2026-12-26T11:00:00Z", "Qual é o horário?").texto).toMatch(/31 de dezembro.*1 de janeiro/);
+    expect(em("2026-12-26T11:00:00Z", "Qual é o horário?").texto).not.toMatch(/2[456] de dezembro/);
+    expect(em("2027-01-02T11:00:00Z", "Qual é o horário?").texto).not.toMatch(/janeiro|dezembro/);
+    expect(em("2027-01-13T11:00:00Z", "Estão abertos no Natal?").texto).toMatch(/^Nos feriados costumamos/);
+  });
+
+  test("loja aberta ou fechada nestes dias", () => {
+    const aberta = (iso) => lojaAberta(new Date(iso));
+    expect(aberta("2026-12-24T10:00:00Z")).toBe(true);
+    expect(aberta("2026-12-24T12:59:00Z")).toBe(true);
+    expect(aberta("2026-12-24T13:00:00Z")).toBe(false);
+    expect(aberta("2026-12-25T11:00:00Z")).toBe(false);
+    expect(aberta("2026-12-26T11:00:00Z")).toBe(true);
+    expect(aberta("2026-12-31T16:00:00Z")).toBe(false);
+    expect(aberta("2027-01-01T11:00:00Z")).toBe(false);
+    expect(aberta("2027-01-02T16:00:00Z")).toBe(true);
+  });
+
+  test.each([
+    ["en", "Are you open on the 24th?", /^24 December: open in the morning only.*214 578 119/], ["en", "Are you open on Christmas?", /^25 December: closed/], ["en", "Are you open on New Year's Eve?", /^31 December/], ["en", "Are you open tomorrow?", /on weekdays.*24 December/],
+    ["es", "¿Abren el día 24?", /^24 de diciembre: abierto solo por la mañana/], ["es", "¿Abren en Nochevieja?", /^31 de diciembre/], ["es", "¿Abren en Navidad?", /^25 de diciembre: cerrado/],
+    ["fr", "Êtes-vous ouverts le 24 ?", /^24 décembre : ouvert le matin/], ["fr", "Êtes-vous ouverts à Noël ?", /^25 décembre : fermé/],
+    ["de", "Haben Sie am 24. Dezember geöffnet?", /^24\. Dezember: nur vormittags/], ["de", "Haben Sie an Silvester geöffnet?", /^31\. Dezember/],
+  ])("%s: %s", (lng, f, r) => expect(em(DIA22, f, lng).texto).toMatch(r));
+
+  test("não confunde números nem outros assuntos com datas", () => {
+    expect(em(DIA22, "Têm óculos por 24 euros?").texto).not.toMatch(/dezembro/);
+    expect(em(DIA22, "guten Morgen", "de").texto).not.toMatch(/Dezember/);
+    expect(em(DIA22, "Entregam encomendas em 24 horas?").texto).not.toMatch(/dezembro/);
+  });
+});
+
+describe("respostas novas", () => {
+  test.each([
+    ["Quanto tempo demoram os óculos a ficar prontos?", "prazo_oculos", /cerca de 4 dias úteis/], ["Os meus óculos já estão prontos?", "encomenda", /Não tenho acesso às encomendas/], ["Quando ficam prontos os meus óculos?", "encomenda", /encomendas/],
+    ["Têm óculos para criança?", "oculos_crianca", /^Sim, temos óculos de criança, a partir dos 6 anos, mais ou menos\. Pode vê-los na loja\.$/], ["Óculos de sol para a minha filha", "oculos_crianca", /6 anos/], ["Óculos para uma criança de 4 anos", "oculos_crianca", /6 anos/],
+    ["O meu filho tem 9 anos, pode fazer o exame?", "crianca_sim", /^Sim.*8 anos/], ["Fazem exames a crianças?", "criancas", /8 anos/],
+    ["Dá para usar o desconto de 20% nos saldos?", "desconto20", /^O desconto de 20% é só para as coleções\. Não acumula com os saldos nem com o Outlet\.$/],
+    ["Tenho um cupão", "desconto20", /só para as coleções/], ["vinte por cento", "desconto20", /./], ["têm código de desconto?", "desconto20", /./], ["O desconto acumula?", "desconto20", /./], ["aceitam voucher?", "desconto20", /./], ["têm descontos?", "saldos", /./],
+    ["Fazem entregas nos Açores?", "envios_ilhas", /^Sim, enviamos para os Açores e a Madeira.*ligeiramente superiores.*WhatsApp\.$/], ["Enviam para a Madeira?", "envios_ilhas", /./], ["Quanto custa o envio para os Açores?", "envios_ilhas", /./], ["Fazem entregas?", "envios", /./],
+  ])("%s", (f, tema, r) => { const m = msg(f); expect(m.tema).toBe(tema); expect(m.texto).toMatch(r); });
+
+  test("envio para as ilhas sem valores, e madeira também é um material", () => {
+    expect(msg("Fazem entregas nos Açores?").texto).not.toMatch(/\d/);
+    expect(msg("Têm armações de madeira?").tema).not.toBe("envios_ilhas");
+  });
+
+  test("só 'criança': pergunta se é óculos ou exame", () => {
+    ["criança", "É para uma criança", "é para o meu filho"].forEach((f) => {
+      const m = msg(f);
+      expect(m.texto).toBe("Queria saber sobre óculos ou sobre o exame de vista?");
+      expect(m.botoes).toEqual(["tema:oculos_crianca", "tema:criancas"]);
+    });
+  });
+
+  test.each([
+    ["en", "How long do glasses take to be ready?", "prazo_oculos"], ["en", "Are my glasses ready?", "encomenda"], ["en", "Do you have glasses for kids?", "oculos_crianca"], ["en", "Can I use the 20% discount on sale items?", "desconto20"], ["en", "Do you ship to the Azores?", "envios_ilhas"],
+    ["es", "¿Cuánto tardan las gafas en estar listas?", "prazo_oculos"], ["es", "¿Tienen gafas para niños?", "oculos_crianca"], ["es", "¿El descuento del 20% se acumula con las rebajas?", "desconto20"], ["es", "¿Envían a las Azores?", "envios_ilhas"],
+    ["fr", "Combien de temps pour avoir mes lunettes ?", "prazo_oculos"], ["fr", "Avez-vous des lunettes pour enfants ?", "oculos_crianca"], ["fr", "La remise de 20% est-elle cumulable avec les soldes ?", "desconto20"], ["fr", "Livrez-vous aux Açores ?", "envios_ilhas"],
+    ["de", "Wie lange dauert es, bis die Brille fertig ist?", "prazo_oculos"], ["de", "Haben Sie Brillen für Kinder?", "oculos_crianca"], ["de", "Gelten die 20% Rabatt auch im Sale?", "desconto20"], ["de", "Liefern Sie auf die Azoren?", "envios_ilhas"],
+  ])("%s: %s", (lng, f, id) => {
+    expect(msg(f, { lng }).tema).toBe(id);
+    // Na página portuguesa também percebe, e responde na língua do cliente.
+    const pt = msg(f);
+    if (pt.lng) { expect(pt.lng).toBe(lng); expect(pt.texto).toBe(msg(f, { lng }).texto); }
+  });
+});
+
+describe("perguntas noutra língua", () => {
+  test.each([
+    ["pt", "How much is an eye test?", "en", "exame_preco"], ["pt", "Was kostet ein Sehtest?", "de", "exame_preco"], ["pt", "Combien coûte un examen de la vue ?", "fr", "exame_preco"], ["pt", "Do you have glasses for kids?", "en", "oculos_crianca"],
+    ["en", "¿Puedo pagar a plazos?", "es", "prestacoes"], ["de", "Où êtes-vous ?", "fr", "morada"], ["pt", "Are you open on Saturday?", "en", "horario"],
+  ])("página %s: %s → %s", (pagina, f, lng, tema) => {
+    const m = msg(f, { lng: pagina });
+    expect(m.lng).toBe(lng);
+    expect(m.tema).toBe(tema);
+    expect(m.texto).toBe(msg(f, { lng }).texto);
+  });
+  test("os botões e o resto do fluxo seguem na mesma língua", () => {
+    const r = perguntar("Help me choose");
+    expect(r.mensagens[0].lng).toBe("en");
+    expect(rotulo(r.mensagens[0].botoes[0], ctx(), "en")).toBe("Sunglasses");
+    const s = carregar(r.mensagens[0].botoes[0], r.estado, ctx(), "en").mensagens[0];
+    expect(s.lng).toBe("en");
+    expect(s.texto).toBe(TEXTOS.en.fluxo.genero);
+  });
+  test("o que ninguém percebe responde na língua da página", () => expect(msg("xpto abacaxi").texto).toBe(TEXTOS.pt.conversa.naoPercebi));
+});
+
+describe("saldos", () => {
+  const produtos = (m) => m.produtos.map((id) => CATALOGO.find((p) => p.id === id));
+  test("nenhum artigo nem tradução tem textos por rever", () => {
+    expect(JSON.stringify(CATALOGO)).not.toMatch(/REVER/);
+    LINGUAS.forEach((l) => expect(JSON.stringify(require(`../i18n/locales/${l}.json`))).not.toMatch(/A REVER|\[TO REVIEW|\[REVISAR|\[À REVOIR|\[ZU PRÜFEN/));
+  });
+  test("sem pedir saldos nem marca, só sugere modelos com fotografia, se houver", () => {
+    for (const tipo of ["sol", "armacao"]) for (const genero of ["homem", "mulher", "tanto"]) for (const orcamento of [[0, 75], [75, 150], [150, Infinity], undefined]) {
+      const r = sugerirModelos(CATALOGO, { tipo, genero, orcamento });
+      const saldos = r.produtos.filter((p) => p.isSaldo);
+      if (r.soSaldos) { expect(saldos).toHaveLength(r.produtos.length); expect(sugerirModelos(CATALOGO.filter((p) => !p.isSaldo), { tipo, genero, orcamento }).exatos).toBe(false); }
+      else { expect(saldos).toHaveLength(0); r.produtos.forEach((p) => expect(temFoto(p)).toBe(true)); }
+    }
+  });
+  test("se só os saldos servirem, diz que não há com fotografia", () => {
+    const so = CATALOGO.filter((p) => p.isSaldo);
+    const r = responder("óculos de sol até 100 euros", { ...ESTADO_INICIAL, agente: "vera" }, { ...ctx(), catalogo: so }).mensagens[0];
+    expect(r.texto).toMatch(/^Não tenho modelos com fotografia que cumpram o pedido/);
+  });
+  test("saldos e marcas pedidos pelo cliente", () => {
+    produtos(msg("óculos de sol nos saldos até 100 euros")).forEach((p) => { expect(p.isSaldo).toBe(true); expect(p.price).toBeLessThanOrEqual(100); });
+    produtos(msg("Têm armações Hugo Boss?")).forEach((p) => expect(p.brand).toBe("Hugo Boss"));
+    const tf = produtos(msg("Têm Ray-Ban?")).map(temFoto);
+    expect(tf).toEqual([...tf].sort((a, b) => b - a));
+  });
+  test.each([["HUGO BOSS 1297/F 003 57/17", "57-17"], ["CARRERA 115/S.1PWHD", null], ["HICKMANN HI6219 A01 53/16.5", null], ["MICHAEL KORS MK4082 3006 5417", null], ["LACOSTE L790S.61552-20 140", null], ["ADIDAS AF20/00.605856-16 150", null]])("medida de %s", (name, v) => expect(medidaDe({ name })).toBe(v));
+});
+
+describe("frases que não podem ir parar ao tema errado", () => {
+  const em = (f) => responder(f, { ...ESTADO_INICIAL, agente: "vera" }, ctx("pt", new Date("2026-12-22T11:00:00Z"))).mensagens[0];
+  test.each(["Queria uns óculos para oferecer no Natal", "Entregam antes do Natal?", "hoje não estou bem", "hoje perdi os óculos"])("%s: não responde com o horário", (f) => expect(em(f).texto).not.toMatch(/dezembro|feriados/));
+  test.each([
+    ["vou aí amanhã", "horario"], ["posso ir aí amanhã de manhã?", "horario"], ["Entregam antes do Natal?", "envios"], ["os óculos do meu filho partiram", "consertos"], ["os óculos da minha filha já estão prontos?", "encomenda"],
+    ["demora muito a fazer uns óculos?", "prazo_oculos"], ["Quanto tempo demora a consulta?", "duracao"], ["posso usar o cupão no outlet?", "desconto20"],
+  ])("%s → %s", (f, id) => expect(em(f).tema).toBe(id));
+  test("escrito claramente noutra língua, responde nela mesmo que haja uma palavra parecida", () => {
+    expect(em("Do you sell contact lenses?")).toMatchObject({ lng: "en", tema: "lentes_contacto" });
+    expect(em("Do you have Ray-Ban sunglasses?").lng).toBe("en");
+    expect(em("Hello").lng).toBe("en");
+  });
+  test("cumprimentos da época", () => ["Feliz Natal!", "Boas festas"].forEach((f) => expect(em(f).texto).toBe(TEXTOS.pt.conversa.ola)));
+  test("uma pergunta em português nunca recebe outra língua", () => {
+    ["óculos de madeira", "Têm armações Ray-Ban?", "Aceitam Multicare?", "Qual é o horário?", "Têm óculos Hugo Boss para homem?", "Onde fica a loja?", "Posso pagar em prestações?", "óculos de sol para mulher até 100 euros", "Quero falar com uma pessoa", "Não consigo ler bem ao perto"].forEach((f) => expect(em(f).lng).toBeUndefined());
+  });
 });

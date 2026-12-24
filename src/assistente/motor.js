@@ -13,9 +13,10 @@
      agora,         Date (opcional, para testes)
    }
    ════════════════════════════════════════════════════════════════ */
-import { TEMAS, INICIO, MARCAS_FORA, SERVICOS, SERVICOS_A_PERGUNTAR } from "../data/assistente";
+import { TEMAS, INICIO, MARCAS_FORA, PALAVRAS, SERVICOS, SERVICOS_A_PERGUNTAR } from "../data/assistente";
 import { LOJA, SEGUROS } from "../data/loja";
 import { detetarAlarme } from "./alarmes";
+import { avisosProximos, dataEspecial, detetarDatas, eFeriado, horaDeLisboa, porExtenso, soSobreDatas } from "./datas";
 import { normalizar, palavras, singular, encontrar } from "./texto";
 import { ORCAMENTOS, FORMATOS, detetarMarca, detetarModelo, detetarOrcamento, nomeDaMarca, sugerirModelos } from "./catalogo";
 
@@ -51,21 +52,19 @@ const dadosLoja = (ctx) => ({
   desconto: lista(SEGUROS.desconto, ctx),
 });
 
-/* ── Hora de Lisboa ──────────────────────────────────────────────── */
-export function horaDeLisboa(agora = new Date()) {
-  const p = {};
-  new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-  }).formatToParts(agora).forEach((x) => { p[x.type] = x.value; });
-  const data = `${p.year}-${p.month}-${p.day}`;
-  return { data, hora: `${p.hour}:${p.minute}`, dia: new Date(`${data}T12:00:00Z`).getUTCDay() };
-}
+/* ── Loja aberta ou fechada ──────────────────────────────────────── */
+const FECHO_DA_MANHA = "13:00"; // nos dias "só de manhã", sem hora de fecho certa
 
 export function lojaAberta(agora) {
-  const { hora, dia } = horaDeLisboa(agora);
+  const { data, hora, dia } = horaDeLisboa(agora);
+  const especial = dataEspecial(data)?.loja;
+  if (especial === "fechada" || (especial === "manha" && hora >= FECHO_DA_MANHA)) return false;
   return LOJA.horas[dia].some(([de, ate]) => hora >= de && hora < ate);
 }
+
+/** "24 de dezembro: abertos só de manhã…", para cada data especial. */
+const textoDasDatas = (datas, ctx) =>
+  datas.map((d) => `${porExtenso(d, ctx.lng)}${ctx.lng === "fr" ? " :" : ":"} ${preencher(dataEspecial(d).texto[ctx.lng] || dataEspecial(d).texto.pt, dadosLoja(ctx))}`).join(" ");
 
 /* ── Temas ───────────────────────────────────────────────────────── */
 export function temaAtivo(tema, agora) {
@@ -87,13 +86,14 @@ const temasAtivos = (ctx) => TEMAS.map((x) => lerTema(x.id, ctx)).filter(Boolean
 
 /* ── Pontuação ───────────────────────────────────────────────────── */
 // Palavras de ligação: contam pouco, para não darem peso a uma frase.
-const LIGACAO = new Set(palavras(
-  "a o as os um uma uns umas de do da dos das em no na nos nas e ou que se com por para ao aos me lhe meu minha meus minhas seu sua " +
-  "the an of in on at to for and or is are my your i it you do does can with " +
-  "el la los las un una unos unas del y en con por para mi su al es " +
-  "le les une des du et ou au aux mon ma mes je vous est sont pour avec " +
-  "der die das den dem ein eine einen und oder ist sind mein meine ich sie fur mit zu im am"
-));
+const COMUNS = {
+  pt: "a o as os um uma uns umas de do da dos das em no na nos nas e ou que se com por para ao aos me lhe meu minha meus minhas seu sua",
+  en: "the an of in on at to for and or is are my your i it you do does can with",
+  es: "el la los las un una unos unas del y en con por para mi su al es",
+  fr: "le les une des du et ou au aux mon ma mes je vous est sont pour avec",
+  de: "der die das den dem ein eine einen und oder ist sind mein meine ich sie fur mit zu im am",
+};
+const LIGACAO = new Set(Object.values(COMUNS).flatMap(palavras));
 const peso = (p) => (LIGACAO.has(p) ? 0.15 : 1);
 
 let cache = { chave: null };
@@ -209,6 +209,8 @@ export function detetarIdade(mensagem, ctx) {
 
 /* ── Conversa simples ────────────────────────────────────────────── */
 const temExpressao = (texto, expressoes, folga = 1) => expressoes.some((e) => encontrar(texto, palavras(e), folga));
+const temPalavra = (texto, chave, ctx) =>
+  [...new Set([ctx.lng, "pt"])].some((l) => temExpressao(texto, PALAVRAS[l][chave], 0));
 function conversa(mensagem, ctx) {
   const texto = palavras(mensagem);
   const linguas = ctx.lng === "pt" ? ["pt"] : [ctx.lng, "pt"];
@@ -247,6 +249,7 @@ export function lerCriterios(mensagem, ctx) {
   if (orcamento) c.orcamento = orcamento;
   const marca = detetarMarca(mensagem, ctx.catalogo);
   if (marca) c.marca = marca;
+  if (temPalavra(texto, "saldos", ctx)) c.saldos = true;
   return c;
 }
 
@@ -265,7 +268,7 @@ function mostrarModelos(c, estado, ctx) {
   const r = sugerirModelos(ctx.catalogo, criterios);
   const marca = c.marca ? nomeDaMarca(c.marca, ctx.catalogo) : "";
   const texto = r.exatos
-    ? ui(ctx, marca ? "fluxo.encontreiMarca" : "fluxo.encontrei", { marca })
+    ? ui(ctx, r.soSaldos ? "fluxo.soSaldos" : marca ? "fluxo.encontreiMarca" : c.saldos ? "fluxo.encontreiSaldos" : "fluxo.encontrei", { marca })
     : ui(ctx, "fluxo.aproximados", { faltas: lista(r.faltas.map((f) => ui(ctx, `faltas.${f}`)), ctx) });
   return {
     mensagens: [{
@@ -273,7 +276,7 @@ function mostrarModelos(c, estado, ctx) {
       texto: r.semDados ? `${texto} ${ui(ctx, "fluxo.saldosSemDados")}` : texto,
       produtos: r.produtos.map((p) => p.id),
       exatos: r.exatos,
-      botoes: ["escolher", c.tipo === "armacao" ? "pagina:mindthelook" : "pagina:outlet", "whatsapp"],
+      botoes: ["escolher", c.saldos || r.soSaldos ? "pagina:saldos" : c.tipo === "armacao" ? "pagina:mindthelook" : "pagina:outlet", "whatsapp"],
     }],
     estado: { ...estado, fluxo: null, assunto: assuntoDoTipo(c, estado) || "escolher" },
   };
@@ -294,10 +297,50 @@ const perguntarServico = (ctx) => ({ agente: "rodrigo", texto: ui(ctx, "marcacao
 function responderTema(id, estado, ctx, extra = {}) {
   const tema = lerTema(id, ctx);
   if (tema.fluxo === "escolher") return comecarEscolha({ ...estado, assunto: "escolher", falhas: 0 }, ctx, extra.criterios);
+  // Fechos próximos junto ao horário; e o do dia pedido, junto às marcações.
+  const avisos = id === "horario" ? avisosProximos(ctx.agora) : extra.avisos || [];
+  const texto = [preencher(extra.texto || tema.resposta, dadosLoja(ctx)), textoDasDatas(avisos, ctx)].filter(Boolean).join(" ");
   const botoes = tema.fluxo === "marcar" ? SERVICOS_A_PERGUNTAR.map((s) => `marcar:${s}`) : botoesValidos(tema.botoes, ctx);
   return {
-    mensagens: [{ agente: tema.agente, tema: id, texto: preencher(extra.texto || tema.resposta, dadosLoja(ctx)), botoes }],
+    mensagens: [{ agente: tema.agente, tema: id, texto, botoes }],
     estado: { ...estado, fluxo: null, falhas: 0, assunto: tema.privado ? null : id },
+  };
+}
+
+/** "Estão abertos no dia 24?": só responde se a pergunta for sobre isso. */
+function responderDatas(mensagem, primeiro, estado, ctx) {
+  const d = detetarDatas(mensagem, ctx.lng, ctx.agora);
+  if (!d) return null;
+  const especiais = d.datas.filter(dataEspecial);
+  if (primeiro?.id === "marcacao") {
+    const avisos = especiais.filter((x) => dataEspecial(x).loja !== "normal");
+    return avisos.length ? responderTema("marcacao", estado, ctx, { avisos }) : null;
+  }
+  if (primeiro ? !["horario", "feriados"].includes(primeiro.id) : !soSobreDatas(mensagem, ctx.lng, LIGACAO)) return null;
+  if (especiais.length) {
+    return {
+      mensagens: [{ agente: "rodrigo", tema: "feriados", texto: textoDasDatas(especiais, ctx), botoes: botoesValidos(["tema:horario", "whatsapp", "telefone"], ctx) }],
+      estado: { ...estado, fluxo: null, falhas: 0, assunto: "horario" },
+    };
+  }
+  return responderTema(d.tipo === "nome" || d.tipo === "epoca" || d.datas.some(eFeriado) ? "feriados" : "horario", estado, ctx);
+}
+
+const TEMAS_DE_CRIANCA = ["criancas", "crianca_sim", "crianca_nao", "oculos_crianca", "escolher", "graduados", "marcacao"];
+/** Criança: óculos, exame, ou perguntar qual dos dois. */
+function responderCrianca(mensagem, resultados, idade, estado, ctx) {
+  const [primeiro, segundo] = resultados;
+  const texto = palavras(mensagem);
+  if (!temPalavra(texto, "crianca", ctx) || (primeiro && !TEMAS_DE_CRIANCA.includes(primeiro.id))) return null;
+  // "Os óculos do meu filho partiram" é sobre uns óculos que já tem.
+  const jaTem = resultados.find((x) => ["consertos", "encomenda"].includes(x.id));
+  if (jaTem) return responderTema(jaTem.id, estado, ctx);
+  if (temPalavra(texto, "exame", ctx)) return null;
+  if (temPalavra(texto, "oculos", ctx)) return responderTema("oculos_crianca", estado, ctx);
+  if (idade !== null || (primeiro && primeiro.id !== "criancas") || (segundo && segundo.pontos >= primeiro.pontos * 0.97)) return null;
+  return {
+    mensagens: [{ agente: estado.agente, texto: ui(ctx, "crianca"), botoes: botoesValidos(["tema:oculos_crianca", "tema:criancas"], ctx) }],
+    estado: { ...estado, fluxo: null, falhas: 0 },
   };
 }
 
@@ -333,8 +376,36 @@ function alarme(a, estado, ctx) {
   };
 }
 
-/** Resposta a uma mensagem escrita. */
-export function responder(mensagem, estadoAnterior, ctx) {
+/** Marca as mensagens escritas numa língua que não é a da página. */
+const naLingua = (r, lng, ctx) => (lng === ctx.lng ? r : { ...r, mensagens: r.mensagens.map((m) => ({ ...m, lng: m.lng || lng })) });
+
+/** Quantas palavras da mensagem pertencem a esta língua. */
+function palavrasDaLingua(mensagem, lng, ctx) {
+  const frases = [COMUNS[lng], ...Object.values(PALAVRAS[lng]).flat(), JSON.stringify(ctx.textos[lng].frases), ...TEMAS.flatMap((x) => (lng === "pt" ? x.palavras : ler(ctx.textos[lng], `temas.${x.id}.palavras`) || []))];
+  const conhecidas = new Set(frases.flatMap(palavras).map(singular));
+  return palavras(mensagem).filter((p) => conhecidas.has(singular(p))).length;
+}
+
+/** Resposta a uma mensagem escrita. Se não a perceber na língua da página, ou
+    se estiver claramente escrita noutra, tenta as outras quatro e responde na
+    que o cliente usou. */
+export function responder(mensagem, estado, ctx) {
+  const r = responderEm(mensagem, estado, ctx);
+  if (r.mensagens[0].alarme) return r;
+  const daPagina = palavrasDaLingua(mensagem, ctx.lng, ctx);
+  const outras = Object.keys(COMUNS)
+    .filter((l) => l !== ctx.lng)
+    .map((lng) => ({ lng, n: palavrasDaLingua(mensagem, lng, ctx) }))
+    .filter((x) => (r.mensagens[0].naoPercebi ? x.n > daPagina : x.n >= 3 && x.n - daPagina >= 2))
+    .sort((a, b) => b.n - a.n);
+  for (const { lng } of outras) {
+    const outra = responderEm(mensagem, estado, { ...ctx, lng });
+    if (!outra.mensagens[0].naoPercebi) return naLingua(outra, lng, ctx);
+  }
+  return r;
+}
+
+function responderEm(mensagem, estadoAnterior, ctx) {
   const estado = { ...ESTADO_INICIAL, ...estadoAnterior, agente: estadoAnterior.agente || "vera" };
 
   // 1. Segurança, antes de tudo.
@@ -372,7 +443,11 @@ export function responder(mensagem, estadoAnterior, ctx) {
   }
   const resultados = pontuar(mensagem, ctx);
   const [primeiro, segundo] = resultados;
+  const datas = responderDatas(mensagem, primeiro, estado, ctx);
+  if (datas) return datas;
   const idade = detetarIdade(mensagem, ctx);
+  const crianca = responderCrianca(mensagem, resultados, idade, estado, ctx);
+  if (crianca) return crianca;
   if (idade !== null && (!primeiro || ["criancas", "marcacao", "saude"].includes(primeiro.id))) {
     return responderTema(idade >= 8 ? "crianca_sim" : "crianca_nao", estado, ctx);
   }
@@ -423,8 +498,13 @@ export function responder(mensagem, estadoAnterior, ctx) {
 const temTantoFaz = (mensagem, ctx) =>
   temExpressao(palavras(mensagem), [ctx.lng, "pt"].flatMap((l) => ler(ctx.textos[l], "frases.tantoFaz") || []));
 
-/** Resposta a um botão que fica dentro do chat (tema, escolher, marcar, passo). */
-export function carregar(botao, estadoAnterior, ctx) {
+/** Resposta a um botão que fica dentro do chat (tema, escolher, marcar, passo).
+    `lng` é a língua da mensagem que tinha o botão. */
+export function carregar(botao, estadoAnterior, ctx, lng = ctx.lng) {
+  return naLingua(carregarEm(botao, estadoAnterior, { ...ctx, lng }), lng, ctx);
+}
+
+function carregarEm(botao, estadoAnterior, ctx) {
   const estado = { ...ESTADO_INICIAL, ...estadoAnterior, falhas: 0 };
   const [tipo, a, b] = botao.split(":");
   if (tipo === "tema" && lerTema(a, ctx)) return responderTema(a, estado, ctx);
@@ -444,13 +524,14 @@ export const saudar = (agente, estado, ctx) => ({
 });
 
 /* ── Botões ──────────────────────────────────────────────────────── */
-export function rotulo(botao, ctx, lng) {
+export function rotulo(botao, contexto, lng) {
+  const ctx = lng ? { ...contexto, lng } : contexto;
   const [tipo, a, b] = botao.split(":");
   if (tipo === "tema") return (lerTema(a, ctx) || {}).nome || "";
   if (tipo === "passo") return ui(ctx, `opcoes.${a}.${b}`);
   if (tipo === "marcar") return a ? ui(ctx, `marcacao.${a}`) : ui(ctx, "botoes.marcar");
   if (tipo === "pagina") return ui(ctx, `paginas.${a}`);
-  return ui(ctx, `botoes.${tipo}`, undefined, lng);
+  return ui(ctx, `botoes.${tipo}`);
 }
 
 /** Destino dos botões que são ligações; null para os outros. */

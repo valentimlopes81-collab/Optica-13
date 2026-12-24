@@ -106,6 +106,8 @@
       "greeting": "Hello! I'm Rodrigo, Óptica 13's virtual assistant. How can I help?"
     },
     "virtual": "Virtual assistant",
+    "crianca": "Did you want to know about glasses or about the eye test?",
+    "saldosEtiqueta": "Sale · see in store",
     "e": "and",
     "enviar": "Send",
     "conversaRotulo": "Conversation with the assistant",
@@ -151,6 +153,8 @@
       "semMarca": "I couldn't find {{marca}} models in the website catalogue. Our team can confirm whether we have them in store.",
       "encontreiMarca": "I found these {{marca}} models in our catalogue:",
       "aproximados": "I couldn't find a model that meets everything. These are the closest, but they differ in: {{faltas}}.",
+      "soSaldos": "I have no models with a photo that match your request. I found these in the sale, to see in store:",
+      "encontreiSaldos": "I found these models in the sale, to see in store:",
       "saldosSemDados": "Some are sale items: for those I have no information on gender or shape.",
       "modelo": "I found this model in our catalogue:"
     },
@@ -232,7 +236,7 @@
       "robo": ["are you a person", "are you human", "are you a human", "are you real", "are you a robot", "are you a bot", "robot", "bot", "chatbot", "artificial intelligence", "am i talking to a person", "am i talking to a", "who are you", "are you ai"],
       "pessoa": ["talk to a person", "speak to a person", "talk to someone", "speak to someone", "talk to a human", "speak to a human", "speak with someone", "talk with someone", "speak with a person", "talk to the team", "real person", "human agent", "customer service", "operator"],
       "obrigado": ["thanks", "thank you", "thx", "cheers", "much appreciated"],
-      "ola": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
+      "ola": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "merry christmas", "happy christmas", "happy holidays"],
       "sim": ["yes", "yeah", "yep", "sure", "ok", "okay", "of course"],
       "nao": ["no", "nope", "nothing", "no thanks"],
       "tantoFaz": ["no preference", "any", "either", "anything", "doesn't matter", "don't mind", "don't know", "not sure", "no limit"]
@@ -254,6 +258,26 @@
       }
     },
     "temas": {
+      "prazo_oculos": {
+        "nome": "How long glasses take",
+        "resposta": "In general, prescription glasses take about 4 working days: we order the lenses from the supplier and fit them in store. The time may vary with the type of lens.",
+        "palavras": ["how long glasses take", "how long do glasses take", "how long until glasses ready", "how long to make glasses", "how long glasses ready", "how many days glasses", "how long lenses take", "when will glasses be ready", "turnaround time"]
+      },
+      "oculos_crianca": {
+        "nome": "Children's glasses",
+        "resposta": "Yes, we have children's glasses, from about 6 years old. You can see them in store.",
+        "palavras": ["glasses for children", "glasses for kids", "glasses for child", "children's glasses", "kids glasses", "glasses for my son", "glasses for my daughter", "children's frames", "frames for children"]
+      },
+      "desconto20": {
+        "nome": "20% discount",
+        "resposta": "The 20% discount is for the collections only. It can't be combined with the sale or the Outlet.",
+        "palavras": ["20%", "20 percent", "20% discount", "20% off", "twenty percent", "discount code", "promo code", "coupon", "voucher", "combine discounts", "use discount on sale items", "use discount on sale"]
+      },
+      "envios_ilhas": {
+        "nome": "Shipping to the islands",
+        "resposta": "Yes, we ship to the Azores and Madeira. The cost and delivery time are slightly higher than for mainland Portugal. We can confirm the details on WhatsApp.",
+        "palavras": ["azores", "madeira", "ship to azores", "ship to madeira", "deliver to azores", "deliver to madeira", "delivery azores", "delivery madeira", "shipping azores", "shipping madeira", "islands", "ship to islands", "deliver to islands", "funchal"]
+      },
       "exame_preco": {
         "nome": "Eye test price",
         "resposta": "The eye test is free when you buy your glasses at Óptica 13. The test alone, without a purchase, costs €50.",
@@ -361,8 +385,8 @@
       },
       "feriados": {
         "nome": "Public holidays",
-        "resposta": "I have no information about public holidays or special hours. Please check with us on WhatsApp or on {{telefone}}.",
-        "palavras": ["public holiday", "public holidays", "bank holiday", "holiday", "holidays", "christmas", "christmas eve", "new year", "new year's eve", "easter", "carnival", "special hours", "open on christmas", "open christmas", "open easter", "open holiday", "open new year"]
+        "resposta": "We are usually closed on public holidays, but we open on some. Please check with us before you come.",
+        "palavras": ["public holiday", "public holidays", "bank holiday", "holiday", "holidays", "easter", "carnival", "special hours", "open easter", "open holiday"]
       },
       "saude": {
         "nome": "Eye health",
@@ -429,7 +453,11 @@
     "cor": "Colour",
     "formato": "Shape",
     "estilo": "Style",
-    "aRever": "[TO REVIEW]",
+    "saldoDesc": "A piece from a previous collection, available in store. Reserve it to see it and try it on, with no obligation.",
+    "medida": "Size",
+    "medidaNota": "lens width and bridge width, in mm",
+    "pedirFoto": "Ask for a photo on WhatsApp",
+    "pedirFotoMsg": "Hello! Could you send me a photo of this model? {{nome}}, ref. {{ref}}",
     "faces": "Recommended face shapes",
     "warranty": "2-year warranty",
     "returns": "14-day returns",
@@ -492,6 +520,7 @@
     "eyebrow": "Exclusive Offer",
     "title": "Don't leave empty-handed.",
     "subPara": "Enter your email and instantly get 20% off.",
+    "cond": "Valid on the collections. Can't be combined with Sale or Outlet.",
     "emailPlaceholder": "Enter your best e-mail",
     "submitBtn": "I want my 20%",
     "submitProcessing": "Processing...",
