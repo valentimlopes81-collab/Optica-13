@@ -37,7 +37,7 @@ const dois = (n) => String(n).padStart(2, "0");
 /** A mensagem só fala de datas e de abrir ou lá ir? ("e no dia 25?") */
 export function soSobreDatas(mensagem, lng, deLigacao) {
   const linguas = [...new Set([lng, "pt"])];
-  const conhecidas = new Set(linguas.flatMap((l) => [...Object.entries(PALAVRAS[l]).filter(([k]) => /^(hoje|amanha|abrir|epoca|\d\d-\d\d)$/.test(k)).flatMap(([, e]) => e.flatMap(palavras)), ...mesesDe(l), "dia", "dias"]));
+  const conhecidas = new Set(linguas.flatMap((l) => [...Object.entries(PALAVRAS[l]).filter(([k]) => /^(hoje|amanha|abrir|epoca|\d\d-\d\d)$/.test(k)).flatMap(([, e]) => e.flatMap(palavras)), ...DATAS_ESPECIAIS.flatMap((d) => d.nomes?.[l] || []).flatMap(palavras), ...mesesDe(l), "dia", "dias"]));
   return palavras(mensagem).every((p) => /^\d/.test(p) || deLigacao.has(p) || conhecidas.has(p));
 }
 
@@ -74,7 +74,7 @@ export function detetarDatas(mensagem, lng, agora) {
   if (tem("epoca")) return { tipo: "epoca", datas: DATAS_ESPECIAIS.filter((d) => d.ativo && d.loja !== "normal" && d.data >= hoje).map((d) => d.data) };
 
   // As vésperas primeiro: "véspera de Natal" também tem a palavra Natal.
-  const nomes = [];
+  const nomes = DATAS_ESPECIAIS.filter((d) => d.ativo && d.data >= hoje && linguas.some((l) => d.nomes?.[l]?.some((e) => encontrar(texto, palavras(e), 0)))).map((d) => d.data);
   for (const chave of ["12-24", "12-31", "12-25", "01-01"]) {
     for (const l of linguas) for (const e of PALAVRAS[l][chave]) {
       const m = encontrar(texto, palavras(e), 1);

@@ -382,6 +382,18 @@ describe("datas especiais (com data simulada)", () => {
     ["Posso marcar consulta para dia 25?", /É preciso marcar.*25 de dezembro: fechados/],
   ])("%s", (f, r) => expect(em(DIA22, f).texto).toMatch(r));
 
+  test.each([
+    ["pt", "Estão abertos na Sexta-feira Santa?", /^26 de março: abertos, com o horário normal, das 9h30 às 19h30\.$/], ["pt", "Abrem no dia 26 de março?", /^26 de março: abertos/], ["pt", "E na sexta santa?", /^26 de março: abertos/],
+    ["pt", "Fecham no Corpo de Deus?", /^27 de maio: abertos/], ["pt", "Estão abertos 27/05?", /^27 de maio: abertos/], ["pt", "Estão abertos à sexta-feira?", /^Estamos abertos nos dias úteis/],
+    ["en", "Are you open on Good Friday?", /^26 March: open/], ["es", "¿Abren en Viernes Santo?", /^26 de marzo: abierto/], ["fr", "Êtes-vous ouverts le Vendredi saint ?", /^26 mars : ouvert/], ["de", "Haben Sie an Karfreitag geöffnet?", /^26\. März: geöffnet/],
+    ["en", "Are you open on Corpus Christi?", /^27 May: open/], ["de", "Haben Sie an Fronleichnam geöffnet?", /^27\. Mai: geöffnet/], ["fr", "Êtes-vous ouverts à la Fête-Dieu ?", /^27 mai : ouvert/],
+  ])("feriados móveis de 2027, %s: %s", (lng, f, r) => expect(em(DIA22, f, lng).texto).toMatch(r));
+  test("os feriados móveis abertos não dão aviso no horário", () => {
+    expect(em("2027-03-23T11:00:00Z", "Qual é o horário?").texto).not.toMatch(/março/);
+    expect(lojaAberta(new Date("2027-03-26T11:00:00Z"))).toBe(true);
+    expect(lojaAberta(new Date("2027-05-27T11:00:00Z"))).toBe(true);
+  });
+
   test("hoje e amanhã", () => {
     expect(em("2026-12-24T09:00:00Z", "Estão abertos hoje?").texto).toMatch(/^24 de dezembro: abertos só de manhã/);
     expect(em("2026-12-24T09:00:00Z", "E amanhã, estão abertos?").texto).toMatch(/^25 de dezembro: fechados/);

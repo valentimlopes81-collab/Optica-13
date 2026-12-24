@@ -11,6 +11,7 @@ import { LOJA, SEGUROS } from "./data/loja";
 import Assistente from "./assistente/Assistente";
 import { SERVICOS } from "./data/assistente";
 import OrcamentoPage from "./pedidos/OrcamentoPage";
+import { podeMostrarPopup, popupInscrito, popupVisto } from "./popup";
 import { Armadilha, ErroCampo, ErroEnvio, PartilharLista, PedirOrcamento, Referencia, usePedido } from "./pedidos/Pedido";
 import PaginaLocal from "./paginas/PaginaLocal";
 import { PAGINAS_LOCAIS } from "./paginas/paginasLocais";
@@ -318,11 +319,17 @@ function loadFavorites() {
   }
 }
 const CART_KEY = "optica13_carrinho";
+// O carrinho guarda uma cópia do artigo: as fotografias vêm sempre do catálogo,
+// pelo id, para não ficarem endereços antigos. Os favoritos só guardam o id.
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_KEY);
     const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
+    if (!Array.isArray(arr)) return [];
+    return arr.map((item) => {
+      const p = item && findProductById(item.id);
+      return p?.image ? { ...item, image: p.image, ...(p.gallery && { gallery: p.gallery }) } : item;
+    });
   } catch {
     return [];
   }
@@ -2180,6 +2187,7 @@ function ExitPopup({ onClose }) {
 
       const res = await fetch('https://manage.kmail-lists.com/ajax/subscriptions/subscribe', options);
       if (!res.ok) throw new Error(`Klaviyo respondeu ${res.status}`);
+      popupInscrito();
       setSubscribed(true);
       setEmail("");
     } catch (error) {
@@ -6694,6 +6702,13 @@ function MainLayout({ lng = "pt" }) {
   const popupBloqueado = useRef(false);
   const bloquearPopup = useCallback((sim) => { popupBloqueado.current = sim; }, []);
   const [rbGalleryOpen, setRbGalleryOpen] = useState(false);
+  // Nem com o carrinho ou a marcação abertos, nem na página do orçamento.
+  const semPopup = cartOpen || booking || page === "orcamento";
+  const semPopupRef = useRef(semPopup);
+  useEffect(() => {
+    semPopupRef.current = semPopup;
+    if (semPopup) setExitIntent(false);
+  }, [semPopup]);
 
   // Favoritos (guardados no navegador)
   const [favorites, setFavorites] = useState(loadFavorites);
@@ -6832,22 +6847,19 @@ function MainLayout({ lng = "pt" }) {
   }, []);
 
  useEffect(() => {
-    // 1. Gatilho de Saída (Para Computador)
-    const h = (e) => {
-      if (e.clientY <= 10 && !exitShown.current && !popupBloqueado.current) {
-        exitShown.current = true;
-        setExitIntent(true);
-      }
+    const abrir = () => {
+      if (exitShown.current || popupBloqueado.current || semPopupRef.current || !podeMostrarPopup()) return;
+      exitShown.current = true;
+      popupVisto();
+      setExitIntent(true);
     };
+
+    // 1. Gatilho de Saída (Para Computador)
+    const h = (e) => { if (e.clientY <= 10) abrir(); };
     document.addEventListener("mouseout", h);
 
     // 2. Gatilho de Tempo - 12 Segundos (Para Telemóvel e Computador)
-    const timer = setTimeout(() => {
-      if (!exitShown.current && !popupBloqueado.current) {
-        exitShown.current = true;
-        setExitIntent(true);
-      }
-    }, 12000);
+    const timer = setTimeout(abrir, 12000);
 
     // 3. Limpeza de memória do React
     return () => {

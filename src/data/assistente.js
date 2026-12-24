@@ -410,6 +410,8 @@ export const TEMAS = [
             13h) ou "normal" (o horário desse dia da semana)
      texto  aparece depois do dia, ex.: "24 de dezembro: abertos só …".
             Começa com minúscula. Sem uma das línguas, usa-se o português.
+     nomes  (opcional) como o cliente chama ao dia, por língua, quando a data
+            muda de ano para ano
      ativo  true ou false
 
    As datas passadas deixam de aparecer sozinhas. Os avisos "fechada" e
@@ -422,6 +424,13 @@ const SABADO_NORMAL = {
   es: "horario normal de sábado, de 9:30 a 13:30 y de 15:00 a 18:00.",
   fr: "horaires habituels du samedi, de 9h30 à 13h30 et de 15h à 18h.",
   de: "normale Samstagszeiten, von 9:30 bis 13:30 und von 15 bis 18 Uhr.",
+};
+const SEMANA_NORMAL = {
+  pt: "abertos, com o horário normal, das 9h30 às 19h30.",
+  en: "open, with normal hours, from 9:30 to 19:30.",
+  es: "abierto, con el horario normal, de 9:30 a 19:30.",
+  fr: "ouvert, aux horaires habituels, de 9h30 à 19h30.",
+  de: "geöffnet, zu den normalen Zeiten, von 9:30 bis 19:30 Uhr.",
 };
 export const DATAS_ESPECIAIS = [
   {
@@ -452,6 +461,20 @@ export const DATAS_ESPECIAIS = [
   },
   { data: "2027-01-01", loja: "fechada", texto: FECHADOS, ativo: true },
   { data: "2027-01-02", loja: "normal", texto: SABADO_NORMAL, ativo: true },
+  {
+    data: "2027-03-26",
+    loja: "normal",
+    texto: SEMANA_NORMAL,
+    nomes: { pt: ["sexta-feira santa", "sexta santa"], en: ["good friday"], es: ["viernes santo"], fr: ["vendredi saint"], de: ["karfreitag"] },
+    ativo: true,
+  },
+  {
+    data: "2027-05-27",
+    loja: "normal",
+    texto: SEMANA_NORMAL,
+    nomes: { pt: ["corpo de deus"], en: ["corpus christi"], es: ["corpus christi", "corpus"], fr: ["fête-dieu"], de: ["fronleichnam"] },
+    ativo: true,
+  },
 ];
 
 /* Feriados nacionais de data fixa e vésperas ("MM-DD"). Sem uma data especial
