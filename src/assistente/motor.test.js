@@ -5,6 +5,7 @@ import { TEXTOS } from "./Assistente";
 import { ESTADO_INICIAL, carregar, ligacao, lojaAberta, pontuar, resumoWhatsApp, responder, rotulo, saudar, temaAtivo, temasProximos } from "./motor";
 import { detetarOrcamento, sugerirModelos } from "./catalogo";
 import { medidaDe, temFoto } from "../data/produtos";
+import { PAGINAS_LOCAIS } from "../paginas/paginasLocais";
 import { detetarAlarme } from "./alarmes";
 
 // O catálogo está em App.tsx; este pacote só tem versão ESM, que o Jest do CRA não abre.
@@ -170,7 +171,7 @@ describe("perceber as perguntas", () => {
       const m = msg(f);
       expect(m.tema).toBe("rayban_meta");
       expect(m.texto).not.toMatch(/€|\d/);
-      expect(m.botoes).toEqual(["galeria", "marcar:rayban", "whatsapp"]);
+      expect(m.botoes).toEqual(["pagina:ray-ban-meta", "marcar:rayban", "whatsapp"]);
     });
     const normais = msg("Têm Ray-Ban?");
     expect(normais.produtos.length).toBeGreaterThan(0);
@@ -522,5 +523,25 @@ describe("frases que não podem ir parar ao tema errado", () => {
   test("cumprimentos da época", () => ["Feliz Natal!", "Boas festas"].forEach((f) => expect(em(f).texto).toBe(TEXTOS.pt.conversa.ola)));
   test("uma pergunta em português nunca recebe outra língua", () => {
     ["óculos de madeira", "Têm armações Ray-Ban?", "Aceitam Multicare?", "Qual é o horário?", "Têm óculos Hugo Boss para homem?", "Onde fica a loja?", "Posso pagar em prestações?", "óculos de sol para mulher até 100 euros", "Quero falar com uma pessoa", "Não consigo ler bem ao perto"].forEach((f) => expect(em(f).lng).toBeUndefined());
+  });
+});
+
+describe("páginas locais", () => {
+  test.each([["Quanto custa o exame?", "exame-de-vista-gratuito"], ["lentes de contacto", "lentes-de-contacto"], ["renovar a carta de condução", "exame-visao-carta-de-conducao"], ["Ray-Ban Meta", "ray-ban-meta"], ["Aceitam Multicare?", "otica-multicare"]])("%s sugere /%s", (f, id) => {
+    expect(msg(f).botoes).toContain(`pagina:${id}`);
+  });
+  test("noutra língua, o chat não sugere páginas que só há em português", () => {
+    ["en", "es", "fr", "de"].forEach((lng) => ["Ray-Ban Meta", "Multicare"].forEach((f) => {
+      const b = msg(f, { lng }).botoes;
+      expect(b.join()).not.toMatch(/ray-ban-meta|otica-multicare/);
+      expect(b).toHaveLength(3);
+    }));
+    expect(msg("Do you sell contact lenses?").botoes).toEqual(["marcar:contacto", "tema:duracao", "whatsapp"]);
+  });
+  test("textos: títulos únicos, no máximo 3 pontos e nada proibido", () => {
+    const paginas = Object.values(PAGINAS_LOCAIS);
+    expect(new Set(paginas.flatMap((p) => [p.title, p.description])).size).toBe(paginas.length * 2);
+    paginas.forEach((p) => { expect(p.bloco.pontos.length).toBeLessThanOrEqual(3); expect(JSON.stringify(p)).not.toMatch(/estacionamento|segunda opinião|€/i); });
+    expect(JSON.stringify(PAGINAS_LOCAIS["ray-ban-meta"])).not.toMatch(/euros|mensalidade|prestaç|\d+ ?x/i);
   });
 });

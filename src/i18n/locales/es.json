@@ -124,6 +124,11 @@
       "sns24": "Llamar a SNS 24"
     },
     "paginas": {
+      "ray-ban-meta": "Ver Ray-Ban Meta",
+      "otica-multicare": "Acuerdo Multicare",
+      "lentes-de-contacto": "Lentes de contacto",
+      "exame-visao-carta-de-conducao": "Examen para el carné",
+      "exame-de-vista-gratuito": "Examen de la vista",
       "contact": "Ver mapa y contactos",
       "seguros-e-acordos": "Ver seguros y acuerdos",
       "saldos": "Ver rebajas",

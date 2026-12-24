@@ -124,6 +124,11 @@
       "sns24": "Ligar SNS 24"
     },
     "paginas": {
+      "ray-ban-meta": "Ver Ray-Ban Meta",
+      "otica-multicare": "Acordo Multicare",
+      "lentes-de-contacto": "Lentes de contacto",
+      "exame-visao-carta-de-conducao": "Exame para a carta",
+      "exame-de-vista-gratuito": "Exame de vista",
       "contact": "Ver mapa e contactos",
       "seguros-e-acordos": "Ver seguros e acordos",
       "saldos": "Ver saldos",
@@ -281,7 +286,7 @@
     "limited": "Edição limitada · sem reposição de stock"
   },
   "home": {
-    "h1": "Óptica 13 — Especialistas na Sua Visão em Parede, Cascais",
+    "h1": "Óptica 13, ótica na Parede, Cascais",
     "colecoesEyebrow": "A Óptica 13",
     "colecoesTitle": "Explore as nossas coleções",
     "outletCardEyebrow": "Outlet · Stock limitado",

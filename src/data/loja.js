@@ -8,6 +8,7 @@ export const LOJA = {
   morada: "R. 31 de Janeiro 8-B",
   codigoPostal: "2775-295 Parede",
   email: "info@optica13.com",
+  mapa: "https://www.google.com/maps/search/?api=1&query=R.+31+de+Janeiro+8+B,+2775-295+Parede",
   // Horas de abertura por dia da semana (0 = domingo). Serve só para o chat
   // avisar que a loja está fechada. O texto do horário está em assistente.js.
   horas: {

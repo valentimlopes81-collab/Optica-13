@@ -45,7 +45,7 @@ export const TEMAS = [
     nome: "Preço do exame",
     palavras: ["preço do exame", "quanto custa exame", "quanto custa consulta", "preço da consulta", "valor do exame", "valor da consulta", "exame gratuito", "exame gratis", "consulta gratuita", "consulta gratis", "exame é pago", "consulta é paga", "pagar o exame", "pagar a consulta", "custo do exame", "exame de vista gratuito"],
     resposta: "O exame de vista é gratuito na compra dos óculos na Óptica 13. Só o exame, sem compra, custa 50 €.",
-    botoes: ["marcar:exame", "tema:duracao", "tema:horario"],
+    botoes: ["marcar:exame", "pagina:exame-de-vista-gratuito", "tema:horario"],
     ativo: true,
   },
   {
@@ -117,7 +117,7 @@ export const TEMAS = [
     nome: "Lentes de contacto",
     palavras: ["lentes de contacto", "lentes de contato", "contactologia", "adaptação", "lentes gelatinosas", "lentes rígidas", "lentes diárias", "lentes mensais", "lentes tóricas", "usar lentes", "pôr lentes"],
     resposta: "Para usar lentes de contacto é necessária uma consulta de adaptação. O serviço inclui a oferta do 1.º par.",
-    botoes: ["marcar:contacto", "tema:duracao", "whatsapp"],
+    botoes: ["marcar:contacto", "pagina:lentes-de-contacto", "whatsapp"],
     ativo: true,
   },
   {
@@ -135,7 +135,7 @@ export const TEMAS = [
     nome: "Carta de condução",
     palavras: ["carta de condução", "exame de condução", "renovar a carta", "exame para a carta", "tirar a carta", "atestado médico", "certificado médico", "atestado", "aptidão visual", "imt"],
     resposta: "Fazemos o exame de aptidão visual e o relatório para o seu médico submeter o atestado.",
-    botoes: ["marcar:carta", "tema:duracao", "tema:horario"],
+    botoes: ["marcar:carta", "pagina:exame-visao-carta-de-conducao", "tema:horario"],
     ativo: true,
   },
   {
@@ -264,7 +264,7 @@ export const TEMAS = [
     nome: "Ray-Ban Meta",
     palavras: ["ray-ban meta", "rayban meta", "óculos meta", "meta", "óculos inteligentes", "smart glasses", "óculos com câmara", "óculos com câmera", "óculos com inteligência artificial", "preço ray-ban meta", "quanto custam ray-ban meta"],
     resposta: "Os Ray-Ban Meta estão disponíveis na loja, em sol e para graduar. O preço é dado na loja ou pelo WhatsApp.",
-    botoes: ["galeria", "marcar:rayban", "whatsapp"],
+    botoes: ["pagina:ray-ban-meta", "marcar:rayban", "whatsapp"],
     ativo: true,
   },
   {
@@ -516,6 +516,15 @@ export const PALAVRAS = {
 export const INICIO = {
   vera: ["escolher", "tema:rayban_meta", "tema:saldos", "tema:consultoria", "tema:prestacoes"],
   rodrigo: ["marcar", "tema:exame_preco", "tema:horario", "tema:seguros", "tema:lentes_contacto", "tema:carta"],
+};
+
+/* Páginas que só existem em português, e o botão que as substitui no chat
+   quando a conversa é noutra língua. */
+export const SO_EM_PORTUGUES = {
+  "pagina:ray-ban-meta": "galeria",
+  "pagina:otica-multicare": "pagina:seguros-e-acordos",
+  "pagina:lentes-de-contacto": "tema:duracao",
+  "pagina:exame-visao-carta-de-conducao": "tema:duracao",
 };
 
 /* Serviços dos pedidos de marcação. O valor é o texto que segue no

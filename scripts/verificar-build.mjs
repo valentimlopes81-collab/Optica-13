@@ -2,18 +2,33 @@
 // vai ser publicado: páginas pré-renderizadas, código, dados estruturados…
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { PT_ROUTES } from "./routes.mjs";
 
 const PROIBIDOS = ["A REVER", "[TO REVIEW]", "[REVISAR]", "[À REVOIR]", "[ZU PRÜFEN]"];
 const ficheiros = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? ficheiros(path.join(dir, f.name)) : [path.join(dir, f.name)]));
 
 const raiz = process.argv[2] || "build";
 const textos = ficheiros(raiz).filter((f) => /\.(html|js|css|json|xml|txt|svg|md|map)$/.test(f));
+// As páginas em português: um só H1, e título e descrição que não se repetem.
+// (/quiz é a mesma página que /quiz-de-estilo, com canonical para ela.)
+const vistos = new Map();
+const errosSeo = raiz !== "build" ? [] : PT_ROUTES.filter((r) => r.path !== "/quiz").flatMap(({ path: p }) => {
+  const html = readFileSync(path.join(raiz, p, "index.html"), "utf8");
+  const h1 = html.match(/<h1[\s>]/g)?.length || 0;
+  const repetidos = [html.match(/<title>([^<]*)/)?.[1], html.match(/name="description" content="([^"]*)/)?.[1]].filter((v) => {
+    const igual = vistos.has(v);
+    vistos.set(v, p);
+    return igual || !v;
+  });
+  const preco = p === "/ray-ban-meta" && /€|euros|mensalidade/i.test(html.slice(html.indexOf('class="page-transition"'), html.lastIndexOf("<footer")));
+  return [h1 !== 1 && `${p}: ${h1} H1`, repetidos.length && `${p}: título ou descrição repetidos`, preco && `${p}: fala de preço`].filter(Boolean);
+});
 const erros = textos.flatMap((f) => {
   const s = readFileSync(f, "utf8");
   return PROIBIDOS.filter((p) => s.includes(p)).map((p) => `${f}: "${p}"`);
-});
+}).concat(errosSeo);
 if (!textos.length || erros.length) {
-  console.error(`[verificar] FALHOU: ${erros.length ? "texto provisório no build" : "build vazio"}\n${erros.join("\n")}`);
+  console.error(`[verificar] FALHOU: ${erros.length ? "ver a lista" : "build vazio"}\n${erros.join("\n")}`);
   process.exit(1);
 }
 console.log(`[verificar] ${textos.length} ficheiros sem textos provisórios.`);
