@@ -6393,7 +6393,7 @@ function BookingModal({ isOpen, onClose, service, tipo, produto }) {
             </p>
             <ul className="list-disc pl-5 mb-8 text-sm space-y-2">
               <li><strong>Portugal Continental:</strong> Entregas via transportadora expresso, com prazo estimado de 3 a 5 dias úteis após expedição.</li>
-              <li><strong>Ilhas (Açores e Madeira):</strong> Entregas via CTT Expresso, com prazo estimado de 3 a 5 dias úteis.</li>
+              <li><strong>Ilhas (Açores e Madeira):</strong> O custo e o prazo são ligeiramente superiores aos de Portugal continental. Confirmamos os valores pelo WhatsApp.</li>
               <li>Em caso de rutura de stock que atrase o envio, o cliente será imediatamente contactado para escolher entre aguardar a reposição ou o reembolso integral.</li>
             </ul>
 
